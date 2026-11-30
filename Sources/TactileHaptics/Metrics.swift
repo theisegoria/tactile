@@ -26,6 +26,9 @@ public struct HapticsMetrics: Sendable, CustomStringConvertible {
     /// Buffered stream audio at snapshot time, in milliseconds.
     public var bufferedMs: Double = 0
 
+    /// All zero (e.g. for tests or a host's own bookkeeping).
+    public init() {}
+
     public var description: String {
         func f(_ x: Double) -> String { String(format: "%.1f", x) }
         return """

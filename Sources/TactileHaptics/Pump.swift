@@ -78,6 +78,8 @@ public final class HapticsPump: @unchecked Sendable {
         timebase = tb
         let periodNs = HapticsFormat.reportPeriodSeconds * 1e9
         periodTicks = UInt64(periodNs * Double(tb.denom) / Double(tb.numer))
+        // Allocated here, not on the pump thread.
+        reportBuffers = (0...maxInFlight).map { _ in [UInt8](repeating: 0, count: max(framing.reportLength, 8)) }
     }
 
     public var isRunning: Bool { running.load(ordering: .acquiring) }
@@ -222,9 +224,6 @@ public final class HapticsPump: @unchecked Sendable {
     /// rotation. In steady state (the sink has released the buffer by the
     /// time it comes round again) this allocates nothing.
     private func buildHapticsReport(_ samples: [Int8]) -> [UInt8] {
-        if reportBuffers.isEmpty {
-            reportBuffers = (0...maxInFlight).map { _ in [UInt8](repeating: 0, count: max(builder.framing.reportLength, 8)) }
-        }
         let i = nextReportBuffer
         nextReportBuffer = (i + 1) % reportBuffers.count
         var report: [UInt8] = []
