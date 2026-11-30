@@ -1,0 +1,5013 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " seconds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " 秒"
+          }
+        }
+      }
+    },
+    "#%llu  %lld B  %@": {},
+    "%@ curve: %@%@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ のカーブ: %2$@%3$@"
+          }
+        }
+      }
+    },
+    "%@ lane": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ レーン"
+          }
+        }
+      }
+    },
+    "%@ ms": {},
+    "%@ on %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ の %1$@"
+          }
+        }
+      }
+    },
+    "%@ plot": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のプロット"
+          }
+        }
+      }
+    },
+    "%@ stick %u, %u": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ スティック %2$u, %3$u"
+          }
+        }
+      }
+    },
+    "%@ travel": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のストローク"
+          }
+        }
+      }
+    },
+    "%@ · %@": {},
+    "%@%@": {},
+    "%@, %@ seconds, lasting %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@ 秒、長さ %3$@"
+          }
+        }
+      }
+    },
+    "%lld": {},
+    "%lld Hz": {},
+    "%lld of %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "%lld s": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒"
+          }
+        }
+      }
+    },
+    "%lld samples clip at full scale; lower intensities or gain.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld サンプルがフルスケールでクリップしています。強さかゲインを下げてください。"
+          }
+        }
+      }
+    },
+    "%lld%%": {},
+    "%lld. %@ · %lld reports · %lld read failures": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. %2$@ · レポート %3$lld 件 · 読み取り失敗 %4$lld 件"
+          }
+        }
+      }
+    },
+    "%llu reports": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート %llu 件"
+          }
+        }
+      }
+    },
+    "%u  /  %u": {},
+    "%u / 255": {},
+    "%u of 255": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%u / 255"
+          }
+        }
+      }
+    },
+    "%u–%u · %@": {},
+    "+%lld": {},
+    "0x%@ · offset %lld · %@ confidence": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0x%1$@ · オフセット %2$lld · 信頼度 %3$@"
+          }
+        }
+      }
+    },
+    "10 ms": {},
+    "100 ms": {},
+    "16-bit little endian": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 ビット リトルエンディアン"
+          }
+        }
+      }
+    },
+    "250 ms": {},
+    "50 ms": {},
+    "8-bit": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 ビット"
+          }
+        }
+      }
+    },
+    "A candidate layout remains unverified until you listen to its recording.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "候補レイアウトは、その録音を聞くまで未検証のままです。"
+          }
+        }
+      }
+    },
+    "A ramp from light to firm across the pull.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引き始めは軽く、引くほど重くなります。"
+          }
+        }
+      }
+    },
+    "A short, sharp notch halfway down.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中ほどで短く鋭いノッチ。"
+          }
+        }
+      }
+    },
+    "A successful HID request does not automatically mark this check as passed.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HID 要求が成功しても、このチェックが自動で合格になるわけではありません。"
+          }
+        }
+      }
+    },
+    "Actions": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中"
+          }
+        }
+      }
+    },
+    "Active profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中のプロファイル"
+          }
+        }
+      }
+    },
+    "Actuators": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクチュエータ"
+          }
+        }
+      }
+    },
+    "Adaptive triggers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アダプティブトリガー"
+          }
+        }
+      }
+    },
+    "Add at Playhead": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置に追加"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレス"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細"
+          }
+        }
+      }
+    },
+    "Afterwards, press PS to reconnect. Tactile Lab finds it automatically.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その後、PS ボタンを押して再接続します。Tactile Lab が自動で見つけます。"
+          }
+        }
+      }
+    },
+    "All system audio": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのシステムオーディオ"
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適用"
+          }
+        }
+      }
+    },
+    "Apply Both": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方を適用"
+          }
+        }
+      }
+    },
+    "Apply Routing": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルーティングを適用"
+          }
+        }
+      }
+    },
+    "Apply and Reconnect": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適用して再接続"
+          }
+        }
+      }
+    },
+    "Apply at Playhead": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置で適用"
+          }
+        }
+      }
+    },
+    "Apply for the test length without saving": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存せずにテスト時間だけ適用"
+          }
+        }
+      }
+    },
+    "Arrival time between input reports. Bluetooth DualSense reports arrive at up to about 250 Hz.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力レポートの到着間隔です。Bluetooth の DualSense のレポートは最大約 250 Hz で届きます。"
+          }
+        }
+      }
+    },
+    "At least %@ known": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "判明分は少なくとも %@"
+          }
+        }
+      }
+    },
+    "At the Playhead": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置"
+          }
+        }
+      }
+    },
+    "Audio Clip on Left Actuator…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左アクチュエータにオーディオクリップ…"
+          }
+        }
+      }
+    },
+    "Audio Clip on Right Actuator…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右アクチュエータにオーディオクリップ…"
+          }
+        }
+      }
+    },
+    "Audio-driven haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオによるハプティクス"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戻る"
+          }
+        }
+      }
+    },
+    "Band": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帯域"
+          }
+        }
+      }
+    },
+    "Band-pass": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドパス"
+          }
+        }
+      }
+    },
+    "Bluetooth": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth"
+          }
+        }
+      }
+    },
+    "Bluetooth CRC is always enabled. Payload offset and prefix apply only to the research layout. The full report must fit; oversized encoded packets are dropped at their original playback time.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth の CRC は常に有効です。ペイロードのオフセットとプレフィックスは調査用レイアウトにのみ適用されます。レポート全体が収まる必要があり、大きすぎるエンコード済みパケットは本来の再生時刻に破棄されます。"
+          }
+        }
+      }
+    },
+    "Bluetooth Settings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 設定"
+          }
+        }
+      }
+    },
+    "Bow draw": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "弓を引く"
+          }
+        }
+      }
+    },
+    "Brake pedal": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブレーキペダル"
+          }
+        }
+      }
+    },
+    "Brightness": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明るさ"
+          }
+        }
+      }
+    },
+    "Buffered": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バッファ量"
+          }
+        }
+      }
+    },
+    "Button": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボタン"
+          }
+        }
+      }
+    },
+    "Button timing": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボタンのタイミング"
+          }
+        }
+      }
+    },
+    "Calibrated motion": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャリブレーション済みモーション"
+          }
+        }
+      }
+    },
+    "Calibration": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャリブレーション"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        }
+      }
+    },
+    "Candidate layout": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "候補レイアウト"
+          }
+        }
+      }
+    },
+    "Capabilities": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機能"
+          }
+        }
+      }
+    },
+    "Capture Snapshot": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スナップショットを取得"
+          }
+        }
+      }
+    },
+    "Capture a snapshot before and after a change to compare the bytes.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更の前後でスナップショットを取得してバイトを比較します。"
+          }
+        }
+      }
+    },
+    "Capture for up to 60 s; Stop or Stop All ends it": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大 60 秒間取り込みます。「停止」または「すべて停止」で終了します"
+          }
+        }
+      }
+    },
+    "Channels": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャンネル"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再確認"
+          }
+        }
+      }
+    },
+    "Choose Audio File…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオファイルを選択…"
+          }
+        }
+      }
+    },
+    "Circularity error": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "真円度の誤差"
+          }
+        }
+      }
+    },
+    "Clear Active": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中を解除"
+          }
+        }
+      }
+    },
+    "Click / detent": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリック / ノッチ"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        }
+      }
+    },
+    "Colour": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "色"
+          }
+        }
+      }
+    },
+    "Colour, player indicator, brightness and mute LED.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "色、プレイヤーインジケータ、明るさ、ミュート LED。"
+          }
+        }
+      }
+    },
+    "Composer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンポーザー"
+          }
+        }
+      }
+    },
+    "Connect a controller to apply a profile.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルを適用するにはコントローラを接続してください。"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続済み"
+          }
+        }
+      }
+    },
+    "Connected · selected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続済み · 選択中"
+          }
+        }
+      }
+    },
+    "Connecting… outputs are enabled once the controller is ready.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続中… コントローラの準備ができると出力が有効になります。"
+          }
+        }
+      }
+    },
+    "Connection": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続"
+          }
+        }
+      }
+    },
+    "Connection Options": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続オプション"
+          }
+        }
+      }
+    },
+    "Connection diagnostics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続の診断"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続ける"
+          }
+        }
+      }
+    },
+    "Controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラ"
+          }
+        }
+      }
+    },
+    "Controller audio settings (output report 0x31). The meaning of individual values is unverified.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラのオーディオ設定（出力レポート 0x31）。個々の値の意味は未検証です。"
+          }
+        }
+      }
+    },
+    "Controller microphone uplink": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラのマイクのアップリンク"
+          }
+        }
+      }
+    },
+    "Controller speaker, headphone jack and microphone over Bluetooth. Packets leaving the Mac do not show that sound was heard or recorded; every result here needs your ears.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 経由のコントローラのスピーカー、ヘッドフォン端子、マイク。Mac からパケットが出ても、音が聞こえた・録音されたことにはなりません。ここでの結果はすべて耳で確かめてください。"
+          }
+        }
+      }
+    },
+    "Controller view": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラ表示"
+          }
+        }
+      }
+    },
+    "Controllers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラ"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピーしました"
+          }
+        }
+      }
+    },
+    "Copy as Code": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードとしてコピー"
+          }
+        }
+      }
+    },
+    "Copy as Code…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードとしてコピー…"
+          }
+        }
+      }
+    },
+    "Copy to Clipboard": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボードにコピー"
+          }
+        }
+      }
+    },
+    "Create a profile for a game or a player, or import one that was exported from Tactile Lab.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームやプレイヤーごとのプロファイルを作成するか、Tactile Lab から書き出したものを読み込みます。"
+          }
+        }
+      }
+    },
+    "Cues pause while system audio drives the haptics (the capture would hear them) and while a pattern, trigger or speaker test plays on the controller.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムオーディオでハプティクスを動かしている間（取り込みに入ってしまうため）と、コントローラでパターン・トリガー・スピーカーのテストを再生している間は、効果音を鳴らしません。"
+          }
+        }
+      }
+    },
+    "Current %u, range %u to %u": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在 %1$u、範囲 %2$u〜%3$u"
+          }
+        }
+      }
+    },
+    "Dead zone": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デッドゾーン"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        }
+      }
+    },
+    "Delete Profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルを削除"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を削除しますか？"
+          }
+        }
+      }
+    },
+    "Delete…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除…"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "診断"
+          }
+        }
+      }
+    },
+    "Disconnected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切断"
+          }
+        }
+      }
+    },
+    "Disconnected · seat held": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切断 · 席を保持中"
+          }
+        }
+      }
+    },
+    "Disconnected — seat held": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切断 — 席を保持中"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
+        }
+      }
+    },
+    "Drag to move the playhead": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグして再生位置を移動"
+          }
+        }
+      }
+    },
+    "Drift from %lld %@ samples.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 件の%2$@サンプルから算出したドリフト。"
+          }
+        }
+      }
+    },
+    "DualSense Edge · 93:A3": {},
+    "Duplicate": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編集"
+          }
+        }
+      }
+    },
+    "Effect": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エフェクト"
+          }
+        }
+      }
+    },
+    "Effects": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エフェクト"
+          }
+        }
+      }
+    },
+    "Effects start only when you request them. Stop All returns every output to neutral.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エフェクトは指示したときだけ始まります。「すべて停止」ですべての出力をニュートラルに戻します。"
+          }
+        }
+      }
+    },
+    "End-to-end and actuator values need a contact pickup on the grip and a microphone at the pad speaker; they are not measured by this version.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンドツーエンドとアクチュエータの値には、グリップに当てる接触ピックアップとパッドのスピーカーに向けたマイクが必要です。このバージョンでは測定しません。"
+          }
+        }
+      }
+    },
+    "Ends %@ s": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 秒で終了"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー"
+          }
+        }
+      }
+    },
+    "Est. latency": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推定レイテンシ"
+          }
+        }
+      }
+    },
+    "Estimated latency = buffered + one report period + mean send time, as in tactile_haptics_metrics.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推定レイテンシ = バッファ量 + レポート 1 周期 + 平均送信時間（tactile_haptics_metrics と同じ）。"
+          }
+        }
+      }
+    },
+    "Event": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベント"
+          }
+        }
+      }
+    },
+    "Every controller shares the Mac's Bluetooth radio. Audio haptics on several controllers at once has not been measured on hardware.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのコントローラは Mac の Bluetooth 無線を共有します。複数のコントローラで同時にオーディオハプティクスを使う場合は実機で測定していません。"
+          }
+        }
+      }
+    },
+    "Exactly 11 hexadecimal bytes": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 進数でちょうど 11 バイト"
+          }
+        }
+      }
+    },
+    "Exclusive access": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排他アクセス"
+          }
+        }
+      }
+    },
+    "Exclusive access temporarily removes the controller from other apps. Apply reconnects in order and stops current output.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排他アクセスでは、ほかの App からコントローラを一時的に切り離します。適用すると順番に再接続し、現在の出力を止めます。"
+          }
+        }
+      }
+    },
+    "Experimental firmware behavior; observe the physical result.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実験的なファームウェア動作です。実際の挙動を確かめてください。"
+          }
+        }
+      }
+    },
+    "Explore a PS5 DualSense or DualSense Edge over Bluetooth: live input, adaptive triggers, haptics, lights and audio. Effects only run when you start them, and Stop All (⌘.) returns everything to neutral.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth で PS5 の DualSense または DualSense Edge を試せます: ライブ入力、アダプティブトリガー、ハプティクス、ライト、オーディオ。エフェクトは開始したときだけ動き、「すべて停止」（⌘.）ですべてニュートラルに戻ります。"
+          }
+        }
+      }
+    },
+    "Export All Profiles…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのプロファイルを書き出す…"
+          }
+        }
+      }
+    },
+    "Export Health Report…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルスレポートを書き出す…"
+          }
+        }
+      }
+    },
+    "Export JSON and Markdown…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON と Markdown を書き出す…"
+          }
+        }
+      }
+    },
+    "Export Session": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッションを書き出す"
+          }
+        }
+      }
+    },
+    "Export Session…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッションを書き出す…"
+          }
+        }
+      }
+    },
+    "Export Trigger Document…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガードキュメントを書き出す…"
+          }
+        }
+      }
+    },
+    "Export as .tactileprofile…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".tactileprofile として書き出す…"
+          }
+        }
+      }
+    },
+    "Export as InputRecording…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "InputRecording として書き出す…"
+          }
+        }
+      }
+    },
+    "Export both triggers as a .tactiletrigger file a game loads, import one, or copy them as code": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方のトリガーをゲームが読み込む .tactiletrigger ファイルとして書き出す、読み込む、またはコードとしてコピー"
+          }
+        }
+      }
+    },
+    "Export…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出す…"
+          }
+        }
+      }
+    },
+    "Fades from the previous key. Preview only until composition playback is wired; Apply at Playhead sends the colour now.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前のキーからフェードします。作品の再生に組み込まれるまではプレビューのみです。「再生位置で適用」で今すぐ色を送ります。"
+          }
+        }
+      }
+    },
+    "Fastest repeat": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最速の連打"
+          }
+        }
+      }
+    },
+    "Feature snapshots": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィーチャのスナップショット"
+          }
+        }
+      }
+    },
+    "Feel what the Mac plays: all system audio or one app, filtered for the actuators.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac で再生中の音を感じられます: すべてのシステムオーディオまたは 1 つの App を、アクチュエータ向けにフィルタします。"
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル"
+          }
+        }
+      }
+    },
+    "File missing or unreadable": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルがないか読み取れません"
+          }
+        }
+      }
+    },
+    "Filter": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィルタ"
+          }
+        }
+      }
+    },
+    "Filter report ID (hex)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート ID で絞り込む（16 進）"
+          }
+        }
+      }
+    },
+    "Firmware": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファームウェア"
+          }
+        }
+      }
+    },
+    "For": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象"
+          }
+        }
+      }
+    },
+    "Framing controls · report 0x36": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フレーミング設定 · レポート 0x36"
+          }
+        }
+      }
+    },
+    "Free This Seat": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この席を空ける"
+          }
+        }
+      }
+    },
+    "From input status byte 53; unverified on hardware.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力ステータスのバイト 53 から。実機で未検証です。"
+          }
+        }
+      }
+    },
+    "Front": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前面"
+          }
+        }
+      }
+    },
+    "Front DualSense Edge controller, live input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DualSense Edge コントローラ前面、ライブ入力"
+          }
+        }
+      }
+    },
+    "Gain reduction": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲインリダクション"
+          }
+        }
+      }
+    },
+    "Gallop": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ギャロップ"
+          }
+        }
+      }
+    },
+    "Game": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲーム"
+          }
+        }
+      }
+    },
+    "Game title": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームタイトル"
+          }
+        }
+      }
+    },
+    "GameController": {},
+    "Gate off.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲートはオフ。"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一般"
+          }
+        }
+      }
+    },
+    "Generated by the Tactile library. Felt result unverified on hardware.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactile ライブラリで生成。体感は実機で未検証です。"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめる"
+          }
+        }
+      }
+    },
+    "Grid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グリッド"
+          }
+        }
+      }
+    },
+    "Guided checks": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガイド付きチェック"
+          }
+        }
+      }
+    },
+    "Haptic Composer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスコンポーザー"
+          }
+        }
+      }
+    },
+    "Haptic gain": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスのゲイン"
+          }
+        }
+      }
+    },
+    "Haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクス"
+          }
+        }
+      }
+    },
+    "Haptics metrics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスのメトリクス"
+          }
+        }
+      }
+    },
+    "Headphones": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘッドフォン"
+          }
+        }
+      }
+    },
+    "Headset": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘッドセット"
+          }
+        }
+      }
+    },
+    "Heavy motor: emulated at 55 Hz on both actuators, as the library does while audio haptics own them.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重いモーター: オーディオハプティクス使用中にライブラリが行うのと同じく、両方のアクチュエータで 55 Hz としてエミュレートします。"
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
+        }
+      }
+    },
+    "Hold **PS** and **Create** together until the light bar flashes quickly.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバーが素早く点滅するまで **PS** と **クリエイト** を同時に長押しします。"
+          }
+        }
+      }
+    },
+    "Hold length and fastest repeat for each button pressed.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "押した各ボタンの押下時間と最速の連打。"
+          }
+        }
+      }
+    },
+    "Host microphone: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホストのマイク: %@"
+          }
+        }
+      }
+    },
+    "How long each output test runs when the Lab opens. The toolbar changes it for the current session.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab を開いたときの各出力テストの長さです。現在のセッションではツールバーで変更できます。"
+          }
+        }
+      }
+    },
+    "Identify": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "識別"
+          }
+        }
+      }
+    },
+    "Identity": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID"
+          }
+        }
+      }
+    },
+    "Identity, firmware, calibration and the reports the controller is sending. Everything here is read-only.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID、ファームウェア、キャリブレーション、コントローラが送っているレポート。ここはすべて読み取り専用です。"
+          }
+        }
+      }
+    },
+    "If you turn it on in System Settings, macOS may ask you to reopen Tactile Lab.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定でオンにすると、Tactile Lab を開き直すよう求められることがあります。"
+          }
+        }
+      }
+    },
+    "Import Profiles…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルを読み込む…"
+          }
+        }
+      }
+    },
+    "Import Trigger Document…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガードキュメントを読み込む…"
+          }
+        }
+      }
+    },
+    "Import…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込む…"
+          }
+        }
+      }
+    },
+    "In Bluetooth Settings, choose **DualSense Wireless Controller** (or **DualSense Edge**).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 設定で **DualSense Wireless Controller**（または **DualSense Edge**）を選びます。"
+          }
+        }
+      }
+    },
+    "Independent rumble": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立した振動"
+          }
+        }
+      }
+    },
+    "Input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力"
+          }
+        }
+      }
+    },
+    "Input Lab": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力ラボ"
+          }
+        }
+      }
+    },
+    "Input Monitoring Is Off": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力監視がオフです"
+          }
+        }
+      }
+    },
+    "Input Monitoring is off": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力監視がオフです"
+          }
+        }
+      }
+    },
+    "Input Monitoring: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力監視: %@"
+          }
+        }
+      }
+    },
+    "Inspect": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳しく見る"
+          }
+        }
+      }
+    },
+    "Instructions": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手順"
+          }
+        }
+      }
+    },
+    "Internal speaker": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内蔵スピーカー"
+          }
+        }
+      }
+    },
+    "Interval (ms)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "間隔（ms）"
+          }
+        }
+      }
+    },
+    "Interval histogram": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "間隔のヒストグラム"
+          }
+        }
+      }
+    },
+    "Jitter %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジッタ %@"
+          }
+        }
+      }
+    },
+    "Jitter σ": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジッタ σ"
+          }
+        }
+      }
+    },
+    "Kind": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "種類"
+          }
+        }
+      }
+    },
+    "L": {},
+    "L2": {},
+    "Lab": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラボ"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語"
+          }
+        }
+      }
+    },
+    "Lay out actuator haptics, audio clips, rumble, trigger effects and lightbar colours on a timeline. The waveform is rendered offline, with no controller needed.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクチュエータのハプティクス、オーディオクリップ、振動、トリガーエフェクト、ライトバーの色をタイムラインに並べます。波形はオフラインでレンダリングするので、コントローラは不要です。"
+          }
+        }
+      }
+    },
+    "Lead for an effect": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エフェクトの先行時間"
+          }
+        }
+      }
+    },
+    "Left headphone": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左ヘッドフォン"
+          }
+        }
+      }
+    },
+    "Left headphone + speaker": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左ヘッドフォン + スピーカー"
+          }
+        }
+      }
+    },
+    "Legacy compatible vibration, one level per motor (0–255).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "従来互換の振動。モーターごとに 1 つのレベル（0〜255）。"
+          }
+        }
+      }
+    },
+    "Length of every output test, 0.1–60 seconds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各出力テストの長さ（0.1〜60 秒）"
+          }
+        }
+      }
+    },
+    "Length offset (blank = remainder)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長さのオフセット（空欄 = 残り全部）"
+          }
+        }
+      }
+    },
+    "Length prefix": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長さプレフィックス"
+          }
+        }
+      }
+    },
+    "Level": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レベル"
+          }
+        }
+      }
+    },
+    "Light each controller's player LEDs with its number and its lightbar with the player colour.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各コントローラのプレイヤー LED に番号を、ライトバーにプレイヤーの色を表示します。"
+          }
+        }
+      }
+    },
+    "Light motor: emulated at 160 Hz on the right actuator.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "軽いモーター: 右アクチュエータで 160 Hz としてエミュレートします。"
+          }
+        }
+      }
+    },
+    "Lightbar": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバー"
+          }
+        }
+      }
+    },
+    "Lightbar and LEDs": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバーと LED"
+          }
+        }
+      }
+    },
+    "Lightbar colour #%@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバーの色 #%@"
+          }
+        }
+      }
+    },
+    "Lightbar unchanged": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバーは変更なし"
+          }
+        }
+      }
+    },
+    "Live": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブ"
+          }
+        }
+      }
+    },
+    "Live input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブ入力"
+          }
+        }
+      }
+    },
+    "Load Recording…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録を読み込む…"
+          }
+        }
+      }
+    },
+    "Load a starting point into the chosen trigger.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだトリガーに出発点を読み込みます。"
+          }
+        }
+      }
+    },
+    "Load into": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み先"
+          }
+        }
+      }
+    },
+    "Local session · %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルセッション · %@"
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低"
+          }
+        }
+      }
+    },
+    "Low-pass": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローパス"
+          }
+        }
+      }
+    },
+    "Machine gun": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マシンガン"
+          }
+        }
+      }
+    },
+    "Make sure the controller is off (hold PS for 10 seconds if needed).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラの電源が切れていることを確認します（必要なら PS を 10 秒長押し）。"
+          }
+        }
+      }
+    },
+    "Manual layout": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動レイアウト"
+          }
+        }
+      }
+    },
+    "Mark Active": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中にする"
+          }
+        }
+      }
+    },
+    "Master gain for every haptic the Lab sends while this profile is active; 1.00 is full strength.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このプロファイルの使用中に Lab が送るすべてのハプティクスのマスターゲインです。1.00 で最大です。"
+          }
+        }
+      }
+    },
+    "Max": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大"
+          }
+        }
+      }
+    },
+    "Mean": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均"
+          }
+        }
+      }
+    },
+    "Mean hold": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均押下時間"
+          }
+        }
+      }
+    },
+    "Measure Rest (3 s)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "静止状態を測定（3 秒）"
+          }
+        }
+      }
+    },
+    "Measure Send Latency": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信レイテンシを測定"
+          }
+        }
+      }
+    },
+    "Measured": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定済み"
+          }
+        }
+      }
+    },
+    "Median %@, 99th percentile %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中央値 %1$@、99 パーセンタイル %2$@"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        }
+      }
+    },
+    "Min": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最小"
+          }
+        }
+      }
+    },
+    "Mono": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モノラル"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        }
+      }
+    },
+    "Move": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動"
+          }
+        }
+      }
+    },
+    "Move to another player number (swaps with whoever is there)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のプレイヤー番号へ移動（その番号のコントローラと入れ替わります）"
+          }
+        }
+      }
+    },
+    "Mute LED": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュート LED"
+          }
+        }
+      }
+    },
+    "Mute this track in preview, playback and export": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビュー、再生、書き出しでこのトラックをミュート"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        }
+      }
+    },
+    "Named controls": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前付きコントロール"
+          }
+        }
+      }
+    },
+    "New Pattern": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規パターン"
+          }
+        }
+      }
+    },
+    "New Profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規プロファイル"
+          }
+        }
+      }
+    },
+    "Newest 120 input reports, refreshed twice a second.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新 120 件の入力レポート。毎秒 2 回更新。"
+          }
+        }
+      }
+    },
+    "No Controller Connected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラが接続されていません"
+          }
+        }
+      }
+    },
+    "No Profiles Yet": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルはまだありません"
+          }
+        }
+      }
+    },
+    "No buttons pressed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "押されているボタンはありません"
+          }
+        }
+      }
+    },
+    "No byte differences": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バイトの違いはありません"
+          }
+        }
+      }
+    },
+    "No contacts": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチなし"
+          }
+        }
+      }
+    },
+    "No controller connected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラが接続されていません"
+          }
+        }
+      }
+    },
+    "No descriptor read yet.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディスクリプタはまだ読み取っていません。"
+          }
+        }
+      }
+    },
+    "No profiles yet. Create one in Tactile Lab.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルはまだありません。Tactile Lab で作成してください。"
+          }
+        }
+      }
+    },
+    "No reports match this filter.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このフィルタに一致するレポートはありません。"
+          }
+        }
+      }
+    },
+    "No reports received yet.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポートはまだ受信していません。"
+          }
+        }
+      }
+    },
+    "No resistance or vibration.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "抵抗も振動もありません。"
+          }
+        }
+      }
+    },
+    "No resistance.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "抵抗なし。"
+          }
+        }
+      }
+    },
+    "No resting samples yet. Let go of the stick or use Measure Rest.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "静止サンプルはまだありません。スティックから手を離すか「静止状態を測定」を使ってください。"
+          }
+        }
+      }
+    },
+    "Noise σ": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノイズ σ"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし"
+          }
+        }
+      }
+    },
+    "Not connected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未接続"
+          }
+        }
+      }
+    },
+    "Not reported": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "報告なし"
+          }
+        }
+      }
+    },
+    "Observation notes": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "観察メモ"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフ"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オン"
+          }
+        }
+      }
+    },
+    "Open Audio": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオを開く"
+          }
+        }
+      }
+    },
+    "Open Bluetooth Settings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 設定を開く"
+          }
+        }
+      }
+    },
+    "Open Input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力を開く"
+          }
+        }
+      }
+    },
+    "Open Privacy Settings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシー設定を開く"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定を開く"
+          }
+        }
+      }
+    },
+    "Open Tactile Lab": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactile Lab を開く"
+          }
+        }
+      }
+    },
+    "Open this controller in Input, Effects and the other tabs": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このコントローラを入力、エフェクトなどのタブで開く"
+          }
+        }
+      }
+    },
+    "Open…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開く…"
+          }
+        }
+      }
+    },
+    "Outer radius": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外周の半径"
+          }
+        }
+      }
+    },
+    "Output checks run for the test length set in the header (%@ s).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力チェックはヘッダで設定したテスト時間（%@ 秒）実行されます。"
+          }
+        }
+      }
+    },
+    "Output path": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力先"
+          }
+        }
+      }
+    },
+    "Oversized": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイズ超過"
+          }
+        }
+      }
+    },
+    "P%lld": {},
+    "Packets sent": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信パケット"
+          }
+        }
+      }
+    },
+    "Pair a DualSense or DualSense Edge over Bluetooth: hold **PS** and **Create** until the light bar flashes, then choose it in Bluetooth Settings.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DualSense または DualSense Edge を Bluetooth でペアリングします。ライトバーが点滅するまで **PS** と **クリエイト** を長押しし、Bluetooth 設定で選択してください。"
+          }
+        }
+      }
+    },
+    "Pair one in Bluetooth settings or press its PS button.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 設定でペアリングするか、PS ボタンを押してください。"
+          }
+        }
+      }
+    },
+    "Pairing happens once, in macOS Bluetooth Settings.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングは macOS の Bluetooth 設定で 1 回だけ行います。"
+          }
+        }
+      }
+    },
+    "Parameters are validated before sending.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パラメータは送信前に検証されます。"
+          }
+        }
+      }
+    },
+    "Parametric haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パラメトリックハプティクス"
+          }
+        }
+      }
+    },
+    "Pattern on the five player LEDs (1–5)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 つのプレイヤー LED（1〜5）のパターン"
+          }
+        }
+      }
+    },
+    "Pause Display": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示を一時停止"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生"
+          }
+        }
+      }
+    },
+    "Play Speaker Test": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピーカーテストを再生"
+          }
+        }
+      }
+    },
+    "Play as Haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスとして再生"
+          }
+        }
+      }
+    },
+    "Play sound effects": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "効果音を再生"
+          }
+        }
+      }
+    },
+    "Play streams the waveform above (3 kHz) and sends trigger and lightbar changes on schedule. Felt result unverified on hardware.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生では上の波形（3 kHz）をストリーミングし、トリガーとライトバーの変化を予定どおり送ります。体感は実機で未検証です。"
+          }
+        }
+      }
+    },
+    "Play the pattern on the selected controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択中のコントローラでパターンを再生"
+          }
+        }
+      }
+    },
+    "Player": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイヤー"
+          }
+        }
+      }
+    },
+    "Player %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイヤー %lld"
+          }
+        }
+      }
+    },
+    "Player LEDs": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイヤー LED"
+          }
+        }
+      }
+    },
+    "Players": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイヤー"
+          }
+        }
+      }
+    },
+    "Playhead %@ seconds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置 %@ 秒"
+          }
+        }
+      }
+    },
+    "Plays an audio file, or the Mac's microphone, into the actuators.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオファイルまたは Mac のマイクをアクチュエータで再生します。"
+          }
+        }
+      }
+    },
+    "Plays once at the start of the event.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントの開始時に 1 回再生します。"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置"
+          }
+        }
+      }
+    },
+    "Potential writers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き込みの可能性がある App"
+          }
+        }
+      }
+    },
+    "Preset": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プリセット"
+          }
+        }
+      }
+    },
+    "Presets": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プリセット"
+          }
+        }
+      }
+    },
+    "Press a control to illuminate it": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作するとハイライトされます"
+          }
+        }
+      }
+    },
+    "Press any button to measure its timing.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いずれかのボタンを押してタイミングを測定します。"
+          }
+        }
+      }
+    },
+    "Press each trigger fully, then release.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各トリガーを最後まで押してから放します。"
+          }
+        }
+      }
+    },
+    "Pressed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "押下中"
+          }
+        }
+      }
+    },
+    "Presses": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "押下回数"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビュー"
+          }
+        }
+      }
+    },
+    "Product": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "製品"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイル"
+          }
+        }
+      }
+    },
+    "Profile actions": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルの操作"
+          }
+        }
+      }
+    },
+    "Profiles": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイル"
+          }
+        }
+      }
+    },
+    "Pulse": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パルス"
+          }
+        }
+      }
+    },
+    "Pump timing from the most recent haptics output.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直近のハプティクス出力でのポンプのタイミング。"
+          }
+        }
+      }
+    },
+    "Quick tests of every output: lights, rumble, adaptive triggers and haptics. Each test runs for the test length in the toolbar; Stop All returns everything to neutral.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての出力の簡易テスト: ライト、振動、アダプティブトリガー、ハプティクス。各テストはツールバーのテスト時間だけ実行され、「すべて停止」ですべてニュートラルに戻ります。"
+          }
+        }
+      }
+    },
+    "Quieter signals are muted.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これより小さい信号はミュートされます。"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了"
+          }
+        }
+      }
+    },
+    "R": {},
+    "R2": {},
+    "Rapid vibration alternating between two strengths.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 つの強さを交互に切り替える速い振動。"
+          }
+        }
+      }
+    },
+    "Raw reports": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生のレポート"
+          }
+        }
+      }
+    },
+    "Reads declared feature reports. No feature report is ever written.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宣言されたフィーチャレポートを読み取ります。フィーチャレポートを書き込むことはありません。"
+          }
+        }
+      }
+    },
+    "Reads the haptics pump's send times; play an effect for a few seconds first": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスポンプの送信時間を読み取ります。先に数秒間エフェクトを再生してください"
+          }
+        }
+      }
+    },
+    "Rear": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背面"
+          }
+        }
+      }
+    },
+    "Rear DualSense Edge controller, live input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DualSense Edge コントローラ背面、ライブ入力"
+          }
+        }
+      }
+    },
+    "Recent intervals": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近の間隔"
+          }
+        }
+      }
+    },
+    "Recent report intervals": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近のレポート間隔"
+          }
+        }
+      }
+    },
+    "Record": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録"
+          }
+        }
+      }
+    },
+    "Record WAV…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WAV を記録…"
+          }
+        }
+      }
+    },
+    "Redo": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やり直す"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
+          }
+        }
+      }
+    },
+    "Release": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リリース"
+          }
+        }
+      }
+    },
+    "Released": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解放"
+          }
+        }
+      }
+    },
+    "Releases both triggers to no resistance.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方のトリガーを抵抗なしに戻します。"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を変更"
+          }
+        }
+      }
+    },
+    "Rename Pattern": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターン名を変更"
+          }
+        }
+      }
+    },
+    "Rename Profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイル名を変更"
+          }
+        }
+      }
+    },
+    "Rename…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を変更…"
+          }
+        }
+      }
+    },
+    "Repeats while the event lasts.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントの間くり返します。"
+          }
+        }
+      }
+    },
+    "Replace…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置き換える…"
+          }
+        }
+      }
+    },
+    "Replay": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生"
+          }
+        }
+      }
+    },
+    "Replay Loaded Recording": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ記録を再生"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート"
+          }
+        }
+      }
+    },
+    "Report ID (hex)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート ID（16 進）"
+          }
+        }
+      }
+    },
+    "Report descriptor": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポートディスクリプタ"
+          }
+        }
+      }
+    },
+    "Report interval": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート間隔"
+          }
+        }
+      }
+    },
+    "Report interval histogram": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート間隔のヒストグラム"
+          }
+        }
+      }
+    },
+    "Report period": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート周期"
+          }
+        }
+      }
+    },
+    "Report sizes": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポートサイズ"
+          }
+        }
+      }
+    },
+    "Reports": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポート"
+          }
+        }
+      }
+    },
+    "Request Access": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスを要求"
+          }
+        }
+      }
+    },
+    "Request Permission": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可を要求"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセット"
+          }
+        }
+      }
+    },
+    "Reset Measurements": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定をリセット"
+          }
+        }
+      }
+    },
+    "Reset Volume": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量をリセット"
+          }
+        }
+      }
+    },
+    "Reset to 3 s": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 秒に戻す"
+          }
+        }
+      }
+    },
+    "Resistance": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "抵抗"
+          }
+        }
+      }
+    },
+    "Resistance that breaks partway down, like a trigger sear.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "途中で抜ける抵抗。銃の引き金のシアのような感触です。"
+          }
+        }
+      }
+    },
+    "Resting offset": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "静止時のオフセット"
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結果"
+          }
+        }
+      }
+    },
+    "Resume Display": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示を再開"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        }
+      }
+    },
+    "Retry Connection": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続を再試行"
+          }
+        }
+      }
+    },
+    "Reveal WAV": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WAV を表示"
+          }
+        }
+      }
+    },
+    "Rim covered": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外周のカバー率"
+          }
+        }
+      }
+    },
+    "Rotate the stick slowly against its gate for the circularity test.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "真円度テストのため、スティックをガードに沿ってゆっくり回してください。"
+          }
+        }
+      }
+    },
+    "Route": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "経路"
+          }
+        }
+      }
+    },
+    "Routing and volume": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルーティングと音量"
+          }
+        }
+      }
+    },
+    "Rumble briefly so you can tell which controller this is": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どのコントローラか分かるように短く振動させます"
+          }
+        }
+      }
+    },
+    "Rumble on Left (heavy) Motor": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左（重い）モーターを振動"
+          }
+        }
+      }
+    },
+    "Rumble on Right (light) Motor": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右（軽い）モーターを振動"
+          }
+        }
+      }
+    },
+    "Run the playhead without sending anything": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何も送らずに再生位置を進める"
+          }
+        }
+      }
+    },
+    "SIMULATED": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーション"
+          }
+        }
+      }
+    },
+    "Sample rate": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サンプルレート"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Save As…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別名で保存…"
+          }
+        }
+      }
+    },
+    "Save Observation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "観察を保存"
+          }
+        }
+      }
+    },
+    "Save Recording…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録を保存…"
+          }
+        }
+      }
+    },
+    "Save lights, triggers and haptic gain per game or per player. Lights and triggers run for the test length; the active profile's haptic gain scales every haptic the Lab sends.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライト、トリガー、ハプティクスのゲインをゲームやプレイヤーごとに保存します。ライトとトリガーはテスト時間だけ動作し、使用中のプロファイルのゲインは Lab が送るすべてのハプティクスに掛かります。"
+          }
+        }
+      }
+    },
+    "Saved %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を保存しました"
+          }
+        }
+      }
+    },
+    "Saves the frames as a Tactile .tactileinput file for InputAnalysis or tactilectl.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フレームを InputAnalysis や tactilectl 用の Tactile .tactileinput ファイルとして保存します。"
+          }
+        }
+      }
+    },
+    "Scan for Microphone": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイクをスキャン"
+          }
+        }
+      }
+    },
+    "Screen Recording permission granted": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面収録の許可があります"
+          }
+        }
+      }
+    },
+    "Screen Recording permission needed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面収録の許可が必要です"
+          }
+        }
+      }
+    },
+    "Seconds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "秒"
+          }
+        }
+      }
+    },
+    "Select a connected controller in the toolbar to send outputs. You can still edit and preview here.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出力を送るにはツールバーで接続中のコントローラを選んでください。ここでの編集とプレビューはそのまま使えます。"
+          }
+        }
+      }
+    },
+    "Select a connected controller to read its capabilities.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機能を読み取るには接続中のコントローラを選んでください。"
+          }
+        }
+      }
+    },
+    "Select a controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラを選択"
+          }
+        }
+      }
+    },
+    "Select an event to edit it. Double-click a lane to add one; drag to move, drag the right edge to resize, ⌫ deletes.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントを選択して編集します。レーンをダブルクリックで追加、ドラッグで移動、右端のドラッグで長さを変更、⌫ で削除します。"
+          }
+        }
+      }
+    },
+    "Selected controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択中のコントローラ"
+          }
+        }
+      }
+    },
+    "Send both designs for the test length; Stop All releases them": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方のデザインをテスト時間だけ送ります。「すべて停止」で解除します"
+          }
+        }
+      }
+    },
+    "Send the trigger effects and lightbar colour in force at the playhead, for the test length": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置で有効なトリガーエフェクトとライトバーの色を、テスト時間だけ送ります"
+          }
+        }
+      }
+    },
+    "Sequence in high nibble": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シーケンスを上位ニブルに"
+          }
+        }
+      }
+    },
+    "Session JSON and a Markdown summary with every observation and operation.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての観察と操作を含むセッションの JSON と Markdown の要約。"
+          }
+        }
+      }
+    },
+    "Shape each adaptive trigger: choose an effect, tune it and watch the curve over the trigger's travel. The curve is drawn from the parameters, not measured from the motor.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アダプティブトリガーを形づくります: エフェクトを選んで調整し、トリガーのストロークに沿ったカーブを確かめます。カーブはパラメータから描いたもので、モーターから測定したものではありません。"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有"
+          }
+        }
+      }
+    },
+    "Short cues for connections, saves, exports, applied profiles and errors. They play on the Mac's default output, never on the controller.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続、保存、書き出し、プロファイルの適用、エラーの短い効果音です。Mac のデフォルト出力で再生し、コントローラでは鳴らしません。"
+          }
+        }
+      }
+    },
+    "Show Welcome Again": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ようこそ画面をもう一度表示"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder に表示"
+          }
+        }
+      }
+    },
+    "Show player lights": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイヤーライトを表示"
+          }
+        }
+      }
+    },
+    "Side": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "側"
+          }
+        }
+      }
+    },
+    "Simulated": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーション"
+          }
+        }
+      }
+    },
+    "Simulated controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションのコントローラ"
+          }
+        }
+      }
+    },
+    "Simulated observations are not hardware acceptance.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションでの観察は実機での合格にはなりません。"
+          }
+        }
+      }
+    },
+    "Simulated session: applying a profile sends nothing to a controller.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションのセッション: プロファイルを適用してもコントローラには何も送りません。"
+          }
+        }
+      }
+    },
+    "Simulated: no stream": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーション: ストリームなし"
+          }
+        }
+      }
+    },
+    "Simulation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーション"
+          }
+        }
+      }
+    },
+    "Simulation has no real send path to measure": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションには測定できる実際の送信経路がありません"
+          }
+        }
+      }
+    },
+    "Simulation mode provides virtual controllers with moving sticks and changing buttons. It sends nothing to hardware, and its observations are labelled as simulated in every export.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションモードでは、スティックが動きボタンが変化する仮想コントローラを使えます。ハードウェアには何も送らず、その観察はすべての書き出しでシミュレーションと表示されます。"
+          }
+        }
+      }
+    },
+    "Simulation sends no HID output. Its observations are labeled in exports.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションは HID 出力を送りません。その観察は書き出しでラベル付けされます。"
+          }
+        }
+      }
+    },
+    "Simulation sends no controller output": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションはコントローラに出力を送りません"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキップ"
+          }
+        }
+      }
+    },
+    "Snap": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スナップ"
+          }
+        }
+      }
+    },
+    "Snapshot label": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スナップショットのラベル"
+          }
+        }
+      }
+    },
+    "Sound effects volume": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "効果音の音量"
+          }
+        }
+      }
+    },
+    "Sounds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンド"
+          }
+        }
+      }
+    },
+    "Source": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソース"
+          }
+        }
+      }
+    },
+    "Speak or tap near the controller while scanning.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン中はコントローラの近くで話すか軽くたたいてください。"
+          }
+        }
+      }
+    },
+    "Speaker & Audio": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピーカーとオーディオ"
+          }
+        }
+      }
+    },
+    "Speaker playback": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピーカー再生"
+          }
+        }
+      }
+    },
+    "Speaker reports": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピーカーのレポート"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        }
+      }
+    },
+    "Start Host Microphone Haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホストのマイクでハプティクスを開始"
+          }
+        }
+      }
+    },
+    "Start This Check": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このチェックを開始"
+          }
+        }
+      }
+    },
+    "Start a haptics test to collect metrics.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メトリクスを集めるにはハプティクスのテストを開始してください。"
+          }
+        }
+      }
+    },
+    "Status: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状態: %@"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "Stereo": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステレオ"
+          }
+        }
+      }
+    },
+    "Sticks, triggers and buttons are sampled at the display rate (about 30 Hz); report intervals use each report's arrival time.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スティック、トリガー、ボタンは表示レート（約 30 Hz）でサンプリングします。レポート間隔は各レポートの到着時刻を使います。"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
+        }
+      }
+    },
+    "Stop All": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて停止"
+          }
+        }
+      }
+    },
+    "Stop every effect and return outputs to neutral (⌘.)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのエフェクトを止めて出力をニュートラルに戻す（⌘.）"
+          }
+        }
+      }
+    },
+    "Streams a file as Opus in report 0x36 at the selected path, bounded by the test length. In 0.3 the speaker shares the haptics stream; stats below come from it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを Opus としてレポート 0x36 で選択した出力先へテスト時間だけストリーミングします。0.3 ではスピーカーがハプティクスのストリームを共有し、下の統計もそこから取得します。"
+          }
+        }
+      }
+    },
+    "Strength": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強さ"
+          }
+        }
+      }
+    },
+    "Submit this much before the sound": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音よりこの分だけ早く送る"
+          }
+        }
+      }
+    },
+    "Synthesised at 3 kHz on the voice-coil actuators. Felt result unverified until you try it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボイスコイルのアクチュエータで 3 kHz で合成します。体感は試すまで未検証です。"
+          }
+        }
+      }
+    },
+    "System audio to haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムオーディオからハプティクス"
+          }
+        }
+      }
+    },
+    "Tactile Lab": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactile Lab"
+          }
+        }
+      }
+    },
+    "Tactile Lab reads controller input through Input Monitoring. Turn on Tactile Lab in System Settings → Privacy & Security → Input Monitoring, then retry.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactile Lab は入力監視でコントローラの入力を読み取ります。システム設定 → プライバシーとセキュリティ → 入力監視 で Tactile Lab をオンにしてから再試行してください。"
+          }
+        }
+      }
+    },
+    "Ten zone strengths (0–8), separated by commas": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 ゾーンの強さ（0〜8）をカンマ区切りで"
+          }
+        }
+      }
+    },
+    "Tension builds through the draw, then snaps back.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引くにつれて張力が増し、最後に戻ります。"
+          }
+        }
+      }
+    },
+    "Test": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト"
+          }
+        }
+      }
+    },
+    "Test Haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスをテスト"
+          }
+        }
+      }
+    },
+    "Test Lights": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトをテスト"
+          }
+        }
+      }
+    },
+    "Test Rumble": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "振動をテスト"
+          }
+        }
+      }
+    },
+    "Test Triggers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガーをテスト"
+          }
+        }
+      }
+    },
+    "Test length": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト時間"
+          }
+        }
+      }
+    },
+    "Test length in seconds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト時間（秒）"
+          }
+        }
+      }
+    },
+    "Tests": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト"
+          }
+        }
+      }
+    },
+    "The 11 bytes sent for this trigger": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このトリガーに送る 11 バイト"
+          }
+        }
+      }
+    },
+    "The actuator tracks are silent.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクチュエータのトラックは無音です。"
+          }
+        }
+      }
+    },
+    "The library's ControllerProfile format, for the C ABI, the bindings or another app. Scope and mute LED are Lab-only and not included.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C ABI、バインディング、ほかの App 向けのライブラリの ControllerProfile 形式です。対象とミュート LED は Lab 専用のため含まれません。"
+          }
+        }
+      }
+    },
+    "The profile is removed from Tactile Lab. Export it first if you want a copy.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルは Tactile Lab から削除されます。残したい場合は先に書き出してください。"
+          }
+        }
+      }
+    },
+    "The selected controller is offline. Outputs are disabled until it reconnects.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択中のコントローラはオフラインです。再接続するまで出力は無効です。"
+          }
+        }
+      }
+    },
+    "The welcome sheet appears the next time Tactile Lab opens.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に Tactile Lab を開いたときにようこそ画面が表示されます。"
+          }
+        }
+      }
+    },
+    "This event's type “%@” comes from a newer version. The library pattern format cannot hold it, so Save leaves it out.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このイベントの種類「%@」は新しいバージョンのものです。ライブラリのパターン形式では保持できないため、保存時に除外されます。"
+          }
+        }
+      }
+    },
+    "Timing profile": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイミングプロファイル"
+          }
+        }
+      }
+    },
+    "Touchpad": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチパッド"
+          }
+        }
+      }
+    },
+    "Touchpad contacts": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチパッドの接触"
+          }
+        }
+      }
+    },
+    "Transport": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続方式"
+          }
+        }
+      }
+    },
+    "Travel": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストローク"
+          }
+        }
+      }
+    },
+    "Trigger": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガー"
+          }
+        }
+      }
+    },
+    "Trigger Designer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガーデザイナー"
+          }
+        }
+      }
+    },
+    "Trigger travel": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガーのストローク"
+          }
+        }
+      }
+    },
+    "Triggers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガー"
+          }
+        }
+      }
+    },
+    "Try on Controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラで試す"
+          }
+        }
+      }
+    },
+    "Two taps per cycle, like hooves.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 周期に 2 回のタップ。ひづめのような感触です。"
+          }
+        }
+      }
+    },
+    "USB": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USB"
+          }
+        }
+      }
+    },
+    "Unavailable in simulation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションでは使えません"
+          }
+        }
+      }
+    },
+    "Unavailable in simulation: system audio capture never starts while simulating.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションでは使えません: シミュレーション中はシステムオーディオの取り込みを開始しません。"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り消す"
+          }
+        }
+      }
+    },
+    "Unmute this track": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このトラックのミュートを解除"
+          }
+        }
+      }
+    },
+    "Unofficial mode": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非公式モード"
+          }
+        }
+      }
+    },
+    "Unofficial mode: experimental firmware behaviour. Observe the physical result.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非公式モード: 実験的なファームウェア動作です。実際の挙動を確かめてください。"
+          }
+        }
+      }
+    },
+    "Unverified on hardware": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実機で未検証"
+          }
+        }
+      }
+    },
+    "Up to %lld controllers for local multiplayer and split screen. A controller that disconnects keeps its seat and returns as the same player.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルマルチプレイと画面分割で最大 %lld 台のコントローラを使えます。切断されたコントローラは席を保持し、同じプレイヤーとして戻ります。"
+          }
+        }
+      }
+    },
+    "Use Descriptor": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディスクリプタを使う"
+          }
+        }
+      }
+    },
+    "Use Simulation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレーションを使う"
+          }
+        }
+      }
+    },
+    "User interface sound effects are off in System Settings, so the Lab stays quiet. Turning the switch above off and on again plays them anyway.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定でユーザインターフェイスの効果音がオフのため、Lab も鳴らしません。上のスイッチをいったんオフにしてオンに戻すと、それでも再生します。"
+          }
+        }
+      }
+    },
+    "Validated presets and raw bytes. The Trigger Designer draws the curve and has a preset gallery.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検証済みのプリセットと生のバイト。トリガーデザイナーではカーブを描き、プリセットを一覧できます。"
+          }
+        }
+      }
+    },
+    "Vendor / product": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベンダー / 製品"
+          }
+        }
+      }
+    },
+    "Vibration": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "振動"
+          }
+        }
+      }
+    },
+    "Virtual duplicates": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仮想の重複"
+          }
+        }
+      }
+    },
+    "Volume": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量"
+          }
+        }
+      }
+    },
+    "Waiting for a controller": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コントローラを待っています"
+          }
+        }
+      }
+    },
+    "Waiting for a full input report": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全な入力レポートを待っています"
+          }
+        }
+      }
+    },
+    "Waiting for input": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力を待っています"
+          }
+        }
+      }
+    },
+    "Waiting for input reports.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力レポートを待っています。"
+          }
+        }
+      }
+    },
+    "Warning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告"
+          }
+        }
+      }
+    },
+    "Weapon trigger": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "銃のトリガー"
+          }
+        }
+      }
+    },
+    "What a game needs to line haptics up with its audio. Values not yet measured stay empty, never zero.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームがハプティクスを音に合わせるために必要な値です。未測定の値はゼロにせず空欄のままにします。"
+          }
+        }
+      }
+    },
+    "What did you see, feel or hear?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "見えたこと、感じたこと、聞こえたことは？"
+          }
+        }
+      }
+    },
+    "Without a length field, trailing zeros are retained because they may belong to the Opus packet.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長さフィールドがない場合、末尾のゼロは Opus パケットの一部かもしれないため保持されます。"
+          }
+        }
+      }
+    },
+    "Write a .tactiletiming file for a game (docs/Formats.md)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲーム用の .tactiletiming ファイルを書き出す（docs/Formats.md）"
+          }
+        }
+      }
+    },
+    "X %u, Y %u": {},
+    "You can change this later under Connection Options in the toolbar.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとでツールバーの「接続オプション」で変更できます。"
+          }
+        }
+      }
+    },
+    "Your physical observation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実際の観察"
+          }
+        }
+      }
+    },
+    "Zone %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゾーン %lld"
+          }
+        }
+      }
+    },
+    "Zone over travel (0 = released)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストロークのゾーン（0 = 解放）"
+          }
+        }
+      }
+    },
+    "Zoom": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ズーム"
+          }
+        }
+      }
+    },
+    "macOS asks before an app reads input devices. Tactile Lab needs Input Monitoring to read the controller's buttons, sticks and triggers.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS は App が入力デバイスを読み取る前に確認します。Tactile Lab がコントローラのボタン、スティック、トリガーを読み取るには入力監視が必要です。"
+          }
+        }
+      }
+    },
+    "macOS delivers other apps' audio through ScreenCaptureKit, which sits behind the Screen & System Audio Recording permission. Tactile Lab captures audio only; no screen content is recorded. After granting, you may need to relaunch the app.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS はほかの App のオーディオを ScreenCaptureKit で渡し、それには「画面とシステムオーディオの収録」の許可が必要です。Tactile Lab が取り込むのはオーディオだけで、画面の内容は記録しません。許可したあと、App の再起動が必要な場合があります。"
+          }
+        }
+      }
+    },
+    "ms": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ms"
+          }
+        }
+      }
+    },
+    "p50": {},
+    "p95": {},
+    "p99": {},
+    "s": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "秒"
+          }
+        }
+      }
+    },
+    "—": {}
+  },
+  "version": "1.0"
+}

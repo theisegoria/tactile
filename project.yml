@@ -9,6 +9,7 @@ options:
     macOS: '27.0'
   xcodeVersion: '27.1'
   createIntermediateGroups: true
+  developmentLanguage: en
   postGenCommand: python3 scripts/configure-icon-project.py
 packages:
   Tactile:
@@ -38,10 +39,16 @@ targets:
     platform: macOS
     sources:
       - path: App/TactileLab
-        excludes: [TactileLab.icon]
+        excludes: [TactileLab.icon, Resources/Sounds]
       - path: App/TactileLab/TactileLab.icon
         type: file
         buildPhase: resources
+      # UI sound cues (Services/AppSounds.swift): copied as the bundle's Sounds/
+      # folder. Run `xcodegen generate` after adding the folder.
+      - path: App/TactileLab/Resources/Sounds
+        type: folder
+        buildPhase: resources
+        optional: true
     dependencies:
       - package: Tactile
         product: Tactile
@@ -52,6 +59,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.tactile.lab
         PRODUCT_NAME: Tactile Lab
         ASSETCATALOG_COMPILER_APPICON_NAME: TactileLab
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         ENABLE_APP_SANDBOX: NO
         GENERATE_INFOPLIST_FILE: NO
         MARKETING_VERSION: 2.0.0

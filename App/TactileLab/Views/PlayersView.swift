@@ -76,9 +76,10 @@ private struct PlayerCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 210, alignment: .topLeading)
-        .glassEffect(.regular.tint(device == nil ? .clear : color.opacity(selected ? 0.16 : 0.07)), in: .rect(cornerRadius: 22))
+        .background(device == nil ? Color.clear : color.opacity(selected ? 0.14 : 0.06), in: .rect(cornerRadius: LabRadius.card))
+        .background(LabPalette.cardFill, in: .rect(cornerRadius: LabRadius.card))
         .overlay {
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: LabRadius.card)
                 .strokeBorder(device == nil ? AnyShapeStyle(.separator) : AnyShapeStyle(color.opacity(selected ? 0.9 : 0.35)),
                               style: StrokeStyle(lineWidth: selected ? 2 : 1, dash: device == nil ? [5, 4] : []))
         }
@@ -166,7 +167,7 @@ private struct LiveSummary: View {
                 if let b = reading.battery {
                     Label("\(b.percent)%", systemImage: b.charging == .charging ? "battery.100percent.bolt" : "battery.75percent")
                 }
-                Text("\(reading.rate, specifier: "%.0f") Hz").monospacedDigit()
+                Text(LabFormat.hz(reading.rate)).monospacedDigit()
             }
             .font(.caption2).foregroundStyle(.secondary)
             .offset(y: 22)

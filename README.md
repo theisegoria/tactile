@@ -17,7 +17,8 @@ standard input; Tactile talks to the controller's HID protocol directly for the 
 *Tactile Lab, the companion macOS app (`App/`), shown in its simulation mode: no
 controller was connected for these captures.*
 
-> Status: 0.4.0 in preparation (0.3.0 is the last release candidate). All software
+> Status: 0.5.0 in preparation (0.3.0 is the last release candidate; 0.4.0 was never
+> tagged and ships with 0.5). All software
 > gates (0–4) are built and unit-tested, but
 > **nothing has been verified on a controller yet** — see `docs/receipts/` and the
 > status column in `PROTOCOL.md`.
@@ -119,9 +120,16 @@ haptic patterns (`tactile_pattern_load_file/load_json/render/play/stop/is_playin
 `.tactileprofile`). The Python binding's tests cover them without hardware; the
 Unity, Unreal and Godot wrappers were not compiled. None of it has run on a controller.
 
+C ABI 0.5 (additive) reads trigger documents (`tactile_trigger_from_document[_file]`,
+`.tactiletrigger`): named effects authored in Tactile Lab's Trigger Designer and
+looked up by id. `docs/Formats.md` specifies every content format a game loads
+(`.tactiletrigger`, `.tactilepattern`, `.tactileprofile`, and the `.tactiletiming`
+latency and actuator profile used to schedule haptics against audio).
+
 ## Documentation
 
 - `PROTOCOL.md` — every protocol fact, its source, and verification status
+- `docs/Formats.md` — the JSON content formats (triggers, patterns, profiles, timing)
 - `TESTING.md` — manual hardware checklist
 - `docs/Permissions.md`, `docs/Sandboxing.md`, `docs/Coexistence.md`, `docs/Distribution.md`
 - `THIRD_PARTY_NOTICES.md` — attributions and licence decisions

@@ -42,14 +42,30 @@ final class LabSession {
     private(set) var microphonePermission = AVAuthorizationStatus.notDetermined
     private(set) var status = "Ready to connect"
     private(set) var activeOperation: String?
-    private(set) var errorMessage: String?
+    private(set) var errorMessage: String? {
+        didSet { if let errorMessage, errorMessage != oldValue { sounds?.play(.error) } }
+    }
     private(set) var diagnostics = LabDiagnostics()
     private(set) var operations: [OperationReceipt] = []
     var observations = GuidedCheck.all.map { GuidedObservation(id: $0.id, title: $0.title) }
     private(set) var snapshots: [FeatureSnapshot] = []
     private(set) var candidates: [UplinkCandidate] = []
     private(set) var recordings: [String] = []
-    var duration = 3.0
+    var duration = LabSession.storedDefaultDuration
+    /// Settings › General › Test length (seconds), used for new sessions.
+    static let defaultDurationKey = "defaultTestDuration"
+    static var storedDefaultDuration: Double {
+        let v = UserDefaults.standard.double(forKey: defaultDurationKey)
+        return v.isFinite && (0.1...60).contains(v) ? v : 3
+    }
+    /// UI sound cues (Settings › Sounds). Nil plays nothing (tests).
+    @ObservationIgnored var sounds: AppSounds? {
+        didSet { sounds?.isSilenced = { [weak self] in self?.isOutputActive ?? false } }
+    }
+    /// True while the Lab is driving the controller or capturing audio
+    /// (tests, triggers, patterns, speaker, system audio, microphone):
+    /// UI cues are held back then.
+    var isOutputActive: Bool { activeOperation != nil }
     /// The profile store whose active profile sets the haptics master gain.
     @ObservationIgnored weak var profiles: LabProfileStore?
     /// Master gain (0–1) every haptic is sent with: the active profile's
@@ -181,12 +197,14 @@ final class LabSession {
                 bridge?.hidDeviceConnected(address)
             }
             if selectedID == nil || selectedID == controller.id { select(controller.id) }
+            sounds?.play(.controllerConnected)
         case .disconnected(let controller):
             if let index = devices.firstIndex(where: { $0.id == controller.id }) { devices[index].connected = false }
             if let assigner { assigner.handle(event); slots = assigner.slots }
             boardTasks.removeValue(forKey: controller.id)?.cancel()
             if let address = addresses.removeValue(forKey: controller.id) { bridge?.hidDeviceDisconnected(address) }
             if selectedID == controller.id { select(controller.id); status = "Disconnected. Waiting for the selected controller." }
+            sounds?.play(.controllerDisconnected)
         case .failed(let info, let error):
             errorMessage = "\(info.model.displayName): \(error)"
             status = "Connection failed. Check permission, Bluetooth pairing, and other apps using exclusive access."
@@ -428,11 +446,17 @@ final class LabSession {
         let report = report()
         let destination = directory.appendingPathComponent("Tactile Lab \(Date().formatted(.iso8601).replacingOccurrences(of: ":", with: "-"))")
         Task {
-            do { try await DiagnosticsService.export(report, to: destination); status = "Exported session to \(destination.path)" }
+            do {
+                try await DiagnosticsService.export(report, to: destination)
+                status = "Exported session to \(destination.path)"
+                sounds?.play(.exportComplete)
+            }
             catch { errorMessage = error.localizedDescription }
         }
     }
 
+    /// Shows a one-line confirmation in the status bar.
+    func note(_ message: String) { status = message }
     func clearError() { errorMessage = nil }
     func showError(_ error: any Error) { errorMessage = Self.describe(error) }
     private static func describe(_ error: any Error) -> String {

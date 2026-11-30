@@ -11,7 +11,7 @@ struct LabRootView: View {
                 .navigationSplitViewColumnWidth(min: 210, ideal: 236, max: 300)
         } detail: {
             detail
-                .navigationTitle(session.tab.rawValue)
+                .navigationTitle(Text(session.tab.title))
                 .navigationSubtitle(subtitle)
         }
         .onAppear {
@@ -59,7 +59,7 @@ struct LabRootView: View {
         List(selection: Binding(get: { session.tab }, set: { if let t = $0 { session.tab = t } })) {
             Section("Lab") {
                 ForEach(LabTab.allCases) { tab in
-                    Label(tab.rawValue, systemImage: tab.symbol).tag(tab)
+                    Label { Text(tab.title) } icon: { Image(systemName: tab.symbol) }.tag(tab)
                 }
             }
             if !session.devices.isEmpty {
@@ -90,14 +90,14 @@ struct LabRootView: View {
             if session.permission != .granted && !session.simulated { permissionBanner }
             if let error = session.errorMessage {
                 HStack(alignment: .top) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(LabPalette.danger).accessibilityLabel("Error")
                     Text(error).textSelection(.enabled).accessibilityIdentifier("operationError")
                     Spacer()
                     Button("Dismiss", systemImage: "xmark") { session.clearError() }.labelStyle(.iconOnly)
                 }
-                .padding(12)
-                .glassEffect(.regular.tint(.orange.opacity(0.15)), in: .rect(cornerRadius: 16))
-                .padding([.horizontal, .top], 16)
+                .padding(LabSpacing.s)
+                .labNoticeSurface(LabPalette.danger)
+                .padding([.horizontal, .top], LabSpacing.m)
             }
             Group {
                 switch session.tab {
@@ -155,9 +155,9 @@ struct LabRootView: View {
             Button("Open Settings") { InputMonitoringPermission.openSystemSettings() }
             Button("Retry") { Task { await session.reconnect() } }
         }
-        .padding(12)
-        .glassEffect(.regular.tint(.yellow.opacity(0.15)), in: .rect(cornerRadius: 16))
-        .padding([.horizontal, .top], 16)
+        .padding(LabSpacing.s)
+        .labNoticeSurface(LabPalette.caution)
+        .padding([.horizontal, .top], LabSpacing.m)
     }
 
     private var connectionOptions: some View {
@@ -215,7 +215,7 @@ private struct ControllerBatteryLabel: View {
 
 private struct ReportRateLabel: View {
     var readings: LiveReadings
-    var body: some View { Text("Local session · \(readings.rate, specifier: "%.0f") Hz").monospacedDigit() }
+    var body: some View { Text("Local session · \(LabFormat.hz(readings.rate))").monospacedDigit() }
 }
 
 struct DurationControl: View {

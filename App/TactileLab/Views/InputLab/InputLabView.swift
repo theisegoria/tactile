@@ -126,7 +126,7 @@ struct InputLabView: View {
             Button("Dismiss", systemImage: "xmark") { store.clearMessage() }.labelStyle(.iconOnly).buttonStyle(.borderless)
         }
         .padding(.horizontal, 14).padding(.vertical, 9)
-        .glassEffect(.regular, in: .capsule)
+        .labNoticeSurface(.secondary)
         .accessibilityIdentifier("inputLabMessage")
     }
 
@@ -226,6 +226,7 @@ struct InputLabView: View {
         do {
             let written = try InputLabStore.write(store.healthReport(session: session), to: folder)
             store.show("Exported the health report to \(written.path).")
+            session.sounds?.play(.exportComplete)
         } catch { session.showError(error) }
     }
 }

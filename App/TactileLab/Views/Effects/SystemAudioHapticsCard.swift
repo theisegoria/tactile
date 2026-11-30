@@ -148,8 +148,8 @@ struct SystemAudioHapticsCard: View {
             let reduction = running ? monitor.gainReductionDB : 0
             let db = 20 * log10(max(Double(level), 1e-6))
             VStack(alignment: .leading, spacing: 4) {
-                meter("Level", fraction: (db + 60) / 60, text: level > 0 ? String(format: "%.0f dBFS", db) : "—", tint: .green)
-                meter("Gain reduction", fraction: Double(reduction) / 24, text: String(format: "%.1f dB", reduction), tint: .orange)
+                meter("Level", fraction: (db + 60) / 60, text: level > 0 ? "\(Double(db).formatted(.number.precision(.fractionLength(0)))) dBFS" : "—", tint: .green)
+                meter("Gain reduction", fraction: Double(reduction) / 24, text: LabFormat.decibels(Double(reduction)), tint: .orange)
             }
         }
         .accessibilityElement(children: .combine)

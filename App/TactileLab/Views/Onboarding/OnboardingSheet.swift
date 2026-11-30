@@ -137,7 +137,7 @@ struct OnboardingSheet: View {
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(tint)
                 .frame(width: 64, height: 64)
-                .glassEffect(.regular.tint(tint.opacity(0.18)), in: .rect(cornerRadius: 18))
+                .background(tint.opacity(0.15), in: .rect(cornerRadius: LabRadius.card))
                 .accessibilityHidden(true)
             Text(title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
             Text(text).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

@@ -24,6 +24,7 @@ haptics pump statistics.
 | `tactile_pattern_load_file` / `_duration` / `_render` / `_free` | `Pattern.load(path)`, `.duration`, `.render()` (freed with the object) |
 | `tactile_pattern_play` / `_stop` / `_is_playing` | `Controller.play_pattern(p)`, `.stop_pattern()`, `.pattern_playing` |
 | `tactile_profile_apply_file` / `_json` | `Controller.apply_profile(path)`, `.apply_profile_json(text)` |
+| `tactile_trigger_from_document` / `_file` (0.5) | `TriggerEffect.from_document(json, id)`, `.from_document_file(path, id)` → `(effect, side)` |
 
 Patterns are `.tactilepattern` files (Tactile Lab's Composer saves them);
 profiles are `.tactileprofile` files (Tactile Lab's Profiles screen exports

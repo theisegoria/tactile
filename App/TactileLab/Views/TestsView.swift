@@ -43,7 +43,7 @@ struct TestsView: View {
                     if let kind = LabEmptyState.kind(for: session) {
                         LabEmptyStateView(kind: kind, session: session)
                             .frame(maxWidth: .infinity, minHeight: 200)
-                            .glassEffect(.regular, in: .rect(cornerRadius: 22))
+                            .labCardSurface()
                     }
                     LabCard(title: "Instructions", symbol: "list.number") {
                         VStack(alignment: .leading, spacing: 12) {
@@ -121,7 +121,7 @@ struct TestsView: View {
             .font(.callout.weight(.medium))
             .foregroundStyle(Self.color(state))
             .padding(.horizontal, 10).padding(.vertical, 5)
-            .glassEffect(.regular.tint(Self.color(state).opacity(0.15)), in: .capsule)
+            .background(Self.color(state).opacity(0.14), in: .capsule)
     }
 
     static func symbol(_ state: ObservationResult) -> String {

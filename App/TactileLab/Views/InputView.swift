@@ -55,7 +55,8 @@ struct InputView: View {
                                 Text(button.name).font(.caption.weight(active ? .semibold : .medium))
                                     .frame(maxWidth: .infinity).padding(.vertical, 7)
                                     .foregroundStyle(active ? Color.white : .secondary)
-                                    .glassEffect(active ? .regular.tint(.accentColor.opacity(0.75)) : .regular, in: .capsule)
+                                    .background(active ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.fill.quaternary), in: .capsule)
+                                    .accessibilityAddTraits(active ? .isSelected : [])
                                     .animation(.easeOut(duration: 0.12), value: active)
                                     .accessibilityLabel(button.name).accessibilityValue(active ? "Pressed" : "Released")
                             }

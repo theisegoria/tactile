@@ -175,9 +175,9 @@ struct StreamStatsView: View {
                 }
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
                     GridRow {
-                        stat("Buffered", buffered.map { String(format: "%.1f ms", $0) })
-                        stat("Report period", String(format: "%.3f ms", period))
-                        stat("Est. latency", buffered.map { String(format: "%.1f ms", $0 + period + (send ?? 0) / 1000) })
+                        stat("Buffered", buffered.map { LabFormat.ms($0) })
+                        stat("Report period", LabFormat.ms(period, digits: 3))
+                        stat("Est. latency", buffered.map { LabFormat.ms($0 + period + (send ?? 0) / 1000) })
                     }
                     GridRow {
                         stat("Speaker reports", c.map { "\($0.speakerReportCount)" })
@@ -196,8 +196,8 @@ struct StreamStatsView: View {
         Label(text, systemImage: on ? "circle.fill" : "circle")
             .font(.caption.weight(.medium))
             .foregroundStyle(on ? .green : .secondary)
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .glassEffect(.regular, in: .capsule)
+            .padding(.horizontal, LabSpacing.xs).padding(.vertical, 3)
+            .background(.fill.quaternary, in: .capsule)
     }
 
     private func stat(_ title: String, _ value: String?) -> some View {

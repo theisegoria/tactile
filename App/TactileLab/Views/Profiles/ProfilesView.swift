@@ -54,7 +54,7 @@ struct ProfilesView: View {
                 }
                 if let error = store.lastError {
                     Label(error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        .padding(12).glassEffect(.regular.tint(.orange.opacity(0.15)), in: .rect(cornerRadius: 16))
+                        .padding(LabSpacing.s).labNoticeSurface(LabPalette.danger)
                 }
                 if session.simulated {
                     Label("Simulated session: applying a profile sends nothing to a controller.", systemImage: "testtube.2")
@@ -116,14 +116,14 @@ struct ProfilesView: View {
                 Spacer(minLength: 0)
                 if active {
                     Text("Active").font(.caption.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 3)
-                        .glassEffect(.regular.tint(.accentColor.opacity(0.35)), in: .capsule)
+                        .foregroundStyle(.white).background(Color.accentColor, in: .capsule)
                 }
             }
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 4) {
                 row("Player LEDs", profile.playerLEDs == 0 ? "Off" : "\(profile.playerLEDs)")
                 row("L2", profile.leftTrigger.summary)
                 row("R2", profile.rightTrigger.summary)
-                row("Haptic gain", String(format: "%.2f", profile.hapticGain))
+                row("Haptic gain", LabFormat.percent(Double(profile.hapticGain)))
             }
             .font(.caption)
             HStack(spacing: 8) {
@@ -152,9 +152,10 @@ struct ProfilesView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .glassEffect(.regular.tint(Color(profile.lightbar).opacity(active ? 0.16 : 0.06)), in: .rect(cornerRadius: 22))
+        .background(Color(profile.lightbar).opacity(active ? 0.14 : 0.05), in: .rect(cornerRadius: LabRadius.card))
+        .background(LabPalette.cardFill, in: .rect(cornerRadius: LabRadius.card))
         .overlay {
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: LabRadius.card)
                 .strokeBorder(active ? AnyShapeStyle(Color(profile.lightbar).opacity(0.8)) : AnyShapeStyle(.separator), lineWidth: active ? 2 : 1)
         }
         .accessibilityElement(children: .contain)
@@ -189,7 +190,7 @@ struct ProfilesView: View {
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = suggested.replacingOccurrences(of: "/", with: "-")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { try store.export(ids, to: url) } catch { session.showError(error) }
+        do { try store.export(ids, to: url); session.sounds?.play(.exportComplete) } catch { session.showError(error) }
     }
 
     static let libraryType = UTType(filenameExtension: ControllerProfile.fileExtension, conformingTo: .json) ?? .json
@@ -199,6 +200,9 @@ struct ProfilesView: View {
         panel.allowedContentTypes = [Self.libraryType]
         panel.nameFieldStringValue = "\(profile.name).\(ControllerProfile.fileExtension)".replacingOccurrences(of: "/", with: "-")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { try profile.controllerProfile.encoded().write(to: url, options: .atomic) } catch { session.showError(error) }
+        do {
+            try profile.controllerProfile.encoded().write(to: url, options: .atomic)
+            session.sounds?.play(.exportComplete)
+        } catch { session.showError(error) }
     }
 }

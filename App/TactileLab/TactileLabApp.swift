@@ -11,15 +11,21 @@ struct TactileLabApp: App {
         Window("Tactile Lab", id: "lab") {
             LabRootView(session: session)
                 .labOnboarding(session: session)
-                .frame(minWidth: 860, minHeight: 660)
+                .frame(minWidth: LabLayout.minimumWindow.width, minHeight: LabLayout.minimumWindow.height)
                 .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("--dark") ? .dark : (ProcessInfo.processInfo.arguments.contains("--light") ? .light : nil))
-                .task { delegate.session = session; session.profiles = .shared; await session.start() }
+                .tint(LabPalette.accent)
+                .task {
+                    delegate.session = session
+                    session.profiles = .shared
+                    session.sounds = .shared
+                    await session.start()
+                }
                 .onChange(of: scenePhase) { _, phase in if phase == .active { session.refreshPermissions() } }
         }
         .keyboardShortcut("0", modifiers: .command)
-        .defaultSize(width: ProcessInfo.processInfo.arguments.contains("--minimum-window") ? 860 : 1060,
-                     height: ProcessInfo.processInfo.arguments.contains("--minimum-window") ? 660 : 790)
-        .defaultLaunchBehavior(.presented)
+        .defaultSize(ProcessInfo.processInfo.arguments.contains("--minimum-window") ? LabLayout.minimumWindow : LabLayout.defaultWindow)
+        // Unit tests host the app but never need its window.
+        .defaultLaunchBehavior(LabEnvironment.isUnitTesting ? .suppressed : .presented)
         .restorationBehavior(ProcessInfo.processInfo.arguments.contains("--simulate") ? .disabled : .automatic)
         .windowResizability(.contentMinSize)
         .commands {
@@ -33,12 +39,18 @@ struct TactileLabApp: App {
                 // ⌘1–⌘9 for the first nine sections (⌘0 opens the window).
                 ForEach(Array(LabTab.allCases.enumerated()), id: \.element.id) { index, tab in
                     if index < 9 {
-                        Button(tab.rawValue) { session.tab = tab }.keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+                        Button { session.tab = tab } label: { Text(tab.title) }
+                            .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
                     } else {
-                        Button(tab.rawValue) { session.tab = tab }
+                        Button { session.tab = tab } label: { Text(tab.title) }
                     }
                 }
             }
+        }
+
+        Settings {
+            LabSettingsView(sounds: .shared)
+                .tint(LabPalette.accent)
         }
 
         MenuBarExtra {
@@ -78,4 +90,10 @@ final class LabAppDelegate: NSObject, NSApplicationDelegate {
         deadline?.cancel()
         sender.reply(toApplicationShouldTerminate: true)
     }
+}
+
+/// Facts about how the app was launched.
+enum LabEnvironment {
+    /// True inside the unit-test host (no window, no audio device).
+    static let isUnitTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
 }

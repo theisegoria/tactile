@@ -29,7 +29,7 @@ struct ComposerView: View {
                 NoControllerNotice(session: session)
                 transport
                 LabCard(title: model.document.name + (model.dirty ? " — Edited" : ""), symbol: "timeline.selection",
-                        subtitle: "\(model.document.tracks.flatMap(\.events).count) events · \(String(format: "%.2f", model.document.contentEnd)) s of content") {
+                        subtitle: "\(model.document.tracks.flatMap(\.events).count) events · \(model.document.contentEnd.formatted(.number.precision(.fractionLength(2)))) s of content") {
                     addMenu
                 } content: {
                     ComposerTimeline(model: model)
@@ -72,8 +72,10 @@ struct ComposerView: View {
                     Button("New Pattern") { model.newDocument(undoManager: undoManager) }
                     Button("Open…") { run { try model.open(undoManager: undoManager) } }
                     Divider()
-                    Button("Save") { run { try model.save() } }
-                    Button("Save As…") { run { try model.save(as: true) } }
+                    Button("Save") { run { if try model.save() { session.sounds?.play(.patternSaved) } } }
+                        .keyboardShortcut("s", modifiers: .command)
+                    Button("Save As…") { run { if try model.save(as: true) { session.sounds?.play(.patternSaved) } } }
+                        .keyboardShortcut("s", modifiers: [.command, .shift])
                     Divider()
                     Button("Rename…") { newName = model.document.name; renaming = true }
                 } label: {
@@ -132,8 +134,8 @@ struct ComposerView: View {
                         .disabled(!session.canOperate)
                         .help("Send the trigger effects and lightbar colour in force at the playhead, for the test length")
                     Spacer(minLength: 8)
-                    Text(String(format: "%06.3f s", model.playhead)).font(.title3.monospacedDigit())
-                        .accessibilityLabel("Playhead \(String(format: "%.2f", model.playhead)) seconds")
+                    Text(Duration.seconds(model.playhead).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 2, fractionalSecondsLength: 3)))).font(.title3.monospacedDigit())
+                        .accessibilityLabel("Playhead \(model.playhead.formatted(.number.precision(.fractionLength(2)))) seconds")
                 }
                 HStack(spacing: 14) {
                     Button("Undo", systemImage: "arrow.uturn.backward") { undoManager?.undo() }

@@ -202,21 +202,24 @@ final class ComposerModel {
         rerender()
     }
 
-    func save(as forceAsk: Bool = false) throws {
+    /// Saves the pattern; returns false when the user cancelled the panel.
+    @discardableResult
+    func save(as forceAsk: Bool = false) throws -> Bool {
         var url = fileURL
         if url == nil || forceAsk {
             let panel = NSSavePanel()
             panel.allowedContentTypes = [.tactilePattern]
             panel.nameFieldStringValue = "\(document.name).\(ComposerDocument.fileExtension)"
             panel.canCreateDirectories = true
-            guard panel.runModal() == .OK, let chosen = panel.url else { return }
+            guard panel.runModal() == .OK, let chosen = panel.url else { return false }
             url = chosen
         }
-        guard let url else { return }
+        guard let url else { return false }
         try document.patternData().write(to: url, options: .atomic)
         fileURL = url; dirty = false
         let dropped = document.unsupportedEventCount
         notes = dropped > 0 ? ["\(dropped) event(s) of a kind the pattern format does not hold were not saved."] : []
+        return true
     }
 
     func rename(_ name: String, undoManager: UndoManager?) {

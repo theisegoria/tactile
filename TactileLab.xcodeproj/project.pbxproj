@@ -9,16 +9,19 @@
 /* Begin PBXBuildFile section */
 		03006FE2C2488853A76085AB /* LabCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42CE0653C41E3EF71B9F87F6 /* LabCard.swift */; };
 		04ADD3459C63D0CC6B336841 /* InputLabHealthReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3760537C883827C3CF807E08 /* InputLabHealthReport.swift */; };
+		08AA711C7931EE0DADFA60A8 /* TimingProfileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11437FAB93ADA696420E24AF /* TimingProfileModel.swift */; };
 		0E7B99967073AE1442F543B1 /* InputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE46081E9B123EF593E97744 /* InputView.swift */; };
 		12760962F051E46FDE086844 /* LabCardParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6039D590346F13651816B4B5 /* LabCardParts.swift */; };
 		14FC6B85250BB16E656A2E68 /* ProfileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53143E7A746078E3F8B3BC5A /* ProfileModels.swift */; };
 		1866FF130EF6314874191DD7 /* TactileLab.icon in Resources */ = {isa = PBXBuildFile; fileRef = FF9882AFBEE07761B289BEF7 /* TactileLab.icon */; };
 		1C009275C1CB567446BE00CE /* InputLabStickCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB522B399DB32CF8F1A0F58 /* InputLabStickCard.swift */; };
 		1F0C9199F13F207DAB4A8427 /* OnboardingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70A462511787F664A784E8C /* OnboardingSheet.swift */; };
+		1F464127D0835C2C9D513429 /* LabSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89513DE8DD80FB043F16E0B /* LabSettingsView.swift */; };
 		21A649B5F8DC4B23C46A91AF /* TriggerDesignerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0D65E8B63F69C801F89396 /* TriggerDesignerView.swift */; };
 		21B9EA7A585712186BD20215 /* TriggerParameterEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E076393BB9A133CE23F81299 /* TriggerParameterEditor.swift */; };
 		22112CA80CB0BE904B470E1E /* EffectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA2849BB92392E532E514F6 /* EffectsView.swift */; };
 		221BE5C8CA5DD3E737E4479B /* InputLabRecording.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFCC89545FAE50885595B3AA /* InputLabRecording.swift */; };
+		2E5254E699253488A0CA6D0A /* TimingProfileCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9C2D6DCAF9F45615D54124 /* TimingProfileCard.swift */; };
 		33146F43AE427B9847DCE9A0 /* InputLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3BE1582A7D7BD6179655A24 /* InputLabView.swift */; };
 		34BF3364E382BAD11F18761C /* ProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD7C3F27795B5512E085727 /* ProfilesView.swift */; };
 		373C74405166548F3E426EDE /* LabMenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CAFE56629937055D90727E /* LabMenuBarContent.swift */; };
@@ -29,7 +32,10 @@
 		408D86799B5F21EB6CC168B8 /* TestsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2046C472620EF963F29AE2C /* TestsView.swift */; };
 		42AE9174B69655477E4CE564 /* LabSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2590748E86C9DA795EB077D /* LabSession.swift */; };
 		46DA9DD0A46AA733742BA7E2 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6B23A50BB5BF8D9DE576C8F /* SessionTests.swift */; };
+		4B8A01B1594B71D11A322B68 /* TriggerDocumentFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3CF11A8637D95467A9280E /* TriggerDocumentFiles.swift */; };
+		5A58CB1B9690D3A1AF3E6450 /* LabDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1239FE6E18BCD20C6FC6F44F /* LabDesign.swift */; };
 		5D3257B51EE2B5FDD5BD5E70 /* TactileLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B86AB5CF57CAA2DEE3DB63 /* TactileLabApp.swift */; };
+		686A18FCB9C9ABF26D7D94CA /* AppSoundsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA8CF5AD3BE583E87A5E7A7 /* AppSoundsTests.swift */; };
 		6D0D648A3CAE0EC1242B8639 /* PlayersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE8293400FC63263EF99AF3 /* PlayersView.swift */; };
 		6EC20CD4E104D362FF06BE40 /* ComposerTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = E699339808F0D3DC98CC058D /* ComposerTimeline.swift */; };
 		6F340DB4335A231030C1A8FC /* SystemAudioHapticsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA434DF091A0F6714F59B730 /* SystemAudioHapticsCard.swift */; };
@@ -44,9 +50,13 @@
 		87F3CF5183C6779E9E72BE71 /* LabEmptyStates.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC733FB33BA5840466775FA6 /* LabEmptyStates.swift */; };
 		926AE7128C758FDAB618C1FD /* LabModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69D9259E306C4360EE0F4857 /* LabModels.swift */; };
 		98F0BC70B876682EEC9EE013 /* ProfileEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15E9E1CF030BA6BC78234C53 /* ProfileEditorSheet.swift */; };
+		9A14E381B310B054CACC8BEA /* AppSounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82A9BC93170CAF5122096C88 /* AppSounds.swift */; };
+		A41B81094848EBFF279DCCC6 /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = 7C9C209969214E437398391C /* Sounds */; };
 		A4219B5915B280F8029D4D89 /* InputLabStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FA932B713E46D3E75B27AF /* InputLabStore.swift */; };
 		A43377246A66646A4C4A7937 /* DiagnosticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCEBBDF7DC59926F804ABAA6 /* DiagnosticsService.swift */; };
 		AC460B34F074D5D281B93C62 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33204A160FAEAE5EEB251769 /* Assets.xcassets */; };
+		B807B8A9C979EFCFD55BB1AA /* AuthoringExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C5C8D856AB283CFEAC3855 /* AuthoringExportTests.swift */; };
+		BCA2C914A2B6A3463B3381A4 /* ScreenRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D89212117A4B1A0559472A9 /* ScreenRenderTests.swift */; };
 		BD389F604DF0754A798A5980 /* GuidedCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F9153FF686BB225228C7B5 /* GuidedCheck.swift */; };
 		BDFDF30BED5461E8A939FDBD /* ControllerOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A63F1CD36ADAB2C1A32E87 /* ControllerOperations.swift */; };
 		BE8A94C07A143FF38392C176 /* ProfileLabStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F5AFE36FB2B17D83DB4E1F /* ProfileLabStore.swift */; };
@@ -59,6 +69,7 @@
 		DBC8CA0F48CAD7BFD25A3830 /* ComposerTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968697B86F83790DE1E62F46 /* ComposerTrigger.swift */; };
 		DCFAD57B575A5A95754E98A6 /* ProfileStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F77061A226B4766445BA11 /* ProfileStoreTests.swift */; };
 		DD4D97DBE1BF9A91C6F3823F /* ComposerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDFB9BE53E3DDACABC832C6 /* ComposerModel.swift */; };
+		DD99383BCF8DAC7B73D06520 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 570DB718514C7113F05E9527 /* Localizable.xcstrings */; };
 		E0D9AF5BBB776078A69A5548 /* ComposerInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061BB30C1AE40022E359C3B9 /* ComposerInspector.swift */; };
 		E14906A0E99CCCBB752AED15 /* ComposerPatternTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734D353E135979D5BCC0D1D2 /* ComposerPatternTests.swift */; };
 		ECC809FDF7B4E2DE4865C086 /* InputLabAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72BF65371EB0F0CEF80F633E /* InputLabAnalysis.swift */; };
@@ -87,11 +98,16 @@
 		061BB30C1AE40022E359C3B9 /* ComposerInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerInspector.swift; sourceTree = "<group>"; };
 		0D220BD136177BEF0FBED642 /* TactileLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TactileLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0DD7C3F27795B5512E085727 /* ProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesView.swift; sourceTree = "<group>"; };
+		0F3CF11A8637D95467A9280E /* TriggerDocumentFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerDocumentFiles.swift; sourceTree = "<group>"; };
+		11437FAB93ADA696420E24AF /* TimingProfileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingProfileModel.swift; sourceTree = "<group>"; };
+		1239FE6E18BCD20C6FC6F44F /* LabDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabDesign.swift; sourceTree = "<group>"; };
 		12FA932B713E46D3E75B27AF /* InputLabStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabStore.swift; sourceTree = "<group>"; };
 		15E9E1CF030BA6BC78234C53 /* ProfileEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditorSheet.swift; sourceTree = "<group>"; };
+		1D89212117A4B1A0559472A9 /* ScreenRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRenderTests.swift; sourceTree = "<group>"; };
 		21F77061A226B4766445BA11 /* ProfileStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStoreTests.swift; sourceTree = "<group>"; };
 		33204A160FAEAE5EEB251769 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3760537C883827C3CF807E08 /* InputLabHealthReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabHealthReport.swift; sourceTree = "<group>"; };
+		3BA8CF5AD3BE583E87A5E7A7 /* AppSoundsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSoundsTests.swift; sourceTree = "<group>"; };
 		416C7BD07CE732AEBF5C014E /* ScreenshotTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTour.swift; sourceTree = "<group>"; };
 		42CE0653C41E3EF71B9F87F6 /* LabCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabCard.swift; sourceTree = "<group>"; };
 		43374D3776EA906F3BD9D9BC /* InputLabStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabStoreTests.swift; sourceTree = "<group>"; };
@@ -99,7 +115,7 @@
 		503741E72C65CE510C91BE4F /* AudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioView.swift; sourceTree = "<group>"; };
 		53143E7A746078E3F8B3BC5A /* ProfileModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileModels.swift; sourceTree = "<group>"; };
 		53BCE0AF6AECE0CA3BD003E1 /* SystemAudioHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAudioHaptics.swift; sourceTree = "<group>"; };
-		5B2344ACD93B5C02BD183905 /* lab-library */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "lab-library"; path = .; sourceTree = SOURCE_ROOT; };
+		570DB718514C7113F05E9527 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		5EB522B399DB32CF8F1A0F58 /* InputLabStickCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabStickCard.swift; sourceTree = "<group>"; };
 		6039D590346F13651816B4B5 /* LabCardParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabCardParts.swift; sourceTree = "<group>"; };
 		69D9259E306C4360EE0F4857 /* LabModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabModels.swift; sourceTree = "<group>"; };
@@ -109,6 +125,8 @@
 		734D353E135979D5BCC0D1D2 /* ComposerPatternTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerPatternTests.swift; sourceTree = "<group>"; };
 		77F9153FF686BB225228C7B5 /* GuidedCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedCheck.swift; sourceTree = "<group>"; };
 		7C982DF31DD23CC0B6153247 /* InputLabPollingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabPollingCard.swift; sourceTree = "<group>"; };
+		7C9C209969214E437398391C /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sounds; path = App/TactileLab/Resources/Sounds; sourceTree = SOURCE_ROOT; };
+		82A9BC93170CAF5122096C88 /* AppSounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSounds.swift; sourceTree = "<group>"; };
 		87B86AB5CF57CAA2DEE3DB63 /* TactileLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TactileLabApp.swift; sourceTree = "<group>"; };
 		89A63F1CD36ADAB2C1A32E87 /* ControllerOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerOperations.swift; sourceTree = "<group>"; };
 		8BA60946510E917A52B25110 /* SystemAudioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAudioTests.swift; sourceTree = "<group>"; };
@@ -122,9 +140,11 @@
 		A70A462511787F664A784E8C /* OnboardingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSheet.swift; sourceTree = "<group>"; };
 		AA434DF091A0F6714F59B730 /* SystemAudioHapticsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAudioHapticsCard.swift; sourceTree = "<group>"; };
 		B3BE1582A7D7BD6179655A24 /* InputLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabView.swift; sourceTree = "<group>"; };
+		B89513DE8DD80FB043F16E0B /* LabSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabSettingsView.swift; sourceTree = "<group>"; };
 		C35FE125E315B47C5A37FDF0 /* ComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerView.swift; sourceTree = "<group>"; };
 		CBE8293400FC63263EF99AF3 /* PlayersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersView.swift; sourceTree = "<group>"; };
 		CC733FB33BA5840466775FA6 /* LabEmptyStates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabEmptyStates.swift; sourceTree = "<group>"; };
+		CC7C02FDB6B1A2797D49DEA4 /* tactile */ = {isa = PBXFileReference; lastKnownFileType = folder; name = tactile; path = .; sourceTree = SOURCE_ROOT; };
 		CCEBBDF7DC59926F804ABAA6 /* DiagnosticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsService.swift; sourceTree = "<group>"; };
 		CFA2849BB92392E532E514F6 /* EffectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsView.swift; sourceTree = "<group>"; };
 		CFCC89545FAE50885595B3AA /* InputLabRecording.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabRecording.swift; sourceTree = "<group>"; };
@@ -135,8 +155,10 @@
 		D97BF6B1BCAB08D2FBD5016E /* TactileLabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TactileLabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E076393BB9A133CE23F81299 /* TriggerParameterEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerParameterEditor.swift; sourceTree = "<group>"; };
 		E2590748E86C9DA795EB077D /* LabSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabSession.swift; sourceTree = "<group>"; };
+		E2C5C8D856AB283CFEAC3855 /* AuthoringExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthoringExportTests.swift; sourceTree = "<group>"; };
 		E699339808F0D3DC98CC058D /* ComposerTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerTimeline.swift; sourceTree = "<group>"; };
 		E97B3CB0543655BEABBF367E /* TactileLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TactileLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC9C2D6DCAF9F45615D54124 /* TimingProfileCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingProfileCard.swift; sourceTree = "<group>"; };
 		EF3C6A3AF753A7CF45079AB4 /* ComposerPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerPattern.swift; sourceTree = "<group>"; };
 		F2E7949EC60661AB9B4F557A /* ControllerDiagram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerDiagram.swift; sourceTree = "<group>"; };
 		F469BEFB9C7243E4226CFBFA /* LabUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabUITests.swift; sourceTree = "<group>"; };
@@ -158,6 +180,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0BE8BA9FE10C4B40B812AE0F /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				EC9C2D6DCAF9F45615D54124 /* TimingProfileCard.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
 		11F13F1A40BBA33DE16E2240 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -175,8 +205,18 @@
 				69F5AFE36FB2B17D83DB4E1F /* ProfileLabStore.swift */,
 				53143E7A746078E3F8B3BC5A /* ProfileModels.swift */,
 				53BCE0AF6AECE0CA3BD003E1 /* SystemAudioHaptics.swift */,
+				11437FAB93ADA696420E24AF /* TimingProfileModel.swift */,
+				0F3CF11A8637D95467A9280E /* TriggerDocumentFiles.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		33721FC8895FB8CE7DFEC154 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				1239FE6E18BCD20C6FC6F44F /* LabDesign.swift */,
+			);
+			path = Design;
 			sourceTree = "<group>";
 		};
 		4B8AF9C8D6C3F2299E25A272 /* Profiles */ = {
@@ -215,6 +255,14 @@
 			path = MenuBar;
 			sourceTree = "<group>";
 		};
+		7F2568D1A6ACE33E15AE5932 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B89513DE8DD80FB043F16E0B /* LabSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
 		894256ACDA0EDC293CF438FF = {
 			isa = PBXGroup;
 			children = (
@@ -222,6 +270,14 @@
 				D28A4E72E030F1D317FF3F9C /* Packages */,
 				8F8100163EECD0AD5A4B957F /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		8F5946813B0C6D30D4A52599 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7C9C209969214E437398391C /* Sounds */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		8F8100163EECD0AD5A4B957F /* Products */ = {
@@ -237,6 +293,7 @@
 		917D3B32BCA4100CFF7FBC98 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				82A9BC93170CAF5122096C88 /* AppSounds.swift */,
 				89A63F1CD36ADAB2C1A32E87 /* ControllerOperations.swift */,
 				9D1818899A5646A6DB3CCABC /* ControllerOperations+Speaker.swift */,
 				CCEBBDF7DC59926F804ABAA6 /* DiagnosticsService.swift */,
@@ -248,10 +305,13 @@
 		9308090C5C88EDE01F5C2A5B /* TactileLabTests */ = {
 			isa = PBXGroup;
 			children = (
+				3BA8CF5AD3BE583E87A5E7A7 /* AppSoundsTests.swift */,
+				E2C5C8D856AB283CFEAC3855 /* AuthoringExportTests.swift */,
 				734D353E135979D5BCC0D1D2 /* ComposerPatternTests.swift */,
 				D1B8DE1973DE36BBB47BF675 /* InputLabAnalysisTests.swift */,
 				43374D3776EA906F3BD9D9BC /* InputLabStoreTests.swift */,
 				21F77061A226B4766445BA11 /* ProfileStoreTests.swift */,
+				1D89212117A4B1A0559472A9 /* ScreenRenderTests.swift */,
 				A6B23A50BB5BF8D9DE576C8F /* SessionTests.swift */,
 				8BA60946510E917A52B25110 /* SystemAudioTests.swift */,
 			);
@@ -299,7 +359,7 @@
 		D28A4E72E030F1D317FF3F9C /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				5B2344ACD93B5C02BD183905 /* lab-library */,
+				CC7C02FDB6B1A2797D49DEA4 /* tactile */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -326,11 +386,13 @@
 				A2046C472620EF963F29AE2C /* TestsView.swift */,
 				D24394A429FC00BE2DD62181 /* TriggerEditor.swift */,
 				56BCFA54005A1F0DC1435C68 /* Composer */,
+				0BE8BA9FE10C4B40B812AE0F /* Diagnostics */,
 				65F7B198AD0B4B8B4E2A06DF /* Effects */,
 				A46D147CBE88B6507EAE98B1 /* InputLab */,
 				7E5E78AF5E4C45B1D862DBEE /* MenuBar */,
 				FD7D79491F79C058846D55E2 /* Onboarding */,
 				4B8AF9C8D6C3F2299E25A272 /* Profiles */,
+				7F2568D1A6ACE33E15AE5932 /* Settings */,
 				976E26063CFE13FFD85F3FD3 /* Speaker */,
 				C574964682CC85594AF7EE0A /* Triggers */,
 			);
@@ -341,9 +403,12 @@
 			isa = PBXGroup;
 			children = (
 				33204A160FAEAE5EEB251769 /* Assets.xcassets */,
+				570DB718514C7113F05E9527 /* Localizable.xcstrings */,
 				FF9882AFBEE07761B289BEF7 /* TactileLab.icon */,
 				87B86AB5CF57CAA2DEE3DB63 /* TactileLabApp.swift */,
+				33721FC8895FB8CE7DFEC154 /* Design */,
 				11F13F1A40BBA33DE16E2240 /* Models */,
+				8F5946813B0C6D30D4A52599 /* Resources */,
 				917D3B32BCA4100CFF7FBC98 /* Services */,
 				E81F75B98164F596F996F5CE /* Views */,
 			);
@@ -450,6 +515,7 @@
 			knownRegions = (
 				Base,
 				en,
+				ja,
 			);
 			mainGroup = 894256ACDA0EDC293CF438FF;
 			minimizedProjectReferenceProxies = 1;
@@ -473,6 +539,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC460B34F074D5D281B93C62 /* Assets.xcassets in Resources */,
+				DD99383BCF8DAC7B73D06520 /* Localizable.xcstrings in Resources */,
+				A41B81094848EBFF279DCCC6 /* Sounds in Resources */,
 				1866FF130EF6314874191DD7 /* TactileLab.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -484,10 +552,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				686A18FCB9C9ABF26D7D94CA /* AppSoundsTests.swift in Sources */,
+				B807B8A9C979EFCFD55BB1AA /* AuthoringExportTests.swift in Sources */,
 				E14906A0E99CCCBB752AED15 /* ComposerPatternTests.swift in Sources */,
 				C99C3A8D27B887C00ABE0D16 /* InputLabAnalysisTests.swift in Sources */,
 				3DDDAA8BF86B8E9BDAD36835 /* InputLabStoreTests.swift in Sources */,
 				DCFAD57B575A5A95754E98A6 /* ProfileStoreTests.swift in Sources */,
+				BCA2C914A2B6A3463B3381A4 /* ScreenRenderTests.swift in Sources */,
 				46DA9DD0A46AA733742BA7E2 /* SessionTests.swift in Sources */,
 				75D798A449586EECE35BD794 /* SystemAudioTests.swift in Sources */,
 			);
@@ -497,6 +568,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A14E381B310B054CACC8BEA /* AppSounds.swift in Sources */,
 				C82099B45CEABD80D7953E65 /* AudioView.swift in Sources */,
 				6F7C595225CF13374E6B660F /* ComposerDocument.swift in Sources */,
 				E0D9AF5BBB776078A69A5548 /* ComposerInspector.swift in Sources */,
@@ -522,11 +594,13 @@
 				0E7B99967073AE1442F543B1 /* InputView.swift in Sources */,
 				03006FE2C2488853A76085AB /* LabCard.swift in Sources */,
 				12760962F051E46FDE086844 /* LabCardParts.swift in Sources */,
+				5A58CB1B9690D3A1AF3E6450 /* LabDesign.swift in Sources */,
 				87F3CF5183C6779E9E72BE71 /* LabEmptyStates.swift in Sources */,
 				373C74405166548F3E426EDE /* LabMenuBarContent.swift in Sources */,
 				926AE7128C758FDAB618C1FD /* LabModels.swift in Sources */,
 				DB3945BF383F7F098ABE6AA4 /* LabRootView.swift in Sources */,
 				42AE9174B69655477E4CE564 /* LabSession.swift in Sources */,
+				1F464127D0835C2C9D513429 /* LabSettingsView.swift in Sources */,
 				D970A900DE1B6DEC24A87749 /* LiveMonitor.swift in Sources */,
 				1F0C9199F13F207DAB4A8427 /* OnboardingSheet.swift in Sources */,
 				6D0D648A3CAE0EC1242B8639 /* PlayersView.swift in Sources */,
@@ -539,7 +613,10 @@
 				6F340DB4335A231030C1A8FC /* SystemAudioHapticsCard.swift in Sources */,
 				5D3257B51EE2B5FDD5BD5E70 /* TactileLabApp.swift in Sources */,
 				408D86799B5F21EB6CC168B8 /* TestsView.swift in Sources */,
+				2E5254E699253488A0CA6D0A /* TimingProfileCard.swift in Sources */,
+				08AA711C7931EE0DADFA60A8 /* TimingProfileModel.swift in Sources */,
 				21A649B5F8DC4B23C46A91AF /* TriggerDesignerView.swift in Sources */,
+				4B8A01B1594B71D11A322B68 /* TriggerDocumentFiles.swift in Sources */,
 				7046F4D954D5CB764D91F9FD /* TriggerEditor.swift in Sources */,
 				21B9EA7A585712186BD20215 /* TriggerParameterEditor.swift in Sources */,
 			);
@@ -728,6 +805,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = TactileLab;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/Support/TactileLab.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 3;
@@ -738,10 +816,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.lab;
 				PRODUCT_NAME = "Tactile Lab";
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -766,6 +846,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = TactileLab;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/Support/TactileLab.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 3;
@@ -776,10 +857,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.lab.testing;
 				PRODUCT_NAME = "Tactile Lab";
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = UITesting;
 		};
@@ -918,6 +1001,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = TactileLab;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/Support/TactileLab.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 3;
@@ -928,10 +1012,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.lab;
 				PRODUCT_NAME = "Tactile Lab";
 				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
 		};

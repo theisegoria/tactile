@@ -6,6 +6,22 @@ enum LabTab: String, CaseIterable, Identifiable {
     case input = "Input", effects = "Effects", audio = "Speaker & Audio", diagnostics = "Diagnostics", tests = "Tests", players = "Players"
     case composer = "Composer", triggers = "Triggers", inputLab = "Input Lab", profiles = "Profiles"
     var id: String { rawValue }
+    /// The localised name shown in the sidebar, title bar and menus
+    /// (`rawValue` stays the stable English identifier).
+    var title: LocalizedStringResource {
+        switch self {
+        case .input: "Input"
+        case .effects: "Effects"
+        case .audio: "Speaker & Audio"
+        case .diagnostics: "Diagnostics"
+        case .tests: "Tests"
+        case .players: "Players"
+        case .composer: "Composer"
+        case .triggers: "Triggers"
+        case .inputLab: "Input Lab"
+        case .profiles: "Profiles"
+        }
+    }
     var symbol: String {
         switch self {
         case .players: "person.2"

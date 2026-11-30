@@ -21,4 +21,10 @@ import the Demo sample.
 | `tactile_pattern_play` / `_stop` / `_is_playing` | `controller.PlayPattern(p)`, `StopPattern()`, `IsPatternPlaying` |
 | `tactile_profile_apply_file` / `_json` | `controller.ApplyProfile(path)`, `ApplyProfileJson(json)` |
 
+## C ABI 0.5
+
+`tactile_trigger_from_document` and `tactile_trigger_from_document_file` (trigger
+documents, `.tactiletrigger`; see `docs/Formats.md`) have no wrapper here yet: call
+them through the C header, or resolve the effect's 11 bytes at build time.
+
 Not compiled, like the rest of this package; none of it has run on a controller.

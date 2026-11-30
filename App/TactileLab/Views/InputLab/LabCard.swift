@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The glass card used by Input Lab, Profiles, Diagnostics and Tests, matching
-/// the Players screen: 16 pt padding, 22 pt corners, Liquid Glass, hairline border.
+/// The content card every screen uses: a plain surface (content is never
+/// glass; glass is for the control layer), `LabSpacing.m` padding, a hairline
+/// border. `tint` washes the surface lightly for state (e.g. a player colour).
 struct LabCard<Content: View, Accessory: View>: View {
     let title: String
     var symbol: String?
@@ -11,18 +12,18 @@ struct LabCard<Content: View, Accessory: View>: View {
     @ViewBuilder var content: () -> Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: LabSpacing.s) {
+            HStack(alignment: .firstTextBaseline, spacing: LabSpacing.xs) {
                 LabSectionHeader(title: title, symbol: symbol, subtitle: subtitle)
-                Spacer(minLength: 8)
+                Spacer(minLength: LabSpacing.xs)
                 accessory()
             }
             content()
         }
-        .padding(16)
+        .padding(LabSpacing.m)
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .glassEffect(.regular.tint(tint), in: .rect(cornerRadius: 22))
-        .overlay { RoundedRectangle(cornerRadius: 22).strokeBorder(.separator.opacity(0.6), lineWidth: 1) }
+        .background(tint.opacity(0.5), in: .rect(cornerRadius: LabRadius.card))
+        .labCardSurface()
     }
 }
 
@@ -39,9 +40,12 @@ struct LabSectionHeader: View {
     var subtitle: String?
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            if let symbol { Label(title, systemImage: symbol).font(.headline) } else { Text(title).font(.headline) }
+            if let symbol {
+                Label { Text(LocalizedStringKey(title)) } icon: { Image(systemName: symbol).foregroundStyle(.tint) }
+                    .font(.headline)
+            } else { Text(LocalizedStringKey(title)).font(.headline) }
             if let subtitle {
-                Text(subtitle).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(subtitle)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine)
@@ -57,8 +61,8 @@ struct LabPageHeader<Trailing: View>: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                Text(subtitle).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(title)).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Text(LocalizedStringKey(subtitle)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 24)
             trailing()
@@ -73,8 +77,11 @@ struct LabMetric: View {
     var warning = false
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-            Text(value).font(.callout.monospacedDigit().weight(.medium)).foregroundStyle(warning ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
+            Text(LocalizedStringKey(label)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            HStack(spacing: LabSpacing.xxs) {
+                if warning { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).accessibilityLabel("Warning") }
+                Text(value).font(.callout.monospacedDigit().weight(.medium)).foregroundStyle(warning ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
+            }
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -88,7 +95,7 @@ struct LabDetailRow: View {
     let value: String
     var body: some View {
         GridRow {
-            Text(label).foregroundStyle(.secondary).gridColumnAlignment(.leading)
+            Text(LocalizedStringKey(label)).foregroundStyle(.secondary).gridColumnAlignment(.leading)
             Text(value).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
         }
     }

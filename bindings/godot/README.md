@@ -50,4 +50,10 @@ calls never block. Not compiled by the author (no godot-cpp checkout in CI).
 | `tactile_pattern_load_file` / `_play` / `_stop` / `_is_playing` | `play_pattern_file(path)` (keeps the last pattern), `stop_pattern()`, `is_pattern_playing()` |
 | `tactile_profile_apply_file` | `apply_profile_file(path)` |
 
+## C ABI 0.5
+
+`tactile_trigger_from_document` and `tactile_trigger_from_document_file` (trigger
+documents, `.tactiletrigger`; see `docs/Formats.md`) have no wrapper here yet: call
+them through the C header, or resolve the effect's 11 bytes at build time.
+
 Paths may be `res://` or `user://`. Not compiled; none of it has run on a controller.

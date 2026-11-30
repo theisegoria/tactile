@@ -22,5 +22,11 @@ connected, it switches to that one. Not compiled by the author
 | `tactile_pattern_load_file` / `_play` / `_stop` / `_is_playing` | `PlayPatternFile(Path)` (cached per path), `StopPattern()`, `IsPatternPlaying()` |
 | `tactile_profile_apply_file` | `ApplyProfileFile(Path)` |
 
+## C ABI 0.5
+
+`tactile_trigger_from_document` and `tactile_trigger_from_document_file` (trigger
+documents, `.tactiletrigger`; see `docs/Formats.md`) have no wrapper here yet: call
+them through the C header, or resolve the effect's 11 bytes at build time.
+
 Relative paths resolve against the project's Content directory. Not compiled;
 none of it has run on a controller.

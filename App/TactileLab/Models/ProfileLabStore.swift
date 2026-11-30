@@ -246,6 +246,8 @@ final class LabProfileStore {
         guard profile.problems.isEmpty else { session.showError(LabError.invalid(profile.problems.joined(separator: " "))); return }
         setActive(profile.id)
         if session.profiles == nil { session.profiles = self }
+        // The confirmation plays before the profile's outputs start (cues hold back while they run).
+        session.sounds?.play(.profileApplied)
         session.perform(.output(profile.outputState), name: "Profile: \(profile.name)", settings: profile.summary)
     }
 

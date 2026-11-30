@@ -53,9 +53,10 @@ tests are hardware-free.
   `HapticFilterChain.process(left:right:)` on buffer pointers,
   `SPSCRingBuffer.writeInterleaved`, `HapticsReportBuilder.build(samples:into:)`,
   `CRC32.seal`/`checksum` on raw buffers, `HapticsMixer.gain`.
-- `StreamingResampler` tabulates its kernel and uses vDSP: about 3× less CPU
-  per block at 48 kHz (`HotPathTimingTests`, release). Output matches the
-  previous direct evaluation within 2·10⁻⁴.
+- `StreamingResampler` tabulates its kernel and uses vDSP. Release CPU time
+  per 10 ms of 48 kHz stereo (`HotPathTimingTests`): resampler 236 → 49 µs,
+  whole system-audio pipeline 291 → 52 µs; report 0x32 build + CRC 811 → 387 ns.
+  Output matches the previous direct evaluation within 2·10⁻⁴.
 
 ### Fixed (0.5)
 - Metrics snapshots sorted 6,000 values while holding the lock the pump
@@ -106,6 +107,34 @@ tests are hardware-free.
   `tactile_pattern_play/stop/is_playing` (non-blocking, one pattern per controller).
 - `tactile_profile_apply_file/json`.
 - Bindings: Python (tested), Unity, Unreal and Godot (not compiled here).
+
+### Added — Tactile Lab 2.0, December pass
+Unit-tested and rendered offscreen in simulation only; not run against a
+controller, and the real windows have not been reviewed since these changes.
+- Trigger Designer **Share** menu: export both triggers as a `.tactiletrigger`
+  document (ids `l2`, `r2`; what `tactile_trigger_from_document` reads), import
+  one, or copy as code.
+- Diagnostics **Timing profile** card: each part of the haptics path per route
+  with where its value comes from, the lead a game should apply once every part
+  is known, host send latency measured from the haptics pump (needs a
+  controller), and export as `.tactiletiming`. End-to-end and actuator values
+  need a contact pickup and stay unmeasured.
+- **Settings** (⌘,): General (default test length, show the welcome again) and
+  Sounds. UI sound cues (`controllerConnected`, `controllerDisconnected`,
+  `patternSaved`, `exportComplete`, `profileApplied`, `error`) from
+  `Resources/Sounds/<cue>.caf`, on the default output only, debounced (80 ms),
+  following the system's UI-sound setting unless turned on explicitly, and
+  silent while system audio drives the haptics or a test plays on the
+  controller, or when the default output is the controller itself. The sound
+  files are not in the repository yet; missing files are silent.
+- **Japanese** localisation (String Catalog, about 500 strings). Status-bar
+  messages built at run time are still English.
+- Design pass: one design-token file, signal-orange accent, content on plain
+  surfaces with Liquid Glass kept to the control layer, units and number
+  formats through FormatStyle, aligned preset tiles, ⌘S / ⇧⌘S in Composer,
+  default window 1180 × 780. The unit-test host no longer opens a window.
+- `ScreenRenderTests` (opt-in) renders every screen offscreen to PNG in light,
+  dark, minimum size and Japanese.
 
 ### Added — Tactile Lab 2.0 (app version 2.0.0, build 3)
 Checked by unit tests in simulation only; nothing below has run against a

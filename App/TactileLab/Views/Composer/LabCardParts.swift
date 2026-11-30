@@ -13,8 +13,8 @@ struct LabScreenHeader<Trailing: View>: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.title2.weight(.semibold))
-                Text(detail).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(LocalizedStringKey(title)).font(.title2.weight(.semibold))
+                Text(LocalizedStringKey(detail)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 24)
             trailing
@@ -36,9 +36,9 @@ struct NoControllerNotice: View {
                   : "Connecting… outputs are enabled once the controller is ready.",
                   systemImage: "gamecontroller")
                 .font(.callout)
-                .padding(12)
+                .padding(LabSpacing.s)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .glassEffect(.regular.tint(.yellow.opacity(0.12)), in: .rect(cornerRadius: 16))
+                .labNoticeSurface(LabPalette.caution)
         }
     }
 }
@@ -49,10 +49,11 @@ struct LabTag: View {
     var symbol: String = "questionmark.diamond"
     var tint: Color = .orange
     var body: some View {
-        Label(text, systemImage: symbol)
+        Label(LocalizedStringKey(text), systemImage: symbol)
             .font(.caption2.weight(.medium))
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .glassEffect(.regular.tint(tint.opacity(0.18)), in: .capsule)
+            .padding(.horizontal, LabSpacing.xs).padding(.vertical, 3)
+            .background(tint.opacity(0.15), in: .capsule)
+            .overlay { Capsule().strokeBorder(tint.opacity(0.35), lineWidth: 0.5) }
     }
 }
 

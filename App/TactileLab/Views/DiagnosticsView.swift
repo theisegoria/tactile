@@ -8,7 +8,7 @@ struct DiagnosticsView: View {
     @State private var label = "Baseline"
     @State private var before = 0
     @State private var after = 1
-    private let columns = [GridItem(.adaptive(minimum: 320), spacing: 16, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: LabLayout.cardMinWidth), spacing: LabSpacing.m, alignment: .top)]
     private var filtered: [RawReportRow] {
         let rows = frozen ?? session.readings.raw
         guard !filter.isEmpty else { return rows }
@@ -18,7 +18,7 @@ struct DiagnosticsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: LabSpacing.m) {
                 LabPageHeader(title: "Connection diagnostics",
                               subtitle: "Identity, firmware, calibration and the reports the controller is sending. Everything here is read-only.") {
                     Button("Refresh", systemImage: "arrow.clockwise") { session.refreshDiagnostics() }
@@ -28,19 +28,18 @@ struct DiagnosticsView: View {
                 if let kind = LabEmptyState.kind(for: session) {
                     LabEmptyStateView(kind: kind, session: session)
                         .frame(maxWidth: .infinity, minHeight: 220)
-                        .glassEffect(.regular, in: .rect(cornerRadius: 22))
+                        .labCardSurface()
                 }
                 identityCard
-                LazyVGrid(columns: columns, spacing: 16) {
+                LazyVGrid(columns: columns, spacing: LabSpacing.m) {
                     metricsCard
                     descriptorCard
                 }
+                TimingProfileCard(session: session, model: .shared)
                 snapshotsCard
                 rawCard
             }
-            .padding(24)
-            .frame(maxWidth: 1100)
-            .frame(maxWidth: .infinity)
+            .labPage()
         }
         .onChange(of: session.selectedID) { _, _ in
             frozen = nil
