@@ -18,7 +18,7 @@
  *   - Callbacks run serially on an internal thread. Do not call
  *     tactile_context_destroy() from inside a callback.
  *
- * Copyright (c) 2026 Tactile contributors. MIT licence.
+ * Copyright 2026 Benjamin Haire. Apache License 2.0.
  * Not affiliated with or endorsed by Sony Interactive Entertainment.
  */
 #ifndef TACTILE_H
