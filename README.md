@@ -128,7 +128,7 @@ Unity, Unreal and Godot wrappers were not compiled. None of it has run on a cont
 
 ## Licence
 
-MIT. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+Apache License 2.0. See `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md` (adapted third-party code keeps its own licence). Releases before 1 December 2026 were MIT.
 
 ## Trademarks
 
