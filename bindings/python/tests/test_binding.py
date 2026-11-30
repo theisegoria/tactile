@@ -112,6 +112,27 @@ class ABI04BindingTests(unittest.TestCase):
         with self.assertRaises(t.TactileError):
             t.TriggerEffect.preset(42)
 
+    def test_trigger_document(self):
+        lib = t.load_library()
+        self.assertGreaterEqual(lib.tactile_abi_version() & 0xFFFF, t.ABI_VERSION_MINOR_DOCUMENTS)
+        doc = ('{"format":"tactile.trigger","schemaVersion":1,"effects":['
+               '{"id":"pistol","side":"right","effect":{"type":"weapon","start":2,"end":6,"strength":8}},'
+               '{"id":"brake","effect":{"type":"slopeFeedback","startPosition":0,"endPosition":9,'
+               '"startStrength":1,"endStrength":8}}]}')
+        effect, side = t.TriggerEffect.from_document(doc, "pistol")
+        self.assertEqual(effect.hex(), t.TriggerEffect.weapon(2, 6, 8).hex())
+        self.assertEqual(side, t.TRIGGER_RIGHT)
+        effect, side = t.TriggerEffect.from_document(doc, "brake")
+        self.assertEqual(effect.hex(), t.TriggerEffect.preset(t.TRIGGER_PRESET_BRAKE).hex())
+        self.assertIsNone(side)
+        self.assertEqual(t.TriggerEffect.from_document(doc)[0].hex(), t.TriggerEffect.weapon(2, 6, 8).hex())
+        with self.assertRaises(t.TactileError) as e:
+            t.TriggerEffect.from_document(doc, "nope")
+        self.assertEqual(e.exception.code, t.ERR_NOT_FOUND)
+        with self.assertRaises(t.TactileError) as e:
+            t.TriggerEffect.from_document_file("/nonexistent/x.tactiletrigger")
+        self.assertEqual(e.exception.code, t.ERR_NOT_FOUND)
+
     def test_pattern_render(self):
         with t.Pattern.from_json(self.PATTERN) as p:
             self.assertAlmostEqual(p.duration, 0.12, places=3)

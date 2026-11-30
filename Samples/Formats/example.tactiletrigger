@@ -1,0 +1,218 @@
+{
+  "effects" : [
+    {
+      "bytes" : [
+        37,
+        68,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.6,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "end" : 6,
+        "start" : 2,
+        "strength" : 8,
+        "type" : "weapon"
+      },
+      "id" : "pistol",
+      "name" : "Pistol",
+      "notes" : "Breaks a third of the way down.",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        34,
+        66,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.6,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "effect" : {
+        "end" : 6,
+        "snapForce" : 8,
+        "start" : 1,
+        "strength" : 6,
+        "type" : "bow"
+      },
+      "id" : "bow",
+      "name" : "Bow draw",
+      "side" : "left"
+    },
+    {
+      "bytes" : [
+        33,
+        255,
+        3,
+        136,
+        52,
+        182,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0.125,
+          0.25,
+          0.375,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.75,
+          0.875,
+          1
+        ]
+      },
+      "effect" : {
+        "endPosition" : 9,
+        "endStrength" : 8,
+        "startPosition" : 0,
+        "startStrength" : 1,
+        "type" : "slopeFeedback"
+      },
+      "id" : "brake",
+      "name" : "Brake pedal"
+    },
+    {
+      "bytes" : [
+        39,
+        2,
+        2,
+        31,
+        9,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 9,
+        "zoneAmplitude" : [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "amplitudeA" : 7,
+        "amplitudeB" : 3,
+        "end" : 9,
+        "frequency" : 9,
+        "period" : 2,
+        "start" : 1,
+        "type" : "machine"
+      },
+      "id" : "smg",
+      "name" : "SMG",
+      "side" : "right"
+    }
+  ],
+  "format" : "tactile.trigger",
+  "name" : "Example weapons",
+  "schemaVersion" : 1
+}

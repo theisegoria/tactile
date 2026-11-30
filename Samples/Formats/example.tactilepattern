@@ -1,0 +1,121 @@
+{
+  "name" : "Example reload",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.8
+            }
+          },
+          "id" : "e1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.9
+            }
+          },
+          "id" : "e2",
+          "side" : "both",
+          "time" : 0.12,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.25,
+              "grainRate" : 50,
+              "intensity" : 0.4
+            }
+          },
+          "id" : "e3",
+          "side" : "left",
+          "time" : 0.3,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.1,
+          "id" : "r1",
+          "left" : 160,
+          "right" : 40,
+          "time" : 0.12,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "motors",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "end" : 6,
+            "start" : 2,
+            "strength" : 8,
+            "type" : "weapon"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0.55,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "triggers",
+      "isMuted" : false,
+      "name" : "Triggers"
+    },
+    {
+      "events" : [
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 96,
+            "red" : 255
+          },
+          "id" : "l1",
+          "interpolation" : "step",
+          "time" : 0,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 40,
+            "green" : 0,
+            "red" : 0
+          },
+          "id" : "l2",
+          "interpolation" : "linear",
+          "time" : 0.55,
+          "type" : "lightbar"
+        }
+      ],
+      "id" : "light",
+      "isMuted" : false,
+      "name" : "Lightbar"
+    }
+  ]
+}

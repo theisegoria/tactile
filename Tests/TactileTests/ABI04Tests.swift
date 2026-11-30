@@ -30,7 +30,7 @@ private let patternJSON = #"""
             #expect(tactile_trigger_from_preset(Int32(c.rawValue), &e) == TACTILE_OK.rawValue)
             #expect(withUnsafeBytes(of: e.bytes) { Array($0) } == swift.effect.bytes, "\(swift)")
         }
-        #expect(TACTILE_ABI_VERSION_MINOR == 4)
+        #expect(TACTILE_ABI_VERSION_MINOR >= 4)
     }
 
     @Test func patternLoadsFromFileWithClipsRelativeToIt() throws {

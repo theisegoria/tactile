@@ -32,7 +32,7 @@ extern "C" {
 #endif
 
 #define TACTILE_ABI_VERSION_MAJOR 0
-#define TACTILE_ABI_VERSION_MINOR 4
+#define TACTILE_ABI_VERSION_MINOR 5
 #define TACTILE_ABI_VERSION ((TACTILE_ABI_VERSION_MAJOR << 16) | TACTILE_ABI_VERSION_MINOR)
 
 typedef enum tactile_result {
@@ -257,7 +257,7 @@ typedef void (*tactile_event_callback)(void *user_data, tactile_controller *cont
 
 /* Returns TACTILE_ABI_VERSION of the loaded library. Thread-safe. */
 uint32_t tactile_abi_version(void);
-/* Static string, e.g. "0.4.0". Thread-safe. */
+/* Static string, e.g. "0.5.0". Thread-safe. */
 const char *tactile_version_string(void);
 /* Human-readable text for a result code (static string). Thread-safe. */
 const char *tactile_result_string(int32_t result);
@@ -478,6 +478,24 @@ int32_t tactile_pattern_is_playing(tactile_controller *controller);
  * schema, TACTILE_ERR_NOT_FOUND when the file does not exist. */
 int32_t tactile_profile_apply_file(tactile_controller *controller, const char *path);
 int32_t tactile_profile_apply_json(tactile_controller *controller, const char *json, size_t length);
+
+/* ---- Trigger documents (ABI 0.5) ---------------------------------------
+ * A .tactiletrigger file (JSON, schema version 1; docs/Formats.md) is a named
+ * library of trigger effects, e.g. exported from Tactile Lab's Trigger
+ * Designer. Both calls are pure and thread-safe (they parse on every call:
+ * resolve effects at load time, not per frame).
+ *
+ * effect_id selects an entry by its "id"; NULL selects the first entry.
+ * out_side (may be NULL) receives TACTILE_TRIGGER_LEFT or _RIGHT for the
+ * trigger the effect was designed for, or -1 when it names none.
+ * Returns TACTILE_OK; TACTILE_ERR_NOT_FOUND (no such id, or no file);
+ * TACTILE_ERR_VERSION (newer schema); TACTILE_ERR_IO (unreadable file);
+ * TACTILE_ERR_INVALID_ARGUMENT (bad JSON, another format, or parameters out
+ * of range). out_effect is written only on success. */
+int32_t tactile_trigger_from_document(const char *json, size_t length, const char *effect_id,
+                                      tactile_trigger_effect *out_effect, int32_t *out_side);
+int32_t tactile_trigger_from_document_file(const char *path, const char *effect_id,
+                                           tactile_trigger_effect *out_effect, int32_t *out_side);
 
 #ifdef __cplusplus
 }

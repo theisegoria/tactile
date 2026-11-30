@@ -13,7 +13,7 @@ import operator
 import pathlib
 import threading
 import weakref
-from typing import Optional, Sequence
+from typing import Optional, Sequence, Tuple
 
 __all__ = [
     "ABI_VERSION_MAJOR", "TactileError", "Context", "Controller", "InputState", "ControllerInfo",
@@ -25,6 +25,8 @@ ABI_VERSION_MAJOR = 0
 ABI_VERSION_MINOR_PLAYERS = 2
 # Trigger presets, haptic patterns and profiles need ABI 0.4 or later.
 ABI_VERSION_MINOR_PATTERNS = 4
+# Trigger documents (.tactiletrigger) need ABI 0.5 or later.
+ABI_VERSION_MINOR_DOCUMENTS = 5
 
 # ---- result codes and enums (tactile.h) ------------------------------------
 
@@ -174,6 +176,26 @@ class TriggerEffect(C.Structure):
         """A named preset (TRIGGER_PRESET_*). ABI 0.4."""
         return TriggerEffect._build(_lib().tactile_trigger_from_preset, preset)
 
+    @staticmethod
+    def from_document(json: str, effect_id: Optional[str] = None) -> Tuple["TriggerEffect", Optional[int]]:
+        """An effect from .tactiletrigger JSON text, by id (None = first entry).
+        Returns (effect, side) where side is TRIGGER_LEFT/RIGHT or None. ABI 0.5."""
+        return TriggerEffect._document(_lib().tactile_trigger_from_document, json.encode(), 0, effect_id)
+
+    @staticmethod
+    def from_document_file(path: str, effect_id: Optional[str] = None) -> Tuple["TriggerEffect", Optional[int]]:
+        """An effect from a .tactiletrigger file, by id (None = first entry). ABI 0.5."""
+        return TriggerEffect._document(_lib().tactile_trigger_from_document_file, os.fsencode(path), None, effect_id)
+
+    @staticmethod
+    def _document(fn, source: bytes, length, effect_id: Optional[str]) -> Tuple["TriggerEffect", Optional[int]]:
+        e = TriggerEffect()
+        side = C.c_int32(-1)
+        ident = effect_id.encode() if effect_id is not None else None
+        args = [source] + ([length] if length is not None else []) + [ident, C.byref(e), C.byref(side)]
+        _check(fn(*args))
+        return e, (side.value if side.value >= 0 else None)
+
 
 _EventCallback = C.CFUNCTYPE(None, C.c_void_p, C.c_void_p, C.c_int32)
 
@@ -276,6 +298,9 @@ def _annotate(lib: C.CDLL) -> None:
         "tactile_pattern_is_playing": (i32, [vp]),
         "tactile_profile_apply_file": (i32, [vp, C.c_char_p]),
         "tactile_profile_apply_json": (i32, [vp, C.c_char_p, C.c_size_t]),
+        # ABI 0.5
+        "tactile_trigger_from_document": (i32, [C.c_char_p, C.c_size_t, C.c_char_p, P(TriggerEffect), P(C.c_int32)]),
+        "tactile_trigger_from_document_file": (i32, [C.c_char_p, C.c_char_p, P(TriggerEffect), P(C.c_int32)]),
     }
     for name, (res, args) in sig.items():
         if not hasattr(lib, name):  # older library: player calls appear in ABI 0.2

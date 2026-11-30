@@ -1,0 +1,276 @@
+{
+  "actuators" : [
+    {
+      "decayTimeMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "resonanceHz" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "response" : [
+        {
+          "frequencyHz" : 40,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 55,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 70,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 90,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 110,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 140,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 170,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 200,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 250,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 320,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 400,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 500,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        }
+      ],
+      "riseTimeMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "side" : "left"
+    },
+    {
+      "decayTimeMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "resonanceHz" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "response" : [
+        {
+          "frequencyHz" : 40,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 55,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 70,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 90,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 110,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 140,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 170,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 200,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 250,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 320,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 400,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        },
+        {
+          "frequencyHz" : 500,
+          "relativeDB" : {
+            "status" : "unmeasured"
+          }
+        }
+      ],
+      "riseTimeMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "side" : "right"
+    }
+  ],
+  "createdAt" : "2026-12-01T00:00:00Z",
+  "format" : "tactile.timing",
+  "library" : "0.5.0",
+  "routes" : [
+    {
+      "actuatorOnsetMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "endToEndMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "hostSendMs" : {
+        "note" : "Tactile Lab › Diagnostics › Timing, with a controller connected",
+        "status" : "unmeasured"
+      },
+      "jitterBufferMs" : {
+        "note" : "streamed PCM only; parametric effects skip it",
+        "status" : "computed",
+        "value" : 21.333333333333332
+      },
+      "knownParametricMs" : 5.333,
+      "linkMs" : {
+        "note" : "needs a capture of the radio link",
+        "status" : "unmeasured"
+      },
+      "parametricLeadMs" : null,
+      "path" : "report 0x32: 3 kHz stereo, 8-bit, 32 frames per report",
+      "reportPeriodMs" : {
+        "note" : "32 frames at 3 kHz",
+        "status" : "specified",
+        "value" : 10.666666666666666
+      },
+      "resamplerDelayMs" : {
+        "note" : "streamed PCM at 48000 Hz",
+        "status" : "computed",
+        "value" : 4.458333333333333
+      },
+      "slotWaitMs" : {
+        "note" : "mean wait for the next report slot",
+        "status" : "computed",
+        "value" : 5.333333333333333
+      },
+      "speakerEndToEndMs" : {
+        "note" : "needs a microphone at the pad speaker",
+        "status" : "unmeasured"
+      },
+      "streamedLeadMs" : null,
+      "transport" : "bluetooth"
+    },
+    {
+      "actuatorOnsetMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "endToEndMs" : {
+        "note" : "needs a contact pickup on the grip",
+        "status" : "unmeasured"
+      },
+      "hostSendMs" : {
+        "status" : "unmeasured"
+      },
+      "jitterBufferMs" : {
+        "note" : "set by the host audio buffer",
+        "status" : "unmeasured"
+      },
+      "knownParametricMs" : 0,
+      "linkMs" : {
+        "status" : "unmeasured"
+      },
+      "parametricLeadMs" : null,
+      "path" : "USB audio interface, channels 3 and 4 (host audio output)",
+      "reportPeriodMs" : {
+        "note" : "set by the host audio buffer, not by report 0x32",
+        "status" : "unmeasured"
+      },
+      "resamplerDelayMs" : {
+        "note" : "depends on the host audio graph",
+        "status" : "unmeasured"
+      },
+      "slotWaitMs" : {
+        "note" : "set by the host audio buffer",
+        "status" : "unmeasured"
+      },
+      "speakerEndToEndMs" : {
+        "note" : "needs a microphone at the pad speaker",
+        "status" : "unmeasured"
+      },
+      "streamedLeadMs" : null,
+      "transport" : "usb"
+    }
+  ],
+  "schemaVersion" : 1
+}

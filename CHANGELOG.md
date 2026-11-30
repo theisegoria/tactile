@@ -6,9 +6,67 @@ Before 1.0.0, minor versions may break the Swift API; the C ABI major
 
 ## [Unreleased]
 
-Targets 0.4.0 (`TactileVersion` is 0.4.0). Nothing below has been checked on a
-controller yet: the feel of trigger presets, live pattern playback, profiles and
-system-audio haptics are UNVERIFIED on hardware; the tests are hardware-free.
+Targets 0.5.0 (`TactileVersion` is 0.5.0; 0.4.0 was never tagged, so its
+entries below ship in the same release, and the C ABI is 0.5). Nothing below has
+been checked on a controller yet: the feel of trigger presets, live pattern
+playback, profiles and system-audio haptics are UNVERIFIED on hardware; the
+tests are hardware-free.
+
+### Changed — licence
+- Tactile and Tactile Lab are now licensed under the Apache License 2.0 (was
+  MIT), with a `NOTICE` file. The C header and the Unity package metadata say so.
+  Releases before 1 December 2026 stay under MIT; adapted third-party code keeps
+  its own licence (`THIRD_PARTY_NOTICES.md`).
+
+### Added — content formats (0.5)
+- `docs/Formats.md` specifies the four JSON formats a game loads
+  (`.tactiletrigger`, `.tactilepattern`, `.tactileprofile`, `.tactiletiming`):
+  versioning, unknown fields, stable encoding, derived fields. Examples in
+  `Samples/Formats/` are checked byte for byte against the encoder.
+- `TriggerDocument` / `TriggerDocumentEntry` (TactileCore): named trigger
+  effects (`.tactiletrigger`, schema 1) with lookup by id, validation (duplicate
+  ids, out-of-range parameters), and the wire bytes and sampled curve written
+  beside each spec for readers that do not decode specs.
+- `HapticsTimingProfile`, `TimingRoute`, `ActuatorProfile`, `TimingValue`
+  (TactileCore): per-route latency (Bluetooth 0x32, USB audio) and actuator
+  response for scheduling haptics against audio (`.tactiletiming`, schema 1).
+  Every number carries a status (`specified`, `computed`, `measured`,
+  `unmeasured`); nothing in the library is measured. `parametricLeadMs` and
+  `streamedLeadMs` are null until every part is known.
+- TactileCore stays Foundation-free: the JSON file helpers for these types are
+  in TactileHaptics (`encoded()`, `init(data:)`, `write(to:)`).
+
+### Added — C ABI 0.5 (additive; 0.4 callers keep working)
+- `tactile_trigger_from_document` and `tactile_trigger_from_document_file`:
+  an effect (and the trigger it was designed for) from `.tactiletrigger` JSON
+  by id. Python: `TriggerEffect.from_document[_file]` (tested). Unity, Unreal
+  and Godot can call the C functions directly; no wrappers yet.
+
+### Changed — performance (0.5)
+- Real-time path: no allocation and no locks on the audio thread (tap,
+  ScreenCaptureKit handler, `PCMInput`, `HapticAudioPipeline`), and the pump
+  never blocks: mixer state in atomics with a fixed voice pool, metrics merged
+  with a try-lock and sorted outside it, report buffers reused.
+  New pointer-based calls: `PCMInput.feed(left:right:)`,
+  `feed(interleaved:channelCount:)` with a buffer pointer,
+  `HapticAudioPipeline.process(left:right:)` and `process(interleaved:channelCount:)`,
+  `HapticFilterChain.process(left:right:)` on buffer pointers,
+  `SPSCRingBuffer.writeInterleaved`, `HapticsReportBuilder.build(samples:into:)`,
+  `CRC32.seal`/`checksum` on raw buffers, `HapticsMixer.gain`.
+- `StreamingResampler` tabulates its kernel and uses vDSP: about 3× less CPU
+  per block at 48 kHz (`HotPathTimingTests`, release). Output matches the
+  previous direct evaluation within 2·10⁻⁴.
+
+### Fixed (0.5)
+- Metrics snapshots sorted 6,000 values while holding the lock the pump
+  thread takes every tick.
+- `HapticPatternPlayer.start()` during playback let the cancelled run write
+  after the new one began (two producers on the ring), and up to 100 ms of
+  queued PCM could survive `stop()`.
+- `PCMInput.droppedFrames` and `AudioTapSource` start/stop were unsynchronised
+  across threads.
+- A non-finite compressor threshold gave NaN gains; it now turns the
+  compressor off.
 
 ### Added — Swift
 - Trigger effects: `TriggerEffectSpec` (the factory call behind an effect, Codable

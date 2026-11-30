@@ -154,6 +154,22 @@ int main(void) {
         CHECK(tactile_profile_apply_file(NULL, "/nonexistent") == TACTILE_ERR_INVALID_ARGUMENT);
     }
 
+    /* ABI 0.5: trigger documents. */
+    {
+        const char *doc =
+            "{\"format\":\"tactile.trigger\",\"schemaVersion\":1,\"effects\":["
+            "{\"id\":\"pistol\",\"side\":\"right\",\"effect\":{\"type\":\"weapon\",\"start\":2,\"end\":6,\"strength\":8}}]}";
+        tactile_trigger_effect e, preset;
+        int32_t side = 99;
+        CHECK(tactile_trigger_from_document(doc, 0, "pistol", &e, &side) == TACTILE_OK);
+        CHECK(side == TACTILE_TRIGGER_RIGHT);
+        CHECK(tactile_trigger_from_preset(TACTILE_TRIGGER_PRESET_WEAPON, &preset) == TACTILE_OK);
+        CHECK(memcmp(e.bytes, preset.bytes, sizeof e.bytes) == 0);
+        CHECK(tactile_trigger_from_document(doc, 0, "nope", &e, NULL) == TACTILE_ERR_NOT_FOUND);
+        CHECK(tactile_trigger_from_document("{\"schemaVersion\":2}", 0, NULL, &e, NULL) == TACTILE_ERR_VERSION);
+        CHECK(tactile_trigger_from_document_file("/nonexistent/x.tactiletrigger", NULL, &e, NULL) == TACTILE_ERR_NOT_FOUND);
+    }
+
     /* Context lifecycle without hardware: replacing/removing the callback from
      * outside a callback fences it without deadlocking, discovery-time lookups
      * behave, and destroy returns. */
