@@ -54,6 +54,28 @@ public final class SPSCRingBuffer: @unchecked Sendable {
         samples.withUnsafeBufferPointer { write($0) }
     }
 
+    /// Writes up to `count` frames interleaved from two planar channels
+    /// (L0 R0 L1 R1…), without an intermediate buffer. Only whole frames are
+    /// written; returns the number of frames written (drops the rest).
+    @discardableResult
+    public func writeInterleaved(left: UnsafePointer<Float>, right: UnsafePointer<Float>, frames count: Int) -> Int {
+        let r = readIndex.load(ordering: .acquiring)
+        var w = writeIndex.load(ordering: .relaxed)
+        let free = (r > w ? r - w : r + capacity - w) - 1
+        let n = min(free / 2, max(count, 0))
+        for i in 0..<n {
+            storage[w] = left[i]
+            w += 1
+            if w == capacity { w = 0 }
+            storage[w] = right[i]
+            w += 1
+            if w == capacity { w = 0 }
+        }
+        writeIndex.store(w, ordering: .releasing)
+        writeCount.add(UInt64(2 * n), ordering: .releasing)
+        return n
+    }
+
     /// Reads up to `count` samples into `out`; returns the number read.
     public func read(into out: UnsafeMutablePointer<Float>, count: Int) -> Int {
         let w = writeIndex.load(ordering: .acquiring)

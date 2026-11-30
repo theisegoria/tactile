@@ -57,13 +57,16 @@ public final class HapticPatternPlayer: Sendable {
 
     /// Starts playback in a background task (restarting if already playing).
     public func start() {
-        stop()
+        let previous = cancelCurrent()
         state.withLock { s in
             s.generation &+= 1
             let generation = s.generation
             s.playing = true
             s.task = Task { [self] in
-                await self.run()
+                // The ring has one producer: let a cancelled run finish (and
+                // flush what it queued) before this one writes.
+                await previous?.value
+                if !Task.isCancelled { await self.run() }
                 self.state.withLock { if $0.generation == generation { $0.playing = false } }
             }
         }
@@ -71,13 +74,18 @@ public final class HapticPatternPlayer: Sendable {
 
     /// Stops playback and drops PCM still queued in the mixer stream.
     public func stop() {
+        _ = cancelCurrent()
+    }
+
+    private func cancelCurrent() -> Task<Void, Never>? {
         let t = state.withLock { s -> Task<Void, Never>? in
             defer { s.task = nil; s.playing = false; s.generation &+= 1 }
             return s.task
         }
-        guard let t else { return }
+        guard let t else { return nil }
         t.cancel()
         mixer.stream.requestClear()
+        return t
     }
 
     /// Waits until the current playback (if any) has finished or been stopped.
@@ -111,9 +119,13 @@ public final class HapticPatternPlayer: Sendable {
             let now = elapsed()
             let target = min(totalFrames, Int((now + Self.lookahead) * rate))
             if target > written {
-                let chunk = Array(pcm[(written * 2)..<(target * 2)])
-                let accepted = mixer.stream.write(chunk) / 2
+                let accepted = pcm.withUnsafeBufferPointer { p in
+                    mixer.stream.write(UnsafeBufferPointer(rebasing: p[(written * 2)..<(target * 2)])) / 2
+                }
                 written += accepted
+                // stop() may have cancelled us and flushed the stream between
+                // the loop check and this write: drop what we just queued.
+                if Task.isCancelled { mixer.stream.requestClear(); return }
             }
             while nextControl < controls.count, controls[nextControl].time + controlDelay <= now {
                 let c = controls[nextControl]

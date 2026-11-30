@@ -3,15 +3,17 @@
 
 public import AVFAudio
 import Foundation
+import Synchronization
 
 /// Taps an `AVAudioNode` and streams its audio into the haptics mixer.
 /// The tap block runs on an AVFoundation-owned thread, not the audio I/O thread.
+/// `start` and `stop` may be called from any thread.
 public final class AudioTapSource: @unchecked Sendable {
     public let engine: AVAudioEngine
     public let node: AVAudioNode
     public let bus: AVAudioNodeBus
     private let input: PCMInput
-    private var installed = false
+    private let installed = Mutex(false)
 
     /// - Parameters:
     ///   - node: typically `engine.mainMixerNode` (game audio) or `engine.inputNode` (microphone).
@@ -29,25 +31,36 @@ public final class AudioTapSource: @unchecked Sendable {
     /// no usable format yet, e.g. `inputNode` without microphone access reports 0 Hz.
     @discardableResult
     public func start() -> Bool {
-        guard !installed else { return true }
+        installed.withLock { installed in
+            guard !installed else { return true }
+            installed = installTap()
+            return installed
+        }
+    }
+
+    private func installTap() -> Bool {
         let format = node.outputFormat(forBus: bus)
         guard StreamingResampler.isSupported(rate: format.sampleRate), format.channelCount > 0 else { return false }
         input.reconfigure(inputRate: format.sampleRate)
         let input = self.input
         node.installTap(onBus: bus, bufferSize: 512, format: format) { buffer, _ in
+            // No allocation or locking here: planar pointers straight into PCMInput.
             guard let data = buffer.floatChannelData else { return }
             let frames = Int(buffer.frameLength)
-            let chans = (0..<Int(buffer.format.channelCount)).map { UnsafeBufferPointer(start: data[$0], count: frames) }
-            input.feed(channels: chans)
+            let channels = Int(buffer.format.channelCount)
+            guard frames > 0, channels > 0 else { return }
+            input.feed(left: UnsafeBufferPointer(start: data[0], count: frames),
+                       right: channels > 1 ? UnsafeBufferPointer(start: data[1], count: frames) : nil)
         }
-        installed = true
         return true
     }
 
     public func stop() {
-        guard installed else { return }
-        node.removeTap(onBus: bus)
-        installed = false
+        installed.withLock { installed in
+            guard installed else { return }
+            node.removeTap(onBus: bus)
+            installed = false
+        }
     }
 
     public var droppedFrames: Int { input.droppedFrames }
@@ -80,8 +93,8 @@ public enum AudioFileSource {
             try file.read(into: buffer, frameCount: chunk)
             guard let data = buffer.floatChannelData, buffer.frameLength > 0 else { break }
             let frames = Int(buffer.frameLength)
-            let chans = (0..<Int(format.channelCount)).map { UnsafeBufferPointer(start: data[$0], count: frames) }
-            input.feed(channels: chans)
+            input.feed(left: UnsafeBufferPointer(start: data[0], count: frames),
+                       right: format.channelCount > 1 ? UnsafeBufferPointer(start: data[1], count: frames) : nil)
         }
         if !shouldStop() {
             input.flush()          // the last ~4.5 ms still inside the filter

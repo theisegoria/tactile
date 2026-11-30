@@ -60,12 +60,30 @@ public struct CRC32: Sendable, Equatable {
     /// bytes of `report`, little-endian.
     public static func seal(_ report: inout [UInt8], prefix: Prefix) {
         precondition(report.count > 4, "report too short to carry a CRC")
+        report.withUnsafeMutableBytes { seal($0, prefix: prefix) }
+    }
+
+    /// `seal` on raw memory (no allocation; used on the haptics pump's path).
+    public static func seal(_ report: UnsafeMutableRawBufferPointer, prefix: Prefix) {
+        precondition(report.count > 4, "report too short to carry a CRC")
         let n = report.count - 4
-        let crc = checksum(prefix: prefix, report[0..<n])
+        let crc = checksum(prefix: prefix, bytes: UnsafeRawBufferPointer(rebasing: report[0..<n]))
         report[n] = UInt8(truncatingIfNeeded: crc)
         report[n + 1] = UInt8(truncatingIfNeeded: crc >> 8)
         report[n + 2] = UInt8(truncatingIfNeeded: crc >> 16)
         report[n + 3] = UInt8(truncatingIfNeeded: crc >> 24)
+    }
+
+    /// One-shot checksum of `prefix` followed by `bytes`, over raw memory
+    /// (table lookups without bounds checks; same result as the generic form).
+    public static func checksum(prefix: Prefix, bytes: UnsafeRawBufferPointer) -> UInt32 {
+        table.withUnsafeBufferPointer { t in
+            var c = t[Int((0xFFFF_FFFF ^ UInt32(prefix.rawValue)) & 0xFF)] ^ (0xFFFF_FFFF >> 8)
+            for b in bytes {
+                c = t[Int((c ^ UInt32(b)) & 0xFF)] ^ (c >> 8)
+            }
+            return c ^ 0xFFFF_FFFF
+        }
     }
 
     /// Returns true when the trailing four bytes of `report` are a valid CRC.

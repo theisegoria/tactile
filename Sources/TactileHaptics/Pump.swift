@@ -34,7 +34,17 @@ public final class HapticsPump: @unchecked Sendable {
         var generation: UInt64 = 0
     }
     private let speaker = Mutex(Speaker())
+    /// `Speaker.generation`, readable without the lock, so the pump only
+    /// takes it when the attachment changed.
+    private let speakerGenerationPublished = Atomic<UInt64>(0)
+    /// Pump thread only: the attachment as of `speakerGeneration`.
     private var speakerGeneration: UInt64 = 0
+    private var speakerSource: (any SpeakerPacketSource)?
+    /// Pump thread only: report buffers reused in rotation, one more than
+    /// the in-flight limit, so a buffer the sink still holds is never
+    /// written (Array copy-on-write would allocate instead of corrupting).
+    private var reportBuffers: [[UInt8]] = []
+    private var nextReportBuffer = 0
     private let speakerReports = Atomic<UInt64>(0)
     private let recorder = MetricsRecorder()
     private let sendWhileIdleFlag: Atomic<Bool>
@@ -81,6 +91,7 @@ public final class HapticsPump: @unchecked Sendable {
             s.source = framing == nil ? nil : source
             s.framing = source == nil ? nil : framing
             s.generation &+= 1
+            speakerGenerationPublished.store(s.generation, ordering: .releasing)
         }
     }
 
@@ -195,13 +206,32 @@ public final class HapticsPump: @unchecked Sendable {
     /// Pump thread only: the attached source's next frame, rebuilding the
     /// 0x36 builder when the attachment changed.
     private func nextSpeakerPacket() -> SpeakerPacket? {
-        let (source, framing, gen) = speaker.withLock { ($0.source, $0.framing, $0.generation) }
-        if gen != speakerGeneration {
+        // The lock is taken only when the attachment changed (rare); a
+        // contended try fails and is retried on the next tick.
+        if speakerGenerationPublished.load(ordering: .acquiring) != speakerGeneration,
+           let (source, framing, gen) = speaker.withLockIfAvailable({ ($0.source, $0.framing, $0.generation) }) {
             speakerGeneration = gen
+            speakerSource = source
             speakerBuilder = framing.map { SpeakerAudioReportBuilder(framing: $0) }
         }
-        guard let source, speakerBuilder != nil else { return nil }
-        return source.nextPacket()
+        guard let speakerSource, speakerBuilder != nil else { return nil }
+        return speakerSource.nextPacket()
+    }
+
+    /// Pump thread only: builds report 0x32 into the next buffer of the
+    /// rotation. In steady state (the sink has released the buffer by the
+    /// time it comes round again) this allocates nothing.
+    private func buildHapticsReport(_ samples: [Int8]) -> [UInt8] {
+        if reportBuffers.isEmpty {
+            reportBuffers = (0...maxInFlight).map { _ in [UInt8](repeating: 0, count: max(builder.framing.reportLength, 8)) }
+        }
+        let i = nextReportBuffer
+        nextReportBuffer = (i + 1) % reportBuffers.count
+        var report: [UInt8] = []
+        swap(&report, &reportBuffers[i])  // move out: uniquely referenced unless the sink still holds it
+        builder.build(samples: samples, into: &report)
+        reportBuffers[i] = report
+        return report
     }
 
     private func isCurrent(_ gen: UInt64) -> Bool { generation.load(ordering: .acquiring) == gen }
@@ -238,7 +268,7 @@ public final class HapticsPump: @unchecked Sendable {
 
             if shouldSend {
                 if inFlight.load(ordering: .acquiring) >= maxInFlight {
-                    recorder.dropped()  // never queue stale haptics behind a stalled link
+                    recorder.droppedOnPump()  // never queue stale haptics behind a stalled link
                 } else {
                     let report: [UInt8]
                     if let audio, var sb = speakerBuilder,
@@ -247,7 +277,7 @@ public final class HapticsPump: @unchecked Sendable {
                         speakerReports.add(1, ordering: .relaxed)
                         report = r
                     } else {
-                        report = builder.build(samples: samples)
+                        report = buildHapticsReport(samples)
                     }
                     let built = mach_absolute_time()
                     inFlight.add(1, ordering: .acquiringAndReleasing)

@@ -106,10 +106,17 @@ struct Biquad: Sendable {
 /// The filter → gain → compressor → gate chain for one stream of stereo (or
 /// mono) PCM. Channels are linked: one envelope drives both, so the stereo
 /// image is kept. Not thread-safe; use one instance per producer.
+/// `process` is real-time safe: no allocation, no locks, and the dB maths
+/// (log10/pow) only while the envelope is above the compressor threshold.
 public struct HapticFilterChain: Sendable {
     public private(set) var settings: HapticFilterSettings
     public let sampleRate: Double
-    private var filters: [[Biquad]] = [[], []]
+    /// Up to two stages per channel (high-pass, low-pass), stored inline.
+    private var left0 = Biquad(.lowPass, cutoff: 0, sampleRate: 0)
+    private var left1 = Biquad(.lowPass, cutoff: 0, sampleRate: 0)
+    private var right0 = Biquad(.lowPass, cutoff: 0, sampleRate: 0)
+    private var right1 = Biquad(.lowPass, cutoff: 0, sampleRate: 0)
+    private var stages = 0
     private var envelope: Float = 0
     private var gateGain: Float = 1
     private var attackCoef: Float = 0
@@ -117,6 +124,8 @@ public struct HapticFilterChain: Sendable {
     private var gateCoef: Float = 0
     private var inputGain: Float = 1
     private var makeup: Float = 1
+    /// Linear envelope above which the compressor acts.
+    private var thresholdLinear: Float = 1
     /// Envelope (linear peak) after the last processed block, for metering.
     public private(set) var lastEnvelope: Float = 0
     /// Current gain reduction in dB (≤ 0), for metering.
@@ -148,39 +157,56 @@ public struct HapticFilterChain: Sendable {
         attackCoef = coefficient(s.compressorAttack)
         releaseCoef = coefficient(s.compressorRelease)
         gateCoef = coefficient(s.gateRelease)
+        let threshold = s.compressorThresholdDB
+        // A non-finite threshold turns the compressor off (in dB it gave NaN gains).
+        thresholdLinear = threshold.isFinite ? Self.dbToLinear(threshold) : .infinity
         guard rebuildFilters else { return }
-        func chain() -> [Biquad] {
-            switch s.mode {
-            case .none: []
-            case .lowPass: [Biquad(.lowPass, cutoff: s.highCutoff, sampleRate: sampleRate)]
-            case .bandPass: [Biquad(.highPass, cutoff: s.lowCutoff, sampleRate: sampleRate),
-                             Biquad(.lowPass, cutoff: s.highCutoff, sampleRate: sampleRate)]
-            }
+        switch s.mode {
+        case .none:
+            stages = 0
+        case .lowPass:
+            stages = 1
+            left0 = Biquad(.lowPass, cutoff: s.highCutoff, sampleRate: sampleRate)
+        case .bandPass:
+            stages = 2
+            left0 = Biquad(.highPass, cutoff: s.lowCutoff, sampleRate: sampleRate)
+            left1 = Biquad(.lowPass, cutoff: s.highCutoff, sampleRate: sampleRate)
         }
-        filters = [chain(), chain()]
+        right0 = left0
+        right1 = left1
     }
 
-    /// Processes planar channels in place (1 or 2; extra channels are left alone).
-    public mutating func process(left: inout [Float], right: inout [Float]?) {
+    /// Processes planar channels in place (`right` nil = mono). Real-time safe.
+    public mutating func process(left: UnsafeMutableBufferPointer<Float>, right: UnsafeMutableBufferPointer<Float>?) {
         let n = right.map { min(left.count, $0.count) } ?? left.count
         let ratio = max(1, settings.compressorRatio.isFinite ? settings.compressorRatio : 1)
         let threshold = settings.compressorThresholdDB
         let gateOn = settings.gateThresholdDB.isFinite && settings.gateThresholdDB > -120
         let gateLevel = Self.dbToLinear(settings.gateThresholdDB)
+        let stereo = right != nil
         var reduction: Float = 0
         for i in 0..<n {
             var l = left[i].isFinite ? left[i] * inputGain : 0
-            var r = right.map { $0[i].isFinite ? $0[i] * inputGain : 0 } ?? l
-            for k in filters[0].indices { l = filters[0][k].process(l) }
-            if right != nil { for k in filters[1].indices { r = filters[1][k].process(r) } } else { r = l }
+            var r: Float
+            if let right { r = right[i].isFinite ? right[i] * inputGain : 0 } else { r = l }
+            if stages > 0 {
+                l = left0.process(l)
+                if stereo { r = right0.process(r) }
+                if stages > 1 {
+                    l = left1.process(l)
+                    if stereo { r = right1.process(r) }
+                }
+            }
+            if !stereo { r = l }
             // Peak envelope, linked across channels.
             let peak = max(abs(l), abs(r))
             let coef = peak > envelope ? attackCoef : releaseCoef
             envelope = coef * envelope + (1 - coef) * peak
             var g: Float = 1
             if ratio > 1, envelope > 0 {
-                let levelDB = 20 * log10(envelope)
-                if levelDB > threshold {
+                // Equivalent to comparing in dB, without log10 below the threshold.
+                if envelope > thresholdLinear {
+                    let levelDB = 20 * log10(envelope)
                     let outDB = threshold + (levelDB - threshold) / ratio
                     reduction = outDB - levelDB
                     g = pow(10, reduction / 20)
@@ -196,31 +222,45 @@ public struct HapticFilterChain: Sendable {
             }
             let total = g * makeup * gateGain
             left[i] = l * total
-            if right != nil { right![i] = r * total }
+            right?[i] = r * total
         }
         lastEnvelope = envelope
         gainReductionDB = reduction
     }
 
+    /// Processes planar channels in place (1 or 2; extra channels are left alone).
+    public mutating func process(left: inout [Float], right: inout [Float]?) {
+        left.withUnsafeMutableBufferPointer { l in
+            if right == nil {
+                process(left: l, right: nil)
+            } else {
+                right!.withUnsafeMutableBufferPointer { r in process(left: l, right: r) }
+            }
+        }
+    }
+
     /// Mono convenience.
     public mutating func process(_ samples: inout [Float]) {
-        var none: [Float]? = nil
-        process(left: &samples, right: &none)
+        samples.withUnsafeMutableBufferPointer { process(left: $0, right: nil) }
     }
 }
 
 /// Filter chain + resampler feeding a mixer's stream: the PCM path used by
 /// `SystemAudioHapticsSource`, usable with any float PCM producer.
-/// Not thread-safe: call from one producer thread.
+/// Not thread-safe: call from one producer thread. The pointer-based
+/// `process` calls are real-time safe (no allocation for buffers up to
+/// `PCMInput.reservedInputFrames` frames, no locks).
 public final class HapticAudioPipeline: @unchecked Sendable {
     public let input: PCMInput
     public private(set) var chain: HapticFilterChain
-    private var l: [Float] = []
-    private var r: [Float] = []
+    private var l: [Float]
+    private var r: [Float]
 
     public init(mixer: HapticsMixer, inputRate: Double, settings: HapticFilterSettings = .music) {
         input = PCMInput(mixer: mixer, inputRate: inputRate)
         chain = HapticFilterChain(settings: settings, sampleRate: inputRate)
+        l = [Float](repeating: 0, count: PCMInput.reservedInputFrames)
+        r = [Float](repeating: 0, count: PCMInput.reservedInputFrames)
     }
 
     public func update(_ settings: HapticFilterSettings) { chain.update(settings) }
@@ -232,22 +272,68 @@ public final class HapticAudioPipeline: @unchecked Sendable {
         chain = HapticFilterChain(settings: chain.settings, sampleRate: inputRate)
     }
 
+    private func ensureCapacity(_ frames: Int) {
+        if l.count < frames { l = [Float](repeating: 0, count: frames) }
+        if r.count < frames { r = [Float](repeating: 0, count: frames) }
+    }
+
+    /// Processes one or two planar channels (`right` nil = mono) and queues
+    /// the result. Returns the number of 3 kHz frames written.
+    @discardableResult
+    public func process(left: UnsafeBufferPointer<Float>, right: UnsafeBufferPointer<Float>?) -> Int {
+        let frames = right.map { min(left.count, $0.count) } ?? left.count
+        guard frames > 0 else { return 0 }
+        ensureCapacity(frames)
+        return l.withUnsafeMutableBufferPointer { lb in
+            r.withUnsafeMutableBufferPointer { rb in
+                let lw = UnsafeMutableBufferPointer(rebasing: lb[0..<frames])
+                let rw = UnsafeMutableBufferPointer(rebasing: rb[0..<frames])
+                _ = lw.update(fromContentsOf: UnsafeBufferPointer(rebasing: left[0..<frames]))
+                if let right {
+                    _ = rw.update(fromContentsOf: UnsafeBufferPointer(rebasing: right[0..<frames]))
+                    chain.process(left: lw, right: rw)
+                } else {
+                    chain.process(left: lw, right: nil)
+                    _ = rw.update(fromContentsOf: lw)
+                }
+                return input.feed(left: UnsafeBufferPointer(lw), right: UnsafeBufferPointer(rw))
+            }
+        }
+    }
+
+    /// Processes interleaved PCM with `channelCount` channels (the first two
+    /// are used). Returns the number of 3 kHz frames written.
+    @discardableResult
+    public func process(interleaved samples: UnsafeBufferPointer<Float>, channelCount: Int) -> Int {
+        let cc = max(channelCount, 1)
+        let frames = samples.count / cc
+        guard frames > 0 else { return 0 }
+        ensureCapacity(frames)
+        return l.withUnsafeMutableBufferPointer { lb in
+            r.withUnsafeMutableBufferPointer { rb in
+                for f in 0..<frames {
+                    lb[f] = samples[f * cc]
+                    rb[f] = cc > 1 ? samples[f * cc + 1] : lb[f]
+                }
+                let lw = UnsafeMutableBufferPointer(rebasing: lb[0..<frames])
+                let rw = UnsafeMutableBufferPointer(rebasing: rb[0..<frames])
+                if cc > 1 {
+                    chain.process(left: lw, right: rw)
+                } else {
+                    chain.process(left: lw, right: nil)
+                    _ = rw.update(fromContentsOf: lw)
+                }
+                return input.feed(left: UnsafeBufferPointer(lw), right: UnsafeBufferPointer(rw))
+            }
+        }
+    }
+
     /// Processes planar channels (1 = mono, 2+ = first two) and queues the
     /// result. Returns the number of 3 kHz frames written.
     @discardableResult
     public func process(channels: [UnsafeBufferPointer<Float>]) -> Int {
         guard let first = channels.first else { return 0 }
-        l.removeAll(keepingCapacity: true)
-        l.append(contentsOf: first)
-        if channels.count > 1 {
-            var right: [Float]? = Array(channels[1])
-            chain.process(left: &l, right: &right)
-            r = right ?? []
-        } else {
-            chain.process(&l)
-            r = l
-        }
-        return l.withUnsafeBufferPointer { lp in r.withUnsafeBufferPointer { rp in input.feed(channels: [lp, rp]) } }
+        return process(left: first, right: channels.count > 1 ? channels[1] : nil)
     }
 
     /// Writes the resampler tail (end of stream).

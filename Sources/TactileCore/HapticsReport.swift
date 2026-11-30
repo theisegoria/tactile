@@ -61,30 +61,49 @@ public struct HapticsReportBuilder: Sendable {
     /// Builds one report from 32 interleaved stereo frames of signed 8-bit samples
     /// (L, R, L, R…). Missing samples are padded with silence; extra are ignored.
     public mutating func build(samples: [Int8]) -> [UInt8] {
-        let f = framing
-        var r = [UInt8](repeating: 0, count: max(f.reportLength, 8))
-        r[0] = HapticsFormat.reportID
-        let seq = sequence & 0x0F, tag = f.tag & 0x0F
-        r[1] = f.sequenceInHighNibble ? (seq << 4 | tag) : (tag << 4 | seq)
-        var i = 2
-        func put(_ b: UInt8) {
-            if i < r.count - 4 { r[i] = b }
-            i += 1
-        }
-        // Control sub-packet: header, length 7, payload(6) + counter.
-        let control = Array(f.controlPayload.prefix(6)) + Array(repeating: 0, count: max(0, 6 - f.controlPayload.count))
-        put(f.controlHeader); put(7)
-        control.forEach(put)
-        put(counter)
-        // Sample sub-packet: header, length 64, samples.
-        put(f.samplesHeader); put(UInt8(HapticsFormat.bytesPerReport))
-        for k in 0..<HapticsFormat.bytesPerReport {
-            let s: Int8 = k < samples.count ? samples[k] : 0
-            put(f.signedSamples ? UInt8(bitPattern: s) : UInt8(bitPattern: s) ^ 0x80)
-        }
-        CRC32.seal(&r, prefix: .output)
-        sequence = (sequence + 1) & 0x0F
-        counter &+= 1
+        var r: [UInt8] = []
+        build(samples: samples, into: &r)
         return r
+    }
+
+    /// Builds one report into `report`, reusing its storage: no allocation
+    /// when `report` already has the report length and is not shared (the
+    /// haptics pump keeps a few such buffers in rotation). Same bytes as
+    /// `build(samples:)`.
+    public mutating func build(samples: [Int8], into report: inout [UInt8]) {
+        let f = framing
+        let length = max(f.reportLength, 8)
+        if report.count != length {
+            report = [UInt8](repeating: 0, count: length)
+        }
+        let seq = sequence & 0x0F, tag = f.tag & 0x0F
+        let counter = self.counter
+        report.withUnsafeMutableBytes { r in
+            r.initializeMemory(as: UInt8.self, repeating: 0)
+            r[0] = HapticsFormat.reportID
+            r[1] = f.sequenceInHighNibble ? (seq << 4 | tag) : (tag << 4 | seq)
+            let end = r.count - 4  // the CRC's first byte
+            var i = 2
+            @inline(__always) func put(_ b: UInt8) {
+                if i < end { r[i] = b }
+                i += 1
+            }
+            // Control sub-packet: header, length 7, payload(6, zero padded) + counter.
+            put(f.controlHeader); put(7)
+            let payload = f.controlPayload
+            for k in 0..<6 { put(k < payload.count ? payload[k] : 0) }
+            put(counter)
+            // Sample sub-packet: header, length 64, samples.
+            put(f.samplesHeader); put(UInt8(HapticsFormat.bytesPerReport))
+            samples.withUnsafeBufferPointer { s in
+                for k in 0..<HapticsFormat.bytesPerReport {
+                    let v = UInt8(bitPattern: k < s.count ? s[k] : 0)
+                    put(f.signedSamples ? v : v ^ 0x80)
+                }
+            }
+            CRC32.seal(r, prefix: .output)
+        }
+        sequence = (sequence + 1) & 0x0F
+        self.counter &+= 1
     }
 }

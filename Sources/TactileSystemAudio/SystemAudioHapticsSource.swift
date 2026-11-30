@@ -66,7 +66,13 @@ public final class SystemAudioHapticsSource: NSObject, @unchecked Sendable {
     public let mixer: HapticsMixer
     public let configuration: Configuration
     private let pipeline: HapticAudioPipeline
+    /// Filter settings handed to the capture queue: written under the lock,
+    /// announced by bumping `filterVersion`; the queue takes the lock only
+    /// when the version moved, and never waits for it (try-lock).
     private let pendingFilter = Mutex<HapticFilterSettings?>(nil)
+    private let filterVersion = Atomic<UInt64>(0)
+    /// Capture queue only.
+    private var appliedFilterVersion: UInt64 = 0
     private let queue = DispatchQueue(label: "tactile.system-audio", qos: .userInteractive)
     // SCStream is not Sendable; guarded by `lock`.
     private let lock = NSLock()
@@ -109,7 +115,7 @@ public final class SystemAudioHapticsSource: NSObject, @unchecked Sendable {
 
     /// Changes the filter chain while running (applied on the next buffer).
     public func updateFilter(_ settings: HapticFilterSettings) {
-        pendingFilter.withLock { $0 = settings }
+        pendingFilter.withLock { $0 = settings; filterVersion.add(1, ordering: .releasing) }
     }
 
     /// Linear peak envelope after the filter chain (0…), for a level meter.
@@ -181,8 +187,13 @@ public final class SystemAudioHapticsSource: NSObject, @unchecked Sendable {
 
     /// Feeds one captured audio buffer through the pipeline.
     fileprivate func handle(_ sampleBuffer: CMSampleBuffer) {
-        if let s = pendingFilter.withLock({ p -> HapticFilterSettings? in defer { p = nil }; return p }) {
-            pipeline.update(s)
+        // Real-time path: no allocation and no blocking lock (the filter
+        // hand-off is a try-lock taken only when the settings changed).
+        let version = filterVersion.load(ordering: .acquiring)
+        if version != appliedFilterVersion,
+           let s = pendingFilter.withLockIfAvailable({ p -> HapticFilterSettings? in defer { p = nil }; return p }) {
+            appliedFilterVersion = version
+            if let s { pipeline.update(s) }
         }
         guard let asbd = sampleBuffer.formatDescription?.audioStreamBasicDescription,
               asbd.mFormatID == kAudioFormatLinearPCM else { return }
@@ -192,25 +203,16 @@ public final class SystemAudioHapticsSource: NSObject, @unchecked Sendable {
         let channels = Int(asbd.mChannelsPerFrame)
         guard isFloat, asbd.mBitsPerChannel == 32, channels > 0 else { return }
         try? sampleBuffer.withAudioBufferList { abl, _ in
+            func plane(_ i: Int) -> UnsafeBufferPointer<Float>? {
+                guard i < abl.count, let p = abl[i].mData else { return nil }
+                return UnsafeBufferPointer(start: p.assumingMemoryBound(to: Float.self),
+                                           count: Int(abl[i].mDataByteSize) / MemoryLayout<Float>.size)
+            }
             if nonInterleaved {
-                let planes = abl.compactMap { buf -> UnsafeBufferPointer<Float>? in
-                    guard let p = buf.mData else { return nil }
-                    return UnsafeBufferPointer(start: p.assumingMemoryBound(to: Float.self),
-                                               count: Int(buf.mDataByteSize) / MemoryLayout<Float>.size)
-                }
-                pipeline.process(channels: planes)
-            } else if let buf = abl.first, let p = buf.mData {
-                let total = Int(buf.mDataByteSize) / MemoryLayout<Float>.size
-                let frames = total / channels
-                let src = UnsafeBufferPointer(start: p.assumingMemoryBound(to: Float.self), count: total)
-                let planar = (0..<min(channels, 2)).map { c in (0..<frames).map { src[$0 * channels + c] } }
-                planar[0].withUnsafeBufferPointer { l in
-                    if planar.count > 1 {
-                        planar[1].withUnsafeBufferPointer { r in _ = pipeline.process(channels: [l, r]) }
-                    } else {
-                        pipeline.process(channels: [l])
-                    }
-                }
+                guard let left = plane(0) else { return }
+                pipeline.process(left: left, right: plane(1))
+            } else if let samples = plane(0) {
+                pipeline.process(interleaved: samples, channelCount: channels)
             }
         }
         level.store(pipeline.chain.lastEnvelope.bitPattern, ordering: .relaxed)

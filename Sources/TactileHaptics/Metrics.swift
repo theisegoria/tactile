@@ -68,15 +68,25 @@ struct Reservoir: Sendable {
         return (Swift.max(0, sumSq / Double(count) - m * m)).squareRoot()
     }
 
-    func percentile(_ p: Double) -> Double {
-        guard filled > 0 else { return 0 }
-        let sorted = values.prefix(filled).sorted()
-        let i = Swift.min(filled - 1, Int((p * Double(filled - 1)).rounded()))
+    func percentile(_ p: Double) -> Double { Self.percentile(p, of: recentValues()) }
+
+    /// A copy of the retained samples in a new buffer (so the owner's buffer
+    /// stays uniquely referenced and its next `add` does not copy it).
+    func recentValues() -> [Double] { Array(values[0..<filled]) }
+
+    static func percentile(_ p: Double, of values: [Double]) -> Double {
+        guard !values.isEmpty else { return 0 }
+        let sorted = values.sorted()
+        let i = Swift.min(sorted.count - 1, Int((p * Double(sorted.count - 1)).rounded()))
         return sorted[i]
     }
 }
 
-final class MetricsRecorder: Sendable {
+/// Pump statistics. The pump thread (`tick`, `droppedOnPump`) never blocks:
+/// it records into its own buffer and merges it under a try-lock, so a
+/// `snapshot()` on another thread can at most delay the merge by a tick.
+/// `snapshot()` copies the samples under the lock and sorts them outside it.
+final class MetricsRecorder: @unchecked Sendable {
     private struct State: Sendable {
         var m = HapticsMetrics()
         var lateness = Reservoir()
@@ -85,18 +95,63 @@ final class MetricsRecorder: Sendable {
     }
     private let state = Mutex(State())
 
-    func tick(latenessUs: Double, intervalUs: Double?, underrunFrames: Int) {
-        state.withLock { s in
-            s.m.reportsBuilt += 1
-            s.lateness.add(latenessUs)
-            if let i = intervalUs { s.interval.add(i) }
-            if underrunFrames > 0 {
-                s.m.underrunTicks += 1
-                s.m.underrunFrames += underrunFrames
-            }
-        }
+    /// Pump thread only: ticks not yet merged (pre-reserved; bounded).
+    private struct PumpPending {
+        var lateness: [Double] = []
+        var interval: [Double] = []
+        var built = 0
+        var dropped = 0
+        var underrunTicks = 0
+        var underrunFrames = 0
+    }
+    private static let pendingCapacity = 64
+    private var pumpPending: PumpPending
+
+    init() {
+        var p = PumpPending()
+        p.lateness.reserveCapacity(Self.pendingCapacity)
+        p.interval.reserveCapacity(Self.pendingCapacity)
+        pumpPending = p
     }
 
+    /// Pump thread only.
+    func tick(latenessUs: Double, intervalUs: Double?, underrunFrames: Int) {
+        pumpPending.built += 1
+        if pumpPending.lateness.count < Self.pendingCapacity { pumpPending.lateness.append(latenessUs) }
+        if let i = intervalUs, pumpPending.interval.count < Self.pendingCapacity { pumpPending.interval.append(i) }
+        if underrunFrames > 0 {
+            pumpPending.underrunTicks += 1
+            pumpPending.underrunFrames += underrunFrames
+        }
+        mergePumpPending()
+    }
+
+    /// Pump thread only: a report dropped before submission.
+    func droppedOnPump() {
+        pumpPending.dropped += 1
+        mergePumpPending()
+    }
+
+    private func mergePumpPending() {
+        let merged: Bool? = state.withLockIfAvailable { s in
+            s.m.reportsBuilt += pumpPending.built
+            s.m.reportsDropped += pumpPending.dropped
+            s.m.underrunTicks += pumpPending.underrunTicks
+            s.m.underrunFrames += pumpPending.underrunFrames
+            for v in pumpPending.lateness { s.lateness.add(v) }
+            for v in pumpPending.interval { s.interval.add(v) }
+            return true
+        }
+        guard merged == true else { return }
+        pumpPending.built = 0
+        pumpPending.dropped = 0
+        pumpPending.underrunTicks = 0
+        pumpPending.underrunFrames = 0
+        pumpPending.lateness.removeAll(keepingCapacity: true)
+        pumpPending.interval.removeAll(keepingCapacity: true)
+    }
+
+    /// Send completion (any thread but the pump).
     func sent(latencyUs: Double) {
         state.withLock { s in
             s.m.reportsSent += 1
@@ -104,24 +159,36 @@ final class MetricsRecorder: Sendable {
         }
     }
 
+    /// Send completion failed (any thread but the pump).
     func dropped() { state.withLock { $0.m.reportsDropped += 1 } }
 
     func snapshot(cpuPercent: Double, bufferedMs: Double) -> HapticsMetrics {
-        state.withLock { s in
+        let (snap, lateness, send) = state.withLock { s in
             var m = s.m
             m.wakeLatenessMeanUs = s.lateness.mean
-            m.wakeLatenessP99Us = s.lateness.percentile(0.99)
             m.wakeLatenessMaxUs = s.lateness.max
             m.tickIntervalMeanUs = s.interval.mean
             m.tickIntervalStdDevUs = s.interval.stdDev
             m.sendLatencyMeanUs = s.send.mean
-            m.sendLatencyP99Us = s.send.percentile(0.99)
             m.sendLatencyMaxUs = s.send.max
-            m.pumpCPUPercent = cpuPercent
-            m.bufferedMs = bufferedMs
-            return m
+            return (m, s.lateness.recentValues(), s.send.recentValues())
         }
+        var m = snap
+        m.wakeLatenessP99Us = Reservoir.percentile(0.99, of: lateness)
+        m.sendLatencyP99Us = Reservoir.percentile(0.99, of: send)
+        m.pumpCPUPercent = cpuPercent
+        m.bufferedMs = bufferedMs
+        return m
     }
 
-    func reset() { state.withLock { $0 = State() } }
+    /// Called by `HapticsPump.start` while no pump thread runs.
+    func reset() {
+        state.withLock { $0 = State() }
+        pumpPending.built = 0
+        pumpPending.dropped = 0
+        pumpPending.underrunTicks = 0
+        pumpPending.underrunFrames = 0
+        pumpPending.lateness.removeAll(keepingCapacity: true)
+        pumpPending.interval.removeAll(keepingCapacity: true)
+    }
 }
