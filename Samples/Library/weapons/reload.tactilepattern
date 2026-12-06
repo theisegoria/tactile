@@ -1,0 +1,73 @@
+{
+  "name" : "Magazine reload",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 200,
+              "intensity" : 0.6
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.15,
+              "grainRate" : 70,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0.12,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx3",
+          "side" : "left",
+          "time" : 0.45,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "detent" : {
+              "frequency" : 180,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.7,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 240,
+              "intensity" : 0.8
+            }
+          },
+          "id" : "fx5",
+          "side" : "right",
+          "time" : 0.82,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

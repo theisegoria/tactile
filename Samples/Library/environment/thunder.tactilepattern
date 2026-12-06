@@ -1,0 +1,61 @@
+{
+  "name" : "Thunder",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 320,
+              "intensity" : 0.6
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.4,
+              "grainRate" : 60,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0.15,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.4,
+          "id" : "m1",
+          "left" : 180,
+          "right" : 60,
+          "time" : 0.15,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 1.2,
+          "id" : "m2",
+          "left" : 90,
+          "right" : 20,
+          "time" : 0.55,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    }
+  ]
+}

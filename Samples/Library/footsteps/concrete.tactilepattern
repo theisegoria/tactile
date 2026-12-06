@@ -1,0 +1,105 @@
+{
+  "name" : "Footsteps on concrete",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 180,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0.08,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 180,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.58,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx5",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 180,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx6",
+          "side" : "left",
+          "time" : 1.08,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx7",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 180,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 1.58,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

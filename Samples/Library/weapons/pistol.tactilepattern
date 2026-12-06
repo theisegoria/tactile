@@ -1,0 +1,79 @@
+{
+  "name" : "Pistol shot",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 260,
+              "intensity" : 1
+            }
+          },
+          "id" : "fx1",
+          "side" : "right",
+          "time" : 0.05,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.8
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0.05,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.06,
+          "id" : "m1",
+          "left" : 120,
+          "right" : 200,
+          "time" : 0.05,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "end" : 6,
+            "start" : 2,
+            "strength" : 6,
+            "type" : "weapon"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0.3,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

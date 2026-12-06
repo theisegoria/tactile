@@ -1,0 +1,112 @@
+{
+  "name" : "Shotgun blast and pump",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 1
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0.06,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.18,
+              "frequency" : 70,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0.06,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "detent" : {
+              "frequency" : 150,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx3",
+          "side" : "left",
+          "time" : 0.55,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "detent" : {
+              "frequency" : 130,
+              "intensity" : 0.8
+            }
+          },
+          "id" : "fx4",
+          "side" : "left",
+          "time" : 0.68,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.12,
+          "id" : "m1",
+          "left" : 255,
+          "right" : 180,
+          "time" : 0.06,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.15,
+          "id" : "m2",
+          "left" : 140,
+          "right" : 60,
+          "time" : 0.18,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "end" : 7,
+            "start" : 3,
+            "strength" : 8,
+            "type" : "weapon"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0.45,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

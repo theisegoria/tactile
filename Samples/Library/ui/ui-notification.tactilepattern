@@ -1,0 +1,68 @@
+{
+  "name" : "Notification",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.06,
+              "frequency" : 180,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.06,
+              "frequency" : 240,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0.12,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 0
+          },
+          "id" : "l1",
+          "interpolation" : "step",
+          "time" : 0,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 255,
+            "green" : 120,
+            "red" : 40
+          },
+          "id" : "l2",
+          "interpolation" : "linear",
+          "time" : 0.2,
+          "type" : "lightbar"
+        }
+      ],
+      "id" : "l",
+      "isMuted" : false,
+      "name" : "Lightbar"
+    }
+  ]
+}

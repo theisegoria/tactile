@@ -1,0 +1,38 @@
+{
+  "name" : "Metal hit",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 1
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.4,
+              "frequency" : 280,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

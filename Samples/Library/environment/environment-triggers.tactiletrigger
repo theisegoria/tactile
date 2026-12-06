@@ -1,0 +1,176 @@
+{
+  "effects" : [
+    {
+      "bytes" : [
+        38,
+        255,
+        3,
+        255,
+        255,
+        255,
+        63,
+        0,
+        0,
+        25,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 25,
+        "zoneAmplitude" : [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "amplitude" : 8,
+        "frequency" : 25,
+        "position" : 0,
+        "type" : "vibration"
+      },
+      "id" : "shudder",
+      "name" : "Blast shudder"
+    },
+    {
+      "bytes" : [
+        38,
+        255,
+        3,
+        146,
+        36,
+        73,
+        18,
+        0,
+        0,
+        2,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 2,
+        "zoneAmplitude" : [
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375,
+          0.375
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "amplitudes" : [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "frequency" : 2,
+        "type" : "multiplePositionVibration"
+      },
+      "id" : "heartbeat",
+      "name" : "Heartbeat pulse"
+    },
+    {
+      "bytes" : [
+        33,
+        255,
+        3,
+        64,
+        244,
+        43,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0.125,
+          0.125,
+          0.25,
+          0.375,
+          1,
+          1,
+          0.375,
+          0.25,
+          0.125,
+          0.125
+        ]
+      },
+      "effect" : {
+        "strengths" : [
+          1,
+          1,
+          2,
+          3,
+          8,
+          8,
+          3,
+          2,
+          1,
+          1
+        ],
+        "type" : "multiplePositionFeedback"
+      },
+      "id" : "stuck-lever",
+      "name" : "Stuck lever"
+    }
+  ],
+  "format" : "tactile.trigger",
+  "name" : "Environment triggers",
+  "schemaVersion" : 1
+}

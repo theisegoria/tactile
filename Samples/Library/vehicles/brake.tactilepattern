@@ -1,0 +1,70 @@
+{
+  "name" : "Hard braking",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.6,
+              "grainRate" : 35,
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0.3,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.6,
+          "id" : "m1",
+          "left" : 120,
+          "right" : 40,
+          "time" : 0.3,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "endPosition" : 8,
+            "endStrength" : 8,
+            "startPosition" : 1,
+            "startStrength" : 2,
+            "type" : "slopeFeedback"
+          },
+          "id" : "t1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "left",
+          "time" : 1,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

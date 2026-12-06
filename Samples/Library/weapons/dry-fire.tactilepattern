@@ -1,0 +1,52 @@
+{
+  "name" : "Dry fire",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 320,
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx1",
+          "side" : "right",
+          "time" : 0.04,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "position" : 4,
+            "strength" : 2,
+            "type" : "feedback"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0.25,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

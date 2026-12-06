@@ -1,0 +1,41 @@
+{
+  "name" : "Tyre skid",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.8,
+              "grainRate" : 120,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.8,
+          "id" : "m1",
+          "left" : 60,
+          "right" : 160,
+          "time" : 0,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    }
+  ]
+}

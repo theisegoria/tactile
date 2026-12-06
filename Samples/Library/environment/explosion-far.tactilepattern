@@ -1,0 +1,49 @@
+{
+  "name" : "Explosion (far)",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.6,
+              "frequency" : 45,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0.25,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.3,
+          "id" : "m1",
+          "left" : 110,
+          "right" : 0,
+          "time" : 0.25,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.6,
+          "id" : "m2",
+          "left" : 60,
+          "right" : 0,
+          "time" : 0.55,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    }
+  ]
+}

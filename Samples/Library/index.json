@@ -1,0 +1,478 @@
+{
+  "entries" : [
+    {
+      "category" : "weapons",
+      "file" : "weapons/pistol.tactilepattern",
+      "id" : "pistol",
+      "kind" : "pattern",
+      "summary" : "A crisp break on R2 a third of the way down, a sharp click and a short kick.",
+      "tags" : [
+        "gun",
+        "shot",
+        "semi-automatic"
+      ],
+      "title" : "Pistol shot"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/rifle-burst.tactilepattern",
+      "id" : "rifle-burst",
+      "kind" : "pattern",
+      "summary" : "Eight rounds at about 660 per minute; R2 buzzes at the fire rate while held.",
+      "tags" : [
+        "gun",
+        "automatic",
+        "burst"
+      ],
+      "title" : "Assault rifle burst"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/shotgun.tactilepattern",
+      "id" : "shotgun",
+      "kind" : "pattern",
+      "summary" : "A heavy, late break, a long low kick, then the pump action on the left grip.",
+      "tags" : [
+        "gun",
+        "heavy",
+        "pump"
+      ],
+      "title" : "Shotgun blast and pump"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/bow.tactilepattern",
+      "id" : "bow",
+      "kind" : "pattern",
+      "summary" : "L2 stiffens as the string draws, creaks under tension, then snaps on release.",
+      "tags" : [
+        "bow",
+        "string",
+        "draw"
+      ],
+      "title" : "Bow draw and release"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/reload.tactilepattern",
+      "id" : "reload",
+      "kind" : "pattern",
+      "summary" : "Release, slide out, seat the new magazine with a thump, rack the slide.",
+      "tags" : [
+        "reload",
+        "magazine"
+      ],
+      "title" : "Magazine reload"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/dry-fire.tactilepattern",
+      "id" : "dry-fire",
+      "kind" : "pattern",
+      "summary" : "An empty chamber: a soft wall on R2 and a thin, high click with no kick.",
+      "tags" : [
+        "empty",
+        "click",
+        "out of ammo"
+      ],
+      "title" : "Dry fire"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/sniper.tactilepattern",
+      "id" : "sniper",
+      "kind" : "pattern",
+      "summary" : "A deep, firm trigger break near the bottom, a big kick, then the bolt cycles.",
+      "tags" : [
+        "gun",
+        "bolt action",
+        "heavy"
+      ],
+      "title" : "Sniper rifle and bolt"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/smg.tactilepattern",
+      "id" : "smg",
+      "kind" : "pattern",
+      "summary" : "A light, fast stream of clicks at 16 rounds a second with a machine buzz on R2.",
+      "tags" : [
+        "gun",
+        "automatic",
+        "fast"
+      ],
+      "title" : "SMG spray"
+    },
+    {
+      "category" : "weapons",
+      "file" : "weapons/weapon-triggers.tactiletrigger",
+      "id" : "weapon-triggers",
+      "kind" : "trigger",
+      "summary" : "Adaptive-trigger effects for the weapons above, to load by id.",
+      "tags" : [
+        "trigger",
+        "gun",
+        "bow"
+      ],
+      "title" : "Weapon triggers"
+    },
+    {
+      "category" : "footsteps",
+      "file" : "footsteps/concrete.tactilepattern",
+      "id" : "concrete",
+      "kind" : "pattern",
+      "summary" : "Four walking steps alternating grips: a firm heel strike and a short, dry roll.",
+      "tags" : [
+        "footsteps",
+        "walk",
+        "hard",
+        "indoor"
+      ],
+      "title" : "Footsteps on concrete"
+    },
+    {
+      "category" : "footsteps",
+      "file" : "footsteps/metal-grate.tactilepattern",
+      "id" : "metal-grate",
+      "kind" : "pattern",
+      "summary" : "A bright clank with a ringing tail under each step.",
+      "tags" : [
+        "footsteps",
+        "walk",
+        "metal",
+        "ringing"
+      ],
+      "title" : "Footsteps on a metal grate"
+    },
+    {
+      "category" : "footsteps",
+      "file" : "footsteps/gravel.tactilepattern",
+      "id" : "gravel",
+      "kind" : "pattern",
+      "summary" : "A crunching grain texture under each step.",
+      "tags" : [
+        "footsteps",
+        "walk",
+        "loose",
+        "outdoor",
+        "crunch"
+      ],
+      "title" : "Footsteps on gravel"
+    },
+    {
+      "category" : "footsteps",
+      "file" : "footsteps/wood.tactilepattern",
+      "id" : "wood",
+      "kind" : "pattern",
+      "summary" : "A hollow knock and a slow creak.",
+      "tags" : [
+        "footsteps",
+        "walk",
+        "wood",
+        "creak",
+        "indoor"
+      ],
+      "title" : "Footsteps on wooden boards"
+    },
+    {
+      "category" : "footsteps",
+      "file" : "footsteps/mud.tactilepattern",
+      "id" : "mud",
+      "kind" : "pattern",
+      "summary" : "A soft, low squelch with a smeared tail.",
+      "tags" : [
+        "footsteps",
+        "walk",
+        "wet",
+        "splash",
+        "outdoor"
+      ],
+      "title" : "Footsteps in mud and water"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/engine-idle.tactilepattern",
+      "id" : "engine-idle",
+      "kind" : "pattern",
+      "summary" : "Two seconds of a lumpy idle: a steady low rumble with a firing pulse at 8 Hz (loops cleanly).",
+      "tags" : [
+        "engine",
+        "car",
+        "loop"
+      ],
+      "title" : "Engine idle"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/engine-rev.tactilepattern",
+      "id" : "engine-rev",
+      "kind" : "pattern",
+      "summary" : "The rumble climbs as the revs rise for 1.2 s, then drops back; R2 firms up like a throttle spring.",
+      "tags" : [
+        "engine",
+        "throttle",
+        "car"
+      ],
+      "title" : "Engine rev"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/gear-shift.tactilepattern",
+      "id" : "gear-shift",
+      "kind" : "pattern",
+      "summary" : "The drive lifts, a solid detent as the gear engages, then the pull resumes.",
+      "tags" : [
+        "gearbox",
+        "car",
+        "shift"
+      ],
+      "title" : "Gear shift"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/tire-skid.tactilepattern",
+      "id" : "tire-skid",
+      "kind" : "pattern",
+      "summary" : "A fine, fast grain on both grips with a high buzz on the light motor.",
+      "tags" : [
+        "tyres",
+        "brake",
+        "car"
+      ],
+      "title" : "Tyre skid"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/brake.tactilepattern",
+      "id" : "brake",
+      "kind" : "pattern",
+      "summary" : "L2 stiffens down its travel like a brake pedal; ABS chatter while the car slows.",
+      "tags" : [
+        "brake",
+        "abs",
+        "car"
+      ],
+      "title" : "Hard braking"
+    },
+    {
+      "category" : "vehicles",
+      "file" : "vehicles/vehicle-triggers.tactiletrigger",
+      "id" : "vehicle-triggers",
+      "kind" : "trigger",
+      "summary" : "Brake and throttle resistance curves for driving.",
+      "tags" : [
+        "trigger",
+        "pedal",
+        "car"
+      ],
+      "title" : "Vehicle pedals"
+    },
+    {
+      "category" : "impacts",
+      "file" : "impacts/punch.tactilepattern",
+      "id" : "punch",
+      "kind" : "pattern",
+      "summary" : "A dense, short hit on the right grip.",
+      "tags" : [
+        "melee",
+        "hit",
+        "body"
+      ],
+      "title" : "Punch landed"
+    },
+    {
+      "category" : "impacts",
+      "file" : "impacts/body-fall.tactilepattern",
+      "id" : "body-fall",
+      "kind" : "pattern",
+      "summary" : "A heavy landing, a smaller bounce, then settling.",
+      "tags" : [
+        "fall",
+        "land",
+        "heavy"
+      ],
+      "title" : "Body fall"
+    },
+    {
+      "category" : "impacts",
+      "file" : "impacts/metal-hit.tactilepattern",
+      "id" : "metal-hit",
+      "kind" : "pattern",
+      "summary" : "A bright strike that rings on for 0.4 s.",
+      "tags" : [
+        "metal",
+        "clang",
+        "ring"
+      ],
+      "title" : "Metal hit"
+    },
+    {
+      "category" : "impacts",
+      "file" : "impacts/glass-break.tactilepattern",
+      "id" : "glass-break",
+      "kind" : "pattern",
+      "summary" : "A hit, a fast glittering shatter, then shards landing.",
+      "tags" : [
+        "glass",
+        "shatter"
+      ],
+      "title" : "Glass break"
+    },
+    {
+      "category" : "impacts",
+      "file" : "impacts/sword-clash.tactilepattern",
+      "id" : "sword-clash",
+      "kind" : "pattern",
+      "summary" : "Two blades meeting: a sharp click and a scraping grain.",
+      "tags" : [
+        "melee",
+        "blade",
+        "metal"
+      ],
+      "title" : "Sword clash"
+    },
+    {
+      "category" : "ui",
+      "file" : "ui/ui-select.tactilepattern",
+      "id" : "ui-select",
+      "kind" : "pattern",
+      "summary" : "A light tick when the focus moves.",
+      "tags" : [
+        "menu",
+        "move",
+        "focus"
+      ],
+      "title" : "Select"
+    },
+    {
+      "category" : "ui",
+      "file" : "ui/ui-confirm.tactilepattern",
+      "id" : "ui-confirm",
+      "kind" : "pattern",
+      "summary" : "Two rising ticks and a green lightbar.",
+      "tags" : [
+        "menu",
+        "accept",
+        "success"
+      ],
+      "title" : "Confirm"
+    },
+    {
+      "category" : "ui",
+      "file" : "ui/ui-error.tactilepattern",
+      "id" : "ui-error",
+      "kind" : "pattern",
+      "summary" : "Two low buzzes and a red lightbar.",
+      "tags" : [
+        "menu",
+        "denied",
+        "fail"
+      ],
+      "title" : "Error"
+    },
+    {
+      "category" : "ui",
+      "file" : "ui/ui-back.tactilepattern",
+      "id" : "ui-back",
+      "kind" : "pattern",
+      "summary" : "Two falling ticks.",
+      "tags" : [
+        "menu",
+        "cancel"
+      ],
+      "title" : "Back"
+    },
+    {
+      "category" : "ui",
+      "file" : "ui/ui-notification.tactilepattern",
+      "id" : "ui-notification",
+      "kind" : "pattern",
+      "summary" : "A gentle two-note pulse while the lightbar fades up to blue.",
+      "tags" : [
+        "alert",
+        "message"
+      ],
+      "title" : "Notification"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/rain.tactilepattern",
+      "id" : "rain",
+      "kind" : "pattern",
+      "summary" : "Two seconds of scattered raindrop ticks across both grips (loops).",
+      "tags" : [
+        "weather",
+        "loop",
+        "ambient"
+      ],
+      "title" : "Rain"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/heartbeat.tactilepattern",
+      "id" : "heartbeat",
+      "kind" : "pattern",
+      "summary" : "Lub-dub at about 70 beats a minute on the left grip, with a red pulse.",
+      "tags" : [
+        "heart",
+        "tension",
+        "loop"
+      ],
+      "title" : "Heartbeat"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/explosion-near.tactilepattern",
+      "id" : "explosion-near",
+      "kind" : "pattern",
+      "summary" : "Everything at once: a full kick, both triggers shuddering, debris settling over 1.8 s.",
+      "tags" : [
+        "explosion",
+        "blast",
+        "heavy"
+      ],
+      "title" : "Explosion (near)"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/explosion-far.tactilepattern",
+      "id" : "explosion-far",
+      "kind" : "pattern",
+      "summary" : "A delayed, soft, low roll with no high end, as a distant blast arrives.",
+      "tags" : [
+        "explosion",
+        "distant",
+        "rumble"
+      ],
+      "title" : "Explosion (far)"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/thunder.tactilepattern",
+      "id" : "thunder",
+      "kind" : "pattern",
+      "summary" : "A crack, a tearing roll and a long low grumble.",
+      "tags" : [
+        "weather",
+        "storm",
+        "rumble"
+      ],
+      "title" : "Thunder"
+    },
+    {
+      "category" : "environment",
+      "file" : "environment/environment-triggers.tactiletrigger",
+      "id" : "environment-triggers",
+      "kind" : "trigger",
+      "summary" : "Trigger textures for the world: a shudder, a pulse and a stuck lever.",
+      "tags" : [
+        "trigger",
+        "ambient"
+      ],
+      "title" : "Environment triggers"
+    }
+  ],
+  "format" : "tactile.library",
+  "name" : "Tactile pattern library",
+  "schemaVersion" : 1
+}

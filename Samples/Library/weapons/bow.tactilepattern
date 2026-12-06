@@ -1,0 +1,80 @@
+{
+  "name" : "Bow draw and release",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.9,
+              "grainRate" : 30,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0.1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 1
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 1.05,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.12,
+              "frequency" : 110,
+              "intensity" : 0.6
+            }
+          },
+          "id" : "fx3",
+          "side" : "both",
+          "time" : 1.05,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "end" : 6,
+            "snapForce" : 8,
+            "start" : 1,
+            "strength" : 6,
+            "type" : "bow"
+          },
+          "id" : "t1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "left",
+          "time" : 1.3,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "name" : "Engine rev",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "duration" : 0.1,
+          "id" : "m1",
+          "left" : 60,
+          "right" : 20,
+          "time" : 0,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m2",
+          "left" : 75,
+          "right" : 38,
+          "time" : 0.1,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m3",
+          "left" : 90,
+          "right" : 56,
+          "time" : 0.2,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m4",
+          "left" : 105,
+          "right" : 74,
+          "time" : 0.30000000000000004,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m5",
+          "left" : 120,
+          "right" : 92,
+          "time" : 0.4,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m6",
+          "left" : 135,
+          "right" : 110,
+          "time" : 0.5,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m7",
+          "left" : 150,
+          "right" : 128,
+          "time" : 0.6000000000000001,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m8",
+          "left" : 165,
+          "right" : 146,
+          "time" : 0.7000000000000001,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m9",
+          "left" : 180,
+          "right" : 164,
+          "time" : 0.8,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m10",
+          "left" : 195,
+          "right" : 182,
+          "time" : 0.9,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m11",
+          "left" : 210,
+          "right" : 200,
+          "time" : 1,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.1,
+          "id" : "m12",
+          "left" : 225,
+          "right" : 218,
+          "time" : 1.1,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.4,
+          "id" : "m13",
+          "left" : 80,
+          "right" : 30,
+          "time" : 1.2,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "endPosition" : 9,
+            "endStrength" : 5,
+            "startPosition" : 0,
+            "startStrength" : 1,
+            "type" : "slopeFeedback"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 1.6,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

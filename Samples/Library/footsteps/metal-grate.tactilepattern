@@ -1,0 +1,113 @@
+{
+  "name" : "Footsteps on a metal grate",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 280,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.15,
+              "frequency" : 240,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 280,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.15,
+              "frequency" : 240,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 280,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx5",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.15,
+              "frequency" : 240,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx6",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 280,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx7",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.15,
+              "frequency" : 240,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

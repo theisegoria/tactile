@@ -1,0 +1,109 @@
+{
+  "name" : "Footsteps on wooden boards",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.2,
+              "grainRate" : 25,
+              "intensity" : 0.15
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0.06,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.2,
+              "grainRate" : 25,
+              "intensity" : 0.15
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.56,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx5",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.2,
+              "grainRate" : 25,
+              "intensity" : 0.15
+            }
+          },
+          "id" : "fx6",
+          "side" : "left",
+          "time" : 1.06,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx7",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.2,
+              "grainRate" : 25,
+              "intensity" : 0.15
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 1.56,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

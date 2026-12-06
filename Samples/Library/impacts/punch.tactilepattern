@@ -1,0 +1,39 @@
+{
+  "name" : "Punch landed",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.08,
+          "id" : "m1",
+          "left" : 160,
+          "right" : 120,
+          "time" : 0,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    }
+  ]
+}
