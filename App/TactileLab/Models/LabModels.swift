@@ -5,6 +5,7 @@ enum LabTab: String, CaseIterable, Identifiable {
     // The first six keep their ⌘1–⌘6 shortcuts (UI tests rely on them); the rest follow in sidebar order.
     case input = "Input", effects = "Effects", audio = "Speaker & Audio", diagnostics = "Diagnostics", tests = "Tests", players = "Players"
     case composer = "Composer", triggers = "Triggers", inputLab = "Input Lab", profiles = "Profiles"
+    case library = "Library"
     var id: String { rawValue }
     /// The localised name shown in the sidebar, title bar and menus
     /// (`rawValue` stays the stable English identifier).
@@ -20,6 +21,7 @@ enum LabTab: String, CaseIterable, Identifiable {
         case .triggers: "Triggers"
         case .inputLab: "Input Lab"
         case .profiles: "Profiles"
+        case .library: "Pattern Library"
         }
     }
     var symbol: String {
@@ -35,6 +37,7 @@ enum LabTab: String, CaseIterable, Identifiable {
         case .triggers: "l2.button.angledtop.vertical.left"
         case .inputLab: "waveform.path.ecg"
         case .profiles: "person.crop.rectangle.stack"
+        case .library: "books.vertical"
         }
     }
 }

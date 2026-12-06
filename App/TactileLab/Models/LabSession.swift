@@ -28,6 +28,10 @@ final class PlayerBoard {
 final class LabSession {
     let readings = LiveReadings()
     let board = PlayerBoard()
+    /// The Composer's document and editing state, kept while other sections are shown.
+    let composer = ComposerModel()
+    /// The pattern library browsed in the Library section.
+    let library = LabLibrary()
     /// Player numbers for local multiplayer / split screen.
     private(set) var slots = PlayerSlots(capacity: 4)
     /// Show each player's number and colour on the controllers. Off by default:

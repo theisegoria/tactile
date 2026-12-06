@@ -1,0 +1,25 @@
+{
+  "name" : "Select",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 250,
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

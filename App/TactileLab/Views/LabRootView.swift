@@ -58,9 +58,15 @@ struct LabRootView: View {
     private var sidebar: some View {
         List(selection: Binding(get: { session.tab }, set: { if let t = $0 { session.tab = t } })) {
             Section("Lab") {
-                ForEach(LabTab.allCases) { tab in
+                ForEach(LabTab.allCases.filter { $0 != .library }) { tab in
                     Label { Text(tab.title) } icon: { Image(systemName: tab.symbol) }.tag(tab)
                 }
+            }
+            Section("Library") {
+                Label { Text(LabTab.library.title) } icon: { Image(systemName: LabTab.library.symbol) }
+                    .badge(session.library.index?.entries.count ?? 0)
+                    .tag(LabTab.library)
+                    .accessibilityIdentifier("sidebarLibrary")
             }
             if !session.devices.isEmpty {
                 Section("Controllers") {
@@ -111,6 +117,7 @@ struct LabRootView: View {
                 case .diagnostics: DiagnosticsView(session: session)
                 case .tests: TestsView(session: session)
                 case .players: PlayersView(session: session)
+                case .library: LibraryView(session: session)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

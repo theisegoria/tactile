@@ -1,0 +1,117 @@
+{
+  "name" : "Footsteps in mud and water",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.2,
+              "frequency" : 70,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.25,
+              "grainRate" : 40,
+              "intensity" : 0.2
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0.03,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.2,
+              "frequency" : 70,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.25,
+              "grainRate" : 40,
+              "intensity" : 0.2
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.53,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.2,
+              "frequency" : 70,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx5",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.25,
+              "grainRate" : 40,
+              "intensity" : 0.2
+            }
+          },
+          "id" : "fx6",
+          "side" : "left",
+          "time" : 1.03,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.2,
+              "frequency" : 70,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx7",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.25,
+              "grainRate" : 40,
+              "intensity" : 0.2
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 1.53,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

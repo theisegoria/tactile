@@ -49,6 +49,10 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
+      # The authored pattern library (Library section), copied as the bundle's Library/ folder.
+      - path: Samples/Library
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: Tactile
         product: Tactile

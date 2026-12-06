@@ -1,0 +1,65 @@
+{
+  "name" : "Footsteps on gravel",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.18,
+              "grainRate" : 90,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.18,
+              "grainRate" : 90,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx2",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.18,
+              "grainRate" : 90,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx3",
+          "side" : "left",
+          "time" : 1,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.18,
+              "grainRate" : 90,
+              "intensity" : 0.5
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 1.5,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

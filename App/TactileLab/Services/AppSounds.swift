@@ -7,6 +7,8 @@ import Observation
 /// (or `.wav`) from the app bundle; a missing file is a silent no-op.
 enum AppSoundCue: String, CaseIterable, Sendable {
     case controllerConnected, controllerDisconnected, patternSaved, exportComplete, profileApplied, error
+    /// Sound to Haptics finished its first analysis of a dropped sound.
+    case analysisComplete
 }
 
 /// Plays a prepared file on the Mac's default output. Real players open an

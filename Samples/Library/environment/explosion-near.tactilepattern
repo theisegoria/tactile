@@ -1,0 +1,167 @@
+{
+  "name" : "Explosion (near)",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 1
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.4,
+              "frequency" : 60,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 1,
+              "grainRate" : 45,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx3",
+          "side" : "both",
+          "time" : 0.5,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.2,
+          "id" : "m1",
+          "left" : 255,
+          "right" : 255,
+          "time" : 0,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.4,
+          "id" : "m2",
+          "left" : 200,
+          "right" : 120,
+          "time" : 0.2,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.6,
+          "id" : "m3",
+          "left" : 110,
+          "right" : 40,
+          "time" : 0.6,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.6,
+          "id" : "m4",
+          "left" : 40,
+          "right" : 0,
+          "time" : 1.2,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "amplitude" : 8,
+            "frequency" : 25,
+            "position" : 0,
+            "type" : "vibration"
+          },
+          "id" : "t1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "amplitude" : 8,
+            "frequency" : 25,
+            "position" : 0,
+            "type" : "vibration"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t3",
+          "side" : "left",
+          "time" : 0.5,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t4",
+          "side" : "right",
+          "time" : 0.5,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    },
+    {
+      "events" : [
+        {
+          "color" : {
+            "blue" : 40,
+            "green" : 160,
+            "red" : 255
+          },
+          "id" : "l1",
+          "interpolation" : "step",
+          "time" : 0,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 20
+          },
+          "id" : "l2",
+          "interpolation" : "linear",
+          "time" : 1.8,
+          "type" : "lightbar"
+        }
+      ],
+      "id" : "l",
+      "isMuted" : false,
+      "name" : "Lightbar"
+    }
+  ]
+}

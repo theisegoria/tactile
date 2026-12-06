@@ -1,0 +1,61 @@
+{
+  "name" : "Glass break",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "impact" : {
+              "intensity" : 0.8
+            }
+          },
+          "id" : "fx1",
+          "side" : "both",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "texture" : {
+              "duration" : 0.35,
+              "grainRate" : 150,
+              "intensity" : 0.6
+            }
+          },
+          "id" : "fx2",
+          "side" : "both",
+          "time" : 0.02,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 320,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx3",
+          "side" : "left",
+          "time" : 0.3,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.25
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.42,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

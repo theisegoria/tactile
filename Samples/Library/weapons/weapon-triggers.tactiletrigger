@@ -1,0 +1,372 @@
+{
+  "effects" : [
+    {
+      "bytes" : [
+        37,
+        68,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.6,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "end" : 6,
+        "start" : 2,
+        "strength" : 6,
+        "type" : "weapon"
+      },
+      "id" : "pistol",
+      "name" : "Pistol",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        38,
+        248,
+        3,
+        0,
+        218,
+        182,
+        45,
+        0,
+        0,
+        11,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 11,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "amplitude" : 6,
+        "frequency" : 11,
+        "position" : 3,
+        "type" : "vibration"
+      },
+      "id" : "rifle",
+      "name" : "Automatic rifle",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        37,
+        136,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.7,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "end" : 7,
+        "start" : 3,
+        "strength" : 8,
+        "type" : "weapon"
+      },
+      "id" : "shotgun",
+      "name" : "Shotgun",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        37,
+        32,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.8,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "end" : 8,
+        "start" : 5,
+        "strength" : 8,
+        "type" : "weapon"
+      },
+      "id" : "sniper",
+      "name" : "Sniper rifle",
+      "notes" : "Breaks near the bottom of the travel.",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        39,
+        2,
+        2,
+        31,
+        16,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 16,
+        "zoneAmplitude" : [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "effect" : {
+        "amplitudeA" : 7,
+        "amplitudeB" : 3,
+        "end" : 9,
+        "frequency" : 16,
+        "period" : 2,
+        "start" : 1,
+        "type" : "machine"
+      },
+      "id" : "smg",
+      "name" : "SMG",
+      "side" : "right"
+    },
+    {
+      "bytes" : [
+        34,
+        66,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "releasePosition" : 0.6,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "effect" : {
+        "end" : 6,
+        "snapForce" : 8,
+        "start" : 1,
+        "strength" : 6,
+        "type" : "bow"
+      },
+      "id" : "bow",
+      "name" : "Bow",
+      "side" : "left"
+    },
+    {
+      "bytes" : [
+        33,
+        240,
+        3,
+        0,
+        144,
+        36,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "curve" : {
+        "frequencyHz" : 0,
+        "zoneAmplitude" : [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zoneResistance" : [
+          0,
+          0,
+          0,
+          0,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "effect" : {
+        "position" : 4,
+        "strength" : 2,
+        "type" : "feedback"
+      },
+      "id" : "dry-fire",
+      "name" : "Dry fire",
+      "side" : "right"
+    }
+  ],
+  "format" : "tactile.trigger",
+  "name" : "Weapon triggers",
+  "schemaVersion" : 1
+}

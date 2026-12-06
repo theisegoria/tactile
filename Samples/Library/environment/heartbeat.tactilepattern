@@ -1,0 +1,164 @@
+{
+  "name" : "Heartbeat",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.07,
+              "frequency" : 55,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx1",
+          "side" : "left",
+          "time" : 0,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.06,
+              "frequency" : 55,
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx2",
+          "side" : "left",
+          "time" : 0.18,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.07,
+              "frequency" : 55,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx3",
+          "side" : "left",
+          "time" : 0.85,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.06,
+              "frequency" : 55,
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx4",
+          "side" : "left",
+          "time" : 1.03,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.07,
+              "frequency" : 55,
+              "intensity" : 0.7
+            }
+          },
+          "id" : "fx5",
+          "side" : "left",
+          "time" : 1.7,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "tone" : {
+              "duration" : 0.06,
+              "frequency" : 55,
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx6",
+          "side" : "left",
+          "time" : 1.88,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 200
+          },
+          "id" : "l1",
+          "interpolation" : "step",
+          "time" : 0,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 40
+          },
+          "id" : "l2",
+          "interpolation" : "linear",
+          "time" : 0.5,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 200
+          },
+          "id" : "l3",
+          "interpolation" : "step",
+          "time" : 0.85,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 40
+          },
+          "id" : "l4",
+          "interpolation" : "linear",
+          "time" : 1.35,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 200
+          },
+          "id" : "l5",
+          "interpolation" : "step",
+          "time" : 1.7,
+          "type" : "lightbar"
+        },
+        {
+          "color" : {
+            "blue" : 0,
+            "green" : 0,
+            "red" : 40
+          },
+          "id" : "l6",
+          "interpolation" : "linear",
+          "time" : 2.2,
+          "type" : "lightbar"
+        }
+      ],
+      "id" : "l",
+      "isMuted" : false,
+      "name" : "Lightbar"
+    }
+  ]
+}

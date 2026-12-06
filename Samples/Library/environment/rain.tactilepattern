@@ -1,0 +1,493 @@
+{
+  "name" : "Rain",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.45
+            }
+          },
+          "id" : "fx38",
+          "side" : "right",
+          "time" : 0.059,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.46
+            }
+          },
+          "id" : "fx24",
+          "side" : "left",
+          "time" : 0.075,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.42
+            }
+          },
+          "id" : "fx13",
+          "side" : "left",
+          "time" : 0.207,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.27
+            }
+          },
+          "id" : "fx25",
+          "side" : "left",
+          "time" : 0.208,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.42
+            }
+          },
+          "id" : "fx9",
+          "side" : "left",
+          "time" : 0.232,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.2
+            }
+          },
+          "id" : "fx37",
+          "side" : "right",
+          "time" : 0.34,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.17
+            }
+          },
+          "id" : "fx6",
+          "side" : "right",
+          "time" : 0.368,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.36
+            }
+          },
+          "id" : "fx16",
+          "side" : "right",
+          "time" : 0.395,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.29
+            }
+          },
+          "id" : "fx1",
+          "side" : "right",
+          "time" : 0.483,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.31
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.492,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.27
+            }
+          },
+          "id" : "fx2",
+          "side" : "right",
+          "time" : 0.567,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.35
+            }
+          },
+          "id" : "fx31",
+          "side" : "right",
+          "time" : 0.777,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.41
+            }
+          },
+          "id" : "fx27",
+          "side" : "left",
+          "time" : 0.952,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.17
+            }
+          },
+          "id" : "fx14",
+          "side" : "left",
+          "time" : 0.956,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.27
+            }
+          },
+          "id" : "fx15",
+          "side" : "right",
+          "time" : 0.963,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.38
+            }
+          },
+          "id" : "fx34",
+          "side" : "right",
+          "time" : 0.967,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.32
+            }
+          },
+          "id" : "fx17",
+          "side" : "right",
+          "time" : 0.971,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.32
+            }
+          },
+          "id" : "fx12",
+          "side" : "left",
+          "time" : 1.056,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.19
+            }
+          },
+          "id" : "fx36",
+          "side" : "left",
+          "time" : 1.2,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.46
+            }
+          },
+          "id" : "fx28",
+          "side" : "right",
+          "time" : 1.215,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.39
+            }
+          },
+          "id" : "fx5",
+          "side" : "right",
+          "time" : 1.371,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.3
+            }
+          },
+          "id" : "fx18",
+          "side" : "left",
+          "time" : 1.386,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.34
+            }
+          },
+          "id" : "fx19",
+          "side" : "right",
+          "time" : 1.437,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.37
+            }
+          },
+          "id" : "fx30",
+          "side" : "left",
+          "time" : 1.481,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.43
+            }
+          },
+          "id" : "fx40",
+          "side" : "right",
+          "time" : 1.532,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.43
+            }
+          },
+          "id" : "fx35",
+          "side" : "right",
+          "time" : 1.554,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.32
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 1.633,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.4
+            }
+          },
+          "id" : "fx22",
+          "side" : "left",
+          "time" : 1.637,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.19
+            }
+          },
+          "id" : "fx23",
+          "side" : "left",
+          "time" : 1.641,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.41
+            }
+          },
+          "id" : "fx20",
+          "side" : "left",
+          "time" : 1.648,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.18
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 1.654,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.16
+            }
+          },
+          "id" : "fx29",
+          "side" : "left",
+          "time" : 1.684,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.37
+            }
+          },
+          "id" : "fx21",
+          "side" : "right",
+          "time" : 1.726,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.28
+            }
+          },
+          "id" : "fx39",
+          "side" : "left",
+          "time" : 1.753,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.33
+            }
+          },
+          "id" : "fx10",
+          "side" : "left",
+          "time" : 1.854,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.33
+            }
+          },
+          "id" : "fx7",
+          "side" : "left",
+          "time" : 1.859,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.31
+            }
+          },
+          "id" : "fx11",
+          "side" : "right",
+          "time" : 1.875,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.43
+            }
+          },
+          "id" : "fx32",
+          "side" : "right",
+          "time" : 1.889,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.44
+            }
+          },
+          "id" : "fx33",
+          "side" : "right",
+          "time" : 1.951,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 300,
+              "intensity" : 0.23
+            }
+          },
+          "id" : "fx26",
+          "side" : "left",
+          "time" : 1.984,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    }
+  ]
+}

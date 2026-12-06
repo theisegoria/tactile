@@ -1,0 +1,208 @@
+{
+  "name" : "Assault rifle burst",
+  "schemaVersion" : 1,
+  "tracks" : [
+    {
+      "events" : [
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx1",
+          "side" : "right",
+          "time" : 0.02,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx2",
+          "side" : "right",
+          "time" : 0.11,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx3",
+          "side" : "right",
+          "time" : 0.19999999999999998,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx4",
+          "side" : "right",
+          "time" : 0.29000000000000004,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx5",
+          "side" : "right",
+          "time" : 0.38,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx6",
+          "side" : "right",
+          "time" : 0.47,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx7",
+          "side" : "right",
+          "time" : 0.56,
+          "type" : "effect"
+        },
+        {
+          "effect" : {
+            "click" : {
+              "frequency" : 230,
+              "intensity" : 0.9
+            }
+          },
+          "id" : "fx8",
+          "side" : "right",
+          "time" : 0.65,
+          "type" : "effect"
+        }
+      ],
+      "id" : "fx",
+      "isMuted" : false,
+      "name" : "Effects"
+    },
+    {
+      "events" : [
+        {
+          "duration" : 0.045,
+          "id" : "m1",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.02,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m2",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.11,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m3",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.19999999999999998,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m4",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.29000000000000004,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m5",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.38,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m6",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.47,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m7",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.56,
+          "type" : "rumble"
+        },
+        {
+          "duration" : 0.045,
+          "id" : "m8",
+          "left" : 90,
+          "right" : 170,
+          "time" : 0.65,
+          "type" : "rumble"
+        }
+      ],
+      "id" : "m",
+      "isMuted" : false,
+      "name" : "Rumble"
+    },
+    {
+      "events" : [
+        {
+          "effect" : {
+            "amplitude" : 6,
+            "frequency" : 11,
+            "position" : 3,
+            "type" : "vibration"
+          },
+          "id" : "t1",
+          "side" : "right",
+          "time" : 0,
+          "type" : "trigger"
+        },
+        {
+          "effect" : {
+            "type" : "off"
+          },
+          "id" : "t2",
+          "side" : "right",
+          "time" : 0.75,
+          "type" : "trigger"
+        }
+      ],
+      "id" : "t",
+      "isMuted" : false,
+      "name" : "Triggers"
+    }
+  ]
+}

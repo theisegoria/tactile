@@ -85,8 +85,48 @@
         }
       }
     },
+    "%@, %@ seconds, lasting %@%@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@ 秒、長さ %3$@%4$@"
+          }
+        }
+      }
+    },
     "%lld": {},
     "%lld Hz": {},
+    "%lld Selected": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個を選択中"
+          }
+        }
+      }
+    },
+    "%lld events selected · ← → nudge, ⌥ for 1 ms": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のイベントを選択中 · ← → で微調整、⌥ で 1 ms"
+          }
+        }
+      }
+    },
+    "%lld ms": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms"
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "ja": {
@@ -152,6 +192,16 @@
     },
     "%u–%u · %@": {},
     "+%lld": {},
+    "0 s": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 秒"
+          }
+        }
+      }
+    },
     "0x%@ · offset %lld · %@ confidence": {
       "localizations": {
         "ja": {
@@ -226,6 +276,16 @@
         }
       }
     },
+    "About %@ s left": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り約 %@ 秒"
+          }
+        }
+      }
+    },
     "Actions": {
       "localizations": {
         "ja": {
@@ -276,12 +336,52 @@
         }
       }
     },
+    "Add Pattern as Layer…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンをレイヤーとして追加…"
+          }
+        }
+      }
+    },
+    "Add as Layer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイヤーとして追加"
+          }
+        }
+      }
+    },
     "Add at Playhead": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "再生位置に追加"
+          }
+        }
+      }
+    },
+    "Add this pattern to the Composer at its playhead, as a layer you can move as one": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このパターンをコンポーザーの再生ヘッドの位置に、まとめて動かせるレイヤーとして追加します"
+          }
+        }
+      }
+    },
+    "Add to Composer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンポーザーに追加"
           }
         }
       }
@@ -316,12 +416,72 @@
         }
       }
     },
+    "Align to Nearest Onset": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最寄りのオンセットに揃える"
+          }
+        }
+      }
+    },
+    "All Categories": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのカテゴリ"
+          }
+        }
+      }
+    },
     "All system audio": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "すべてのシステムオーディオ"
+          }
+        }
+      }
+    },
+    "Almost done": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まもなく完了"
+          }
+        }
+      }
+    },
+    "Analysing…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析中…"
+          }
+        }
+      }
+    },
+    "Analysis": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析"
+          }
+        }
+      }
+    },
+    "Analysis cancelled.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析をキャンセルしました。"
           }
         }
       }
@@ -506,6 +666,36 @@
         }
       }
     },
+    "Body": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボディ"
+          }
+        }
+      }
+    },
+    "Body events": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボディのイベント"
+          }
+        }
+      }
+    },
+    "Body strength": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボディの強さ"
+          }
+        }
+      }
+    },
     "Bow draw": {
       "localizations": {
         "ja": {
@@ -606,6 +796,16 @@
         }
       }
     },
+    "Can’t Analyse This Sound": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサウンドを解析できません"
+          }
+        }
+      }
+    },
     "Capabilities": {
       "localizations": {
         "ja": {
@@ -646,6 +846,16 @@
         }
       }
     },
+    "Category": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ"
+          }
+        }
+      }
+    },
     "Channels": {
       "localizations": {
         "ja": {
@@ -676,6 +886,66 @@
         }
       }
     },
+    "Choose Library Folder…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリフォルダを選択…"
+          }
+        }
+      }
+    },
+    "Choose Sound…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドを選択…"
+          }
+        }
+      }
+    },
+    "Choose a folder with a pattern library index (index.json).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンライブラリのインデックス（index.json）があるフォルダを選択してください。"
+          }
+        }
+      }
+    },
+    "Choose a pattern or trigger document to preview it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンまたはトリガー書類を選ぶとプレビューできます。"
+          }
+        }
+      }
+    },
+    "Choose a pattern to add at the playhead as a layer.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生ヘッドの位置にレイヤーとして追加するパターンを選択してください。"
+          }
+        }
+      }
+    },
+    "Choose a sound effect to turn into haptics (wav, caf, aiff or mp3).": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハプティクスに変換する効果音を選択してください（wav、caf、aiff、mp3）。"
+          }
+        }
+      }
+    },
     "Circularity error": {
       "localizations": {
         "ja": {
@@ -696,12 +966,32 @@
         }
       }
     },
+    "Click": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリック"
+          }
+        }
+      }
+    },
     "Click / detent": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "クリック / ノッチ"
+          }
+        }
+      }
+    },
+    "Clicks": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリック"
           }
         }
       }
@@ -916,6 +1206,16 @@
         }
       }
     },
+    "Copy code that loads this pattern, for Swift, C or a game engine": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このパターンを読み込むコードをコピー（Swift、C、ゲームエンジン向け）"
+          }
+        }
+      }
+    },
     "Copy to Clipboard": {
       "localizations": {
         "ja": {
@@ -966,6 +1266,16 @@
         }
       }
     },
+    "Decoding…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デコード中…"
+          }
+        }
+      }
+    },
     "Delete": {
       "localizations": {
         "ja": {
@@ -1002,6 +1312,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "削除…"
+          }
+        }
+      }
+    },
+    "Deselect All": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択を解除"
           }
         }
       }
@@ -1056,6 +1376,16 @@
         }
       }
     },
+    "Drag to line the sound up with the haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグしてサウンドをハプティクスに合わせます"
+          }
+        }
+      }
+    },
     "Drag to move the playhead": {
       "localizations": {
         "ja": {
@@ -1072,6 +1402,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld 件の%2$@サンプルから算出したドリフト。"
+          }
+        }
+      }
+    },
+    "Drop a sound effect here to propose haptics from it and line them up with its waveform.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここに効果音をドロップすると、そこからハプティクスを提案し、波形に合わせて配置します。"
           }
         }
       }
@@ -1143,6 +1483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 秒で終了"
+          }
+        }
+      }
+    },
+    "Environment": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環境"
           }
         }
       }
@@ -1253,6 +1603,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのプロファイルを書き出す…"
+          }
+        }
+      }
+    },
+    "Export Combined Pattern…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結合パターンを書き出す…"
           }
         }
       }
@@ -1387,6 +1747,16 @@
         }
       }
     },
+    "Fewer onsets": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンセットを減らす"
+          }
+        }
+      }
+    },
     "File": {
       "localizations": {
         "ja": {
@@ -1433,6 +1803,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ファームウェア"
+          }
+        }
+      }
+    },
+    "Footsteps": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "足音"
           }
         }
       }
@@ -1758,12 +2138,32 @@
         }
       }
     },
+    "Impacts": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "衝撃"
+          }
+        }
+      }
+    },
     "Import Profiles…": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "プロファイルを読み込む…"
+          }
+        }
+      }
+    },
+    "Import Sound…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドを読み込む…"
           }
         }
       }
@@ -1878,6 +2278,16 @@
         }
       }
     },
+    "Interface": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インターフェイス"
+          }
+        }
+      }
+    },
     "Internal speaker": {
       "localizations": {
         "ja": {
@@ -1938,7 +2348,16 @@
         }
       }
     },
-    "L": {},
+    "L": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L"
+          }
+        }
+      }
+    },
     "L2": {},
     "Lab": {
       "localizations": {
@@ -1970,12 +2389,32 @@
         }
       }
     },
+    "Layers": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイヤー"
+          }
+        }
+      }
+    },
     "Lead for an effect": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "エフェクトの先行時間"
+          }
+        }
+      }
+    },
+    "Left actuator": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左アクチュエータ"
           }
         }
       }
@@ -2050,6 +2489,16 @@
         }
       }
     },
+    "Library": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリ"
+          }
+        }
+      }
+    },
     "Light each controller's player LEDs with its number and its lightbar with the player colour.": {
       "localizations": {
         "ja": {
@@ -2096,6 +2545,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ライトバーの色 #%@"
+          }
+        }
+      }
+    },
+    "Lightbar colour keys: %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトバーのカラーキー: %lld"
           }
         }
       }
@@ -2330,6 +2789,16 @@
         }
       }
     },
+    "Minimum gap": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最小間隔"
+          }
+        }
+      }
+    },
     "Mono": {
       "localizations": {
         "ja": {
@@ -2346,6 +2815,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "その他"
+          }
+        }
+      }
+    },
+    "More onsets": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンセットを増やす"
           }
         }
       }
@@ -2450,6 +2929,16 @@
         }
       }
     },
+    "No Pattern Library": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンライブラリがありません"
+          }
+        }
+      }
+    },
     "No Profiles Yet": {
       "localizations": {
         "ja": {
@@ -2506,6 +2995,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ディスクリプタはまだ読み取っていません。"
+          }
+        }
+      }
+    },
+    "No pattern library in %@: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ にパターンライブラリがありません: %2$@"
           }
         }
       }
@@ -2570,6 +3069,26 @@
         }
       }
     },
+    "No trigger effect was proposed for this sound": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサウンドにはトリガーエフェクトが提案されていません"
+          }
+        }
+      }
+    },
+    "No weapon-like transient: no trigger effect proposed.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "武器のようなトランジェントがないため、トリガーエフェクトは提案されませんでした。"
+          }
+        }
+      }
+    },
     "Noise σ": {
       "localizations": {
         "ja": {
@@ -2610,6 +3129,26 @@
         }
       }
     },
+    "Nudge Earlier": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少し前へ"
+          }
+        }
+      }
+    },
+    "Nudge Later": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少し後ろへ"
+          }
+        }
+      }
+    },
     "Observation notes": {
       "localizations": {
         "ja": {
@@ -2636,6 +3175,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "オン"
+          }
+        }
+      }
+    },
+    "Onset strength": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンセットの強さ"
+          }
+        }
+      }
+    },
+    "Onsets": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンセット"
+          }
+        }
+      }
+    },
+    "Onsets become clicks and thuds, the envelope becomes rumble, and the sound’s brightness sets the frequency. Everything stays editable in the Composer.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンセットはクリックとサッド（鈍い衝撃）に、エンベロープはランブルになり、音の明るさが周波数を決めます。すべてコンポーザーで編集できます。"
           }
         }
       }
@@ -2696,6 +3265,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tactile Lab を開く"
+          }
+        }
+      }
+    },
+    "Open in Composer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンポーザーで開く"
           }
         }
       }
@@ -2817,6 +3396,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "パラメトリックハプティクス"
+          }
+        }
+      }
+    },
+    "Pattern Library": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンライブラリ"
           }
         }
       }
@@ -3071,6 +3660,16 @@
         }
       }
     },
+    "Previews are rendered offline. How a pattern feels is unverified until you play it on a controller.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビューはオフラインでレンダリングされます。パターンの触感はコントローラーで再生するまで未確認です。"
+          }
+        }
+      }
+    },
     "Product": {
       "localizations": {
         "ja": {
@@ -3107,6 +3706,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "プロファイル"
+          }
+        }
+      }
+    },
+    "Proposal": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提案"
+          }
+        }
+      }
+    },
+    "Propose a trigger effect for sharp transients": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鋭いトランジェントにトリガーエフェクトを提案"
+          }
+        }
+      }
+    },
+    "Proposed from the audio alone; how it feels is unverified until you play it on a controller.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオだけから提案したものです。触感はコントローラーで再生するまで未確認です。"
+          }
+        }
+      }
+    },
+    "Proposed haptic events: %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提案されたハプティックイベント: %lld"
           }
         }
       }
@@ -3161,7 +3800,16 @@
         }
       }
     },
-    "R": {},
+    "R": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "R"
+          }
+        }
+      }
+    },
     "R2": {},
     "Rapid vibration alternating between two strengths.": {
       "localizations": {
@@ -3313,6 +3961,26 @@
         }
       }
     },
+    "Remove source sound": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースサウンドを取り除く"
+          }
+        }
+      }
+    },
+    "Remove the source sound (the haptics stay)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースサウンドを取り除きます（ハプティクスは残ります）"
+          }
+        }
+      }
+    },
     "Rename": {
       "localizations": {
         "ja": {
@@ -3359,6 +4027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "イベントの間くり返します。"
+          }
+        }
+      }
+    },
+    "Replace the Composer's pattern with this one": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンポーザーのパターンをこれに置き換えます"
           }
         }
       }
@@ -3613,6 +4291,16 @@
         }
       }
     },
+    "Right actuator": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右アクチュエータ"
+          }
+        }
+      }
+    },
     "Rim covered": {
       "localizations": {
         "ja": {
@@ -3649,6 +4337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ルーティングと音量"
+          }
+        }
+      }
+    },
+    "Rumble": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランブル"
           }
         }
       }
@@ -3743,6 +4441,16 @@
         }
       }
     },
+    "Save Pattern…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンを保存…"
+          }
+        }
+      }
+    },
     "Save Recording…": {
       "localizations": {
         "ja": {
@@ -3753,12 +4461,52 @@
         }
       }
     },
+    "Save Trigger…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガーを保存…"
+          }
+        }
+      }
+    },
+    "Save a Copy…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピーを保存…"
+          }
+        }
+      }
+    },
     "Save lights, triggers and haptic gain per game or per player. Lights and triggers run for the test length; the active profile's haptic gain scales every haptic the Lab sends.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "ライト、トリガー、ハプティクスのゲインをゲームやプレイヤーごとに保存します。ライトとトリガーはテスト時間だけ動作し、使用中のプロファイルのゲインは Lab が送るすべてのハプティクスに掛かります。"
+          }
+        }
+      }
+    },
+    "Save the proposed trigger effect as a .tactiletrigger document": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提案されたトリガーエフェクトを .tactiletrigger 書類として保存します"
+          }
+        }
+      }
+    },
+    "Save this file to a folder of your choice": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルを任意のフォルダに保存"
           }
         }
       }
@@ -3813,12 +4561,72 @@
         }
       }
     },
+    "Search for “%@”": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を検索"
+          }
+        }
+      }
+    },
+    "Search patterns": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンを検索"
+          }
+        }
+      }
+    },
     "Seconds": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "秒"
+          }
+        }
+      }
+    },
+    "Select All": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてを選択"
+          }
+        }
+      }
+    },
+    "Select Layer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイヤーを選択"
+          }
+        }
+      }
+    },
+    "Select Layer “%@”": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レイヤー「%@」を選択"
+          }
+        }
+      }
+    },
+    "Select a Pattern": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パターンを選択"
           }
         }
       }
@@ -3863,12 +4671,32 @@
         }
       }
     },
+    "Select every event of this layer; then drag or nudge it as one": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このレイヤーのすべてのイベントを選択します。まとめてドラッグや微調整ができます"
+          }
+        }
+      }
+    },
     "Selected controller": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "選択中のコントローラ"
+          }
+        }
+      }
+    },
+    "Selection": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択"
           }
         }
       }
@@ -3889,6 +4717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "再生位置で有効なトリガーエフェクトとライトバーの色を、テスト時間だけ送ります"
+          }
+        }
+      }
+    },
+    "Sensitivity": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感度"
           }
         }
       }
@@ -4103,6 +4941,16 @@
         }
       }
     },
+    "Snap to the source sound's onsets as well as the grid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グリッドに加えてソースサウンドのオンセットにもスナップします"
+          }
+        }
+      }
+    },
     "Snapshot label": {
       "localizations": {
         "ja": {
@@ -4113,12 +4961,42 @@
         }
       }
     },
+    "Sound and Proposal": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドと提案"
+          }
+        }
+      }
+    },
     "Sound effects volume": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "効果音の音量"
+          }
+        }
+      }
+    },
+    "Sound to Haptics": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドからハプティクス"
+          }
+        }
+      }
+    },
+    "Sound to Haptics…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドからハプティクス…"
           }
         }
       }
@@ -4139,6 +5017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ソース"
+          }
+        }
+      }
+    },
+    "Source sound %@, starts at %@ seconds, %lld onsets": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースサウンド %1$@、%2$@ 秒から開始、オンセット %3$lld 個"
           }
         }
       }
@@ -4353,6 +5241,16 @@
         }
       }
     },
+    "Tactile Lab could not read this sound: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tactile Lab はこのサウンドを読み込めませんでした: %@"
+          }
+        }
+      }
+    },
     "Tactile Lab reads controller input through Input Monitoring. Turn on Tactile Lab in System Settings → Privacy & Security → Input Monitoring, then retry.": {
       "localizations": {
         "ja": {
@@ -4483,6 +5381,16 @@
         }
       }
     },
+    "The bundled pattern library is missing.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同梱のパターンライブラリが見つかりません。"
+          }
+        }
+      }
+    },
     "The library's ControllerProfile format, for the C ABI, the bindings or another app. Scope and mute LED are Lab-only and not included.": {
       "localizations": {
         "ja": {
@@ -4513,6 +5421,16 @@
         }
       }
     },
+    "The sound file is empty.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サウンドファイルが空です。"
+          }
+        }
+      }
+    },
     "The welcome sheet appears the next time Tactile Lab opens.": {
       "localizations": {
         "ja": {
@@ -4533,12 +5451,42 @@
         }
       }
     },
+    "Thud": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サッド"
+          }
+        }
+      }
+    },
+    "Thuds": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サッド"
+          }
+        }
+      }
+    },
     "Timing profile": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "タイミングプロファイル"
+          }
+        }
+      }
+    },
+    "Tones": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トーン"
           }
         }
       }
@@ -4603,6 +5551,16 @@
         }
       }
     },
+    "Trigger proposal is off.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トリガーの提案はオフです。"
+          }
+        }
+      }
+    },
     "Trigger travel": {
       "localizations": {
         "ja": {
@@ -4623,12 +5581,32 @@
         }
       }
     },
+    "Try Again": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        }
+      }
+    },
     "Try on Controller": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "コントローラで試す"
+          }
+        }
+      }
+    },
+    "Turn a sound effect into an editable haptic pattern (⇧⌘I, or drop a sound file here)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "効果音を編集可能なハプティックパターンに変換します（⇧⌘I、またはここにサウンドファイルをドロップ）"
           }
         }
       }
@@ -4773,6 +5751,16 @@
         }
       }
     },
+    "Vehicles": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "乗り物"
+          }
+        }
+      }
+    },
     "Vendor / product": {
       "localizations": {
         "ja": {
@@ -4873,6 +5861,16 @@
         }
       }
     },
+    "Weapons": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "武器"
+          }
+        }
+      }
+    },
     "What a game needs to line haptics up with its audio. Values not yet measured stay empty, never zero.": {
       "localizations": {
         "ja": {
@@ -4909,6 +5907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ゲーム用の .tactiletiming ファイルを書き出す（docs/Formats.md）"
+          }
+        }
+      }
+    },
+    "Write every unmuted lane flattened into one game-ready .tactilepattern, without the source sound": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュートされていないすべてのレーンを、ソースサウンドなしでゲーム用の .tactilepattern 1 つにまとめて書き出します"
           }
         }
       }
