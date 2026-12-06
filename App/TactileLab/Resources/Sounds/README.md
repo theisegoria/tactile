@@ -10,6 +10,7 @@ into the app bundle as the `Sounds` folder. A missing file is silent.
 | `patternSaved.caf` | Composer saves a pattern |
 | `exportComplete.caf` | A session, report, profile, trigger document or timing profile is exported |
 | `profileApplied.caf` | A profile is applied |
+| `analysisComplete.caf` | Sound to Haptics finishes analysing a dropped sound |
 | `error.caf` | An error is shown |
 
 48 kHz CAF (or WAV with the same name). Cues never play while system audio
