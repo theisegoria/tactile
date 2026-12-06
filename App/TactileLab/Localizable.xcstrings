@@ -1206,6 +1206,16 @@
         }
       }
     },
+    "Copy code that loads this pattern, for Swift, C or a game engine": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このパターンを読み込むコードをコピー（Swift、C、ゲームエンジン向け）"
+          }
+        }
+      }
+    },
     "Copy to Clipboard": {
       "localizations": {
         "ja": {
@@ -4487,6 +4497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "提案されたトリガーエフェクトを .tactiletrigger 書類として保存します"
+          }
+        }
+      }
+    },
+    "Save this file to a folder of your choice": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルを任意のフォルダに保存"
           }
         }
       }

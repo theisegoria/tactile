@@ -72,7 +72,9 @@ final class LabAppDelegate: NSObject, NSApplicationDelegate {
     private var cleanup: Task<Void, Never>?
     private var deadline: Task<Void, Never>?
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    // Under unit tests the host has no window of its own; offscreen render
+    // windows closing must not quit it mid-run.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !LabEnvironment.isUnitTesting }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard !terminating else { return .terminateLater }
         terminating = true

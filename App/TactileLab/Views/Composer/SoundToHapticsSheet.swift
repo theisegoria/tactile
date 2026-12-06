@@ -120,16 +120,17 @@ struct SoundToHapticsSheet: View {
                         Text("Sensitivity")
                     } minimumValueLabel: { Image(systemName: "tortoise").accessibilityLabel("Fewer onsets") }
                       maximumValueLabel: { Image(systemName: "hare").accessibilityLabel("More onsets") }
+                      .labelsHidden()
                     Text(proposal.settings.sensitivity.formatted(.percent.precision(.fractionLength(0)))).monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
                 GridRow {
                     Text("Minimum gap")
-                    Slider(value: $proposal.settings.minimumOnsetGap, in: 0.02...0.25) { Text("Minimum gap") }
+                    Slider(value: $proposal.settings.minimumOnsetGap, in: 0.02...0.25) { Text("Minimum gap") }.labelsHidden()
                     Text("\(Int((proposal.settings.minimumOnsetGap * 1000).rounded())) ms").monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
                 GridRow {
                     Text("Onset strength")
-                    Slider(value: $proposal.settings.onsetGain, in: 0...2) { Text("Onset strength") }
+                    Slider(value: $proposal.settings.onsetGain, in: 0...2) { Text("Onset strength") }.labelsHidden()
                     Text(proposal.settings.onsetGain.formatted(.number.precision(.fractionLength(2)))).monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
                 Divider().gridCellColumns(3)
@@ -145,7 +146,7 @@ struct SoundToHapticsSheet: View {
                 }
                 GridRow {
                     Text("Body strength")
-                    Slider(value: $proposal.settings.bodyGain, in: 0...2) { Text("Body strength") }
+                    Slider(value: $proposal.settings.bodyGain, in: 0...2) { Text("Body strength") }.labelsHidden()
                         .disabled(proposal.settings.bodyStyle == .none)
                     Text(proposal.settings.bodyGain.formatted(.number.precision(.fractionLength(2)))).monospacedDigit().frame(width: 44, alignment: .trailing)
                 }

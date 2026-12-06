@@ -77,8 +77,9 @@ struct LibraryView: View {
         if let entry = library.selected {
             ScrollView {
                 VStack(alignment: .leading, spacing: LabSpacing.m) {
-                    LabScreenHeader(title: entry.title, detail: entry.summary) { actions(entry) }
+                    LabScreenHeader(title: entry.title, detail: entry.summary)
                     tags(entry)
+                    actions(entry)
                     switch entry.kind {
                     case .pattern: PatternPreviewCard(library: library, entry: entry)
                     case .trigger: TriggerDocumentCard(library: library, entry: entry)
@@ -112,11 +113,21 @@ struct LibraryView: View {
         }
     }
 
+    /// Titled buttons where they fit; icon-only Add as Layer and Save a Copy
+    /// in a narrow detail column (titles stay as accessibility labels).
     private func actions(_ entry: HapticLibraryIndex.Entry) -> some View {
+        ViewThatFits(in: .horizontal) {
+            actionsRow(entry, compact: false)
+            actionsRow(entry, compact: true)
+        }
+    }
+
+    private func actionsRow(_ entry: HapticLibraryIndex.Entry, compact: Bool) -> some View {
         GlassEffectContainer(spacing: LabSpacing.xs) {
             HStack(spacing: LabSpacing.xs) {
                 if entry.kind == .pattern {
                     Button("Add as Layer", systemImage: "square.3.layers.3d.top.filled") { addLayer(entry) }
+                        .labelStyle(CompactableLabelStyle(compact: compact))
                         .buttonStyle(.glass)
                         .help("Add this pattern to the Composer at its playhead, as a layer you can move as one")
                     Button("Open in Composer", systemImage: "timeline.selection") { open(entry) }
@@ -128,8 +139,11 @@ struct LibraryView: View {
                 Button("Save a Copy…", systemImage: "square.and.arrow.down") {
                     do { if try library.saveCopy(entry) { session.sounds?.play(.exportComplete) } } catch { session.showError(error) }
                 }
+                .labelStyle(CompactableLabelStyle(compact: compact))
                 .buttonStyle(.glass)
+                .help("Save this file to a folder of your choice")
             }
+            .fixedSize()
         }
     }
 

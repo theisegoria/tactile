@@ -85,7 +85,7 @@ struct ScreenRenderTests {
         for _ in 0..<300 where proposal.phase != .ready { try await Task.sleep(for: .milliseconds(10)) }
         for v in Self.variants where v.name != "light-min" {
             try await render(SoundToHapticsSheet(proposal: proposal, add: { _ in }).tint(LabPalette.accent).environment(\.locale, v.locale)
-                                .frame(width: 900, height: 700),
+                                .frame(width: 900, height: 700).background(.windowBackground),
                              size: CGSize(width: 900, height: 700), appearance: v.appearance, name: "sound-to-haptics-\(v.name)", titled: false)
         }
 

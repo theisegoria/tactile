@@ -92,7 +92,16 @@ struct ComposerView: View {
 
     // MARK: Header actions
 
+    /// Titled buttons where they fit; icon-only Sound to Haptics and Copy as
+    /// Code at the minimum window width (titles stay as accessibility labels).
     private var fileActions: some View {
+        ViewThatFits(in: .horizontal) {
+            fileActionsRow(compact: false)
+            fileActionsRow(compact: true)
+        }
+    }
+
+    private func fileActionsRow(compact: Bool) -> some View {
         GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
                 Menu {
@@ -115,7 +124,7 @@ struct ComposerView: View {
                     Divider()
                     Button("Rename…") { newName = model.document.name; renaming = true }
                 } label: {
-                    Label("File", systemImage: "doc")
+                    Label("File", systemImage: "doc").labelStyle(.titleAndIcon)
                 }
                 .menuStyle(.button).buttonStyle(.glass).fixedSize()
                 Button("Sound to Haptics…", systemImage: "waveform.badge.plus") { importSound() }
@@ -124,8 +133,11 @@ struct ComposerView: View {
                     .accessibilityIdentifier("composerImportSound")
                 Button("Copy as Code", systemImage: "chevron.left.forwardslash.chevron.right") { showCode = true }
                     .buttonStyle(.glass)
+                    .help("Copy code that loads this pattern, for Swift, C or a game engine")
                     .accessibilityIdentifier("composerCopyCode")
             }
+            .labelStyle(CompactableLabelStyle(compact: compact))
+            .fixedSize()
         }
     }
 
@@ -188,55 +200,76 @@ struct ComposerView: View {
     private var transport: some View {
         LabCard(title: "Transport", symbol: "play.circle") {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 10) {
-                    if model.playing {
-                        Button("Stop", systemImage: "stop.fill") { stop() }
-                            .buttonStyle(.glassProminent).tint(.red)
-                    } else {
-                        Button("Play", systemImage: "play.fill") { play() }
-                            .buttonStyle(.glassProminent)
-                            .disabled(!session.canOperate || model.document.contentEnd <= 0)
-                            .help("Play the pattern on the selected controller")
-                            .accessibilityIdentifier("composerPlay")
-                    }
-                    Button("Preview", systemImage: "eye") { model.startPlayhead(length: model.playLength) }
-                        .buttonStyle(.glass)
-                        .disabled(model.playing)
-                        .help("Run the playhead without sending anything")
-                    Button("Apply at Playhead", systemImage: "scope") { applyAtPlayhead() }
-                        .buttonStyle(.glass)
-                        .disabled(!session.canOperate)
-                        .help("Send the trigger effects and lightbar colour in force at the playhead, for the test length")
-                    Spacer(minLength: 8)
-                    Text(Duration.seconds(model.playhead).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 2, fractionalSecondsLength: 3)))).font(.title3.monospacedDigit())
-                        .accessibilityLabel("Playhead \(model.playhead.formatted(.number.precision(.fractionLength(2)))) seconds")
+                ViewThatFits(in: .horizontal) {
+                    playRow(compact: false)
+                    playRow(compact: true)
                 }
-                HStack(spacing: 14) {
-                    Button("Undo", systemImage: "arrow.uturn.backward") { undoManager?.undo() }
-                        .disabled(!(undoManager?.canUndo ?? false))
-                    Button("Redo", systemImage: "arrow.uturn.forward") { undoManager?.redo() }
-                        .disabled(!(undoManager?.canRedo ?? false))
-                    Divider().frame(height: 18)
-                    Image(systemName: "minus.magnifyingglass").foregroundStyle(.secondary)
-                    Slider(value: $model.zoom, in: 40...maxZoom).frame(minWidth: 80, maxWidth: 180)
-                        .accessibilityLabel("Zoom")
-                    Image(systemName: "plus.magnifyingglass").foregroundStyle(.secondary)
-                    Divider().frame(height: 18)
-                    Toggle("Snap", isOn: $model.snapping).toggleStyle(.switch).controlSize(.small)
-                    Picker("Grid", selection: $model.grid) {
-                        Text("10 ms").tag(0.01); Text("50 ms").tag(0.05); Text("100 ms").tag(0.1); Text("250 ms").tag(0.25)
-                    }
-                    .labelsHidden().fixedSize().disabled(!model.snapping)
-                    if model.document.source != nil {
-                        Toggle("Onsets", isOn: $model.snapToOnsets).toggleStyle(.switch).controlSize(.small)
-                            .disabled(!model.snapping)
-                            .help("Snap to the source sound's onsets as well as the grid")
-                    }
-                    Spacer(minLength: 0)
+                // Full labels where they fit; icon-only Undo/Redo and a shorter zoom
+                // slider at the minimum window width.
+                ViewThatFits(in: .horizontal) {
+                    editRow(compact: false)
+                    editRow(compact: true)
                 }
-                .buttonStyle(.glass)
             }
         }
+    }
+
+    private func playRow(compact: Bool) -> some View {
+        HStack(spacing: 10) {
+            if model.playing {
+                Button("Stop", systemImage: "stop.fill") { stop() }
+                    .buttonStyle(.glassProminent).tint(.red)
+            } else {
+                Button("Play", systemImage: "play.fill") { play() }
+                    .buttonStyle(.glassProminent)
+                    .disabled(!session.canOperate || model.document.contentEnd <= 0)
+                    .help("Play the pattern on the selected controller")
+                    .accessibilityIdentifier("composerPlay")
+            }
+            Button("Preview", systemImage: "eye") { model.startPlayhead(length: model.playLength) }
+                .buttonStyle(.glass)
+                .disabled(model.playing)
+                .help("Run the playhead without sending anything")
+                .labelStyle(CompactableLabelStyle(compact: compact))
+            Button("Apply at Playhead", systemImage: "scope") { applyAtPlayhead() }
+                .buttonStyle(.glass)
+                .disabled(!session.canOperate)
+                .help("Send the trigger effects and lightbar colour in force at the playhead, for the test length")
+                .labelStyle(CompactableLabelStyle(compact: compact))
+            Spacer(minLength: 8)
+            Text(Duration.seconds(model.playhead).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 2, fractionalSecondsLength: 3)))).font(.title3.monospacedDigit())
+                .accessibilityLabel("Playhead \(model.playhead.formatted(.number.precision(.fractionLength(2)))) seconds")
+        }
+    }
+
+    private func editRow(compact: Bool) -> some View {
+        HStack(spacing: compact ? 10 : 14) {
+            Group {
+                Button("Undo", systemImage: "arrow.uturn.backward") { undoManager?.undo() }
+                    .disabled(!(undoManager?.canUndo ?? false))
+                Button("Redo", systemImage: "arrow.uturn.forward") { undoManager?.redo() }
+                    .disabled(!(undoManager?.canRedo ?? false))
+            }
+            .labelStyle(CompactableLabelStyle(compact: compact))
+            Divider().frame(height: 18)
+            Image(systemName: "minus.magnifyingglass").foregroundStyle(.secondary)
+            Slider(value: $model.zoom, in: 40...maxZoom).frame(minWidth: compact ? 60 : 80, maxWidth: compact ? 120 : 180)
+                .accessibilityLabel("Zoom")
+            Image(systemName: "plus.magnifyingglass").foregroundStyle(.secondary)
+            Divider().frame(height: 18)
+            Toggle("Snap", isOn: $model.snapping).toggleStyle(.switch).controlSize(.small).fixedSize()
+            Picker("Grid", selection: $model.grid) {
+                Text("10 ms").tag(0.01); Text("50 ms").tag(0.05); Text("100 ms").tag(0.1); Text("250 ms").tag(0.25)
+            }
+            .labelsHidden().fixedSize().disabled(!model.snapping)
+            if model.document.source != nil {
+                Toggle("Onsets", isOn: $model.snapToOnsets).toggleStyle(.switch).controlSize(.small).fixedSize()
+                    .disabled(!model.snapping)
+                    .help("Snap to the source sound's onsets as well as the grid")
+            }
+            Spacer(minLength: 0)
+        }
+        .buttonStyle(.glass)
     }
 
     private var maxZoom: Double { max(41, min(600, 24_000 / max(1, model.document.duration + 1))) }
@@ -306,6 +339,7 @@ struct ComposerView: View {
             Spacer(minLength: LabSpacing.xs)
             if model.selectedIDs.count > 1 {
                 Text("\(model.selectedIDs.count) events selected · ← → nudge, ⌥ for 1 ms").font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(1).truncationMode(.tail).layoutPriority(-1)
             }
         }
     }
@@ -380,5 +414,17 @@ struct ComposerView: View {
 
     private func run(_ body: () throws -> Void) {
         do { try body() } catch { session.showError(error) }
+    }
+}
+
+/// Title and icon, or icon only (the title stays the accessibility label).
+struct CompactableLabelStyle: LabelStyle {
+    var compact: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        if compact {
+            Label(configuration).labelStyle(.iconOnly)
+        } else {
+            Label(configuration).labelStyle(.titleAndIcon)
+        }
     }
 }
