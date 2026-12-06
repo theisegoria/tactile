@@ -21,6 +21,25 @@ struct ComposerDocument: Codable, Equatable, Sendable {
     var name = "Untitled pattern"
     var duration = 4.0
     var tracks: [ComposerTrack] = ComposerTrack.Kind.allCases.map { ComposerTrack(kind: $0) }
+    /// The sound the haptics are authored against, drawn as a lane above the
+    /// tracks. Saved as a muted `source` track (never rendered or played).
+    var source: SourceAudio?
+
+    /// A reference sound on the timeline.
+    struct SourceAudio: Codable, Equatable, Sendable {
+        var path: String
+        /// Where the sound starts on the timeline, in seconds.
+        var offset: Double = 0
+        var url: URL { URL(fileURLWithPath: path) }
+        var displayName: String { url.lastPathComponent }
+    }
+
+    /// Layer names in first-appearance order (events added together from a
+    /// library pattern, a file or a sound proposal).
+    var layers: [String] {
+        var seen = Set<String>()
+        return tracks.flatMap(\.events).sorted { $0.start < $1.start }.compactMap(\.layer).filter { seen.insert($0).inserted }
+    }
 
     /// The end of the last event, which is how long playback runs.
     var contentEnd: Double { tracks.flatMap(\.events).map(\.end).max() ?? 0 }
@@ -90,6 +109,8 @@ struct ComposerEvent: Codable, Equatable, Identifiable, Sendable {
     var start: Double
     var duration: Double
     var content: Content
+    /// The layer the event came in with (editing only; a saved pattern is flat).
+    var layer: String?
 
     var end: Double { start + duration }
 

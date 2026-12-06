@@ -12,6 +12,23 @@ been checked on a controller yet: the feel of trigger presets, live pattern
 playback, profiles and system-audio haptics are UNVERIFIED on hardware; the
 tests are hardware-free.
 
+### Added — authoring (audio to haptics, pattern library)
+- `AudioHapticAnalyzer` / `AudioHapticAnalysis` (TactileHaptics): offline
+  analysis of a sound effect (level, spectral centroid, low-band share, onsets)
+  and a proposed, editable `HapticPattern` (clicks and impacts from onsets,
+  rumble or tones from the envelope, frequency from the band) plus a proposed
+  trigger effect for weapon-like transients. Deterministic; tested on synthetic
+  signals.
+- `HapticLibraryIndex` (`index.json`, format `tactile.library`) and
+  `Samples/Library/`: 33 authored patterns and 3 trigger documents (weapons,
+  footsteps, vehicles, impacts, interface, environment), checked byte for byte
+  by the tests. The feel of every entry is unverified on hardware.
+- Tactile Lab: Sound to Haptics (drop or import a sound; waveform with the
+  proposal over it; Add to Composer, Save Pattern, Save Trigger), a Pattern
+  Library section with search and offline previews, and Composer upgrades —
+  the source sound as a lane, layers, multi-select, nudge (← →, ⌥ for 1 ms,
+  ⌘[ ⌘]), snapping and Align to Nearest Onset, Export Combined Pattern (⌥⌘E).
+
 ### Changed — licence
 - Tactile and Tactile Lab are now licensed under the Apache License 2.0 (was
   MIT), with a `NOTICE` file. The C header and the Unity package metadata say so.

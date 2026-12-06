@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import Tactile
 
@@ -13,11 +14,18 @@ import Tactile
 /// the playhead.
 struct ComposerView: View {
     @Bindable var session: LabSession
-    @State private var model = ComposerModel()
+    @State private var model: ComposerModel
+    @State private var proposal: SoundProposalModel?
+    @State private var dropTargeted = false
     @State private var showCode = false
     @State private var renaming = false
     @State private var newName = ""
     @Environment(\.undoManager) private var undoManager
+
+    init(session: LabSession) {
+        self.session = session
+        _model = State(initialValue: session.composer)
+    }
 
     var body: some View {
         ScrollView {
@@ -32,7 +40,11 @@ struct ComposerView: View {
                         subtitle: "\(model.document.tracks.flatMap(\.events).count) events · \(model.document.contentEnd.formatted(.number.precision(.fractionLength(2)))) s of content") {
                     addMenu
                 } content: {
-                    ComposerTimeline(model: model)
+                    VStack(alignment: .leading, spacing: LabSpacing.s) {
+                        if model.document.source == nil { soundDropHint }
+                        ComposerTimeline(model: model)
+                        if !model.document.layers.isEmpty || model.selectedIDs.count > 1 { layerBar }
+                    }
                 }
                 HStack(alignment: .top, spacing: 16) {
                     LabCard(title: "Event", symbol: "slider.horizontal.3") {
@@ -56,6 +68,21 @@ struct ComposerView: View {
             Button("Rename") { model.rename(newName, undoManager: undoManager) }
             Button("Cancel", role: .cancel) {}
         }
+        .sheet(item: $proposal) { p in
+            SoundToHapticsSheet(proposal: p, add: { p in
+                guard let pattern = p.pattern, let analysis = p.analysis else { return }
+                model.addProposal(pattern, sound: p.url, analysis: analysis, undoManager: undoManager)
+            }, saved: { session.sounds?.play(.patternSaved) }, failed: { session.showError($0) })
+        }
+        .dropDestination(for: URL.self) { urls, _ in
+            handleDrop(urls)
+        } isTargeted: { dropTargeted = $0 }
+        .overlay {
+            if dropTargeted {
+                RoundedRectangle(cornerRadius: 16).strokeBorder(LabPalette.accent, style: StrokeStyle(lineWidth: 3, dash: [8, 6]))
+                    .padding(LabSpacing.xs).allowsHitTesting(false)
+            }
+        }
         .onChange(of: session.activeOperation) { _, operation in
             if operation == nil, model.playing { model.stopPlayhead() }
         }
@@ -76,12 +103,25 @@ struct ComposerView: View {
                         .keyboardShortcut("s", modifiers: .command)
                     Button("Save As…") { run { if try model.save(as: true) { session.sounds?.play(.patternSaved) } } }
                         .keyboardShortcut("s", modifiers: [.command, .shift])
+                    Button("Export Combined Pattern…") {
+                        run { if try model.exportCombined() != nil { session.sounds?.play(.exportComplete) } }
+                    }
+                    .keyboardShortcut("e", modifiers: [.command, .option])
+                    .help("Write every unmuted lane flattened into one game-ready .tactilepattern, without the source sound")
+                    Divider()
+                    Button("Import Sound…") { importSound() }
+                        .keyboardShortcut("i", modifiers: [.command, .shift])
+                    Button("Add Pattern as Layer…") { run { try addPatternLayerFromFile() } }
                     Divider()
                     Button("Rename…") { newName = model.document.name; renaming = true }
                 } label: {
                     Label("File", systemImage: "doc")
                 }
                 .menuStyle(.button).buttonStyle(.glass).fixedSize()
+                Button("Sound to Haptics…", systemImage: "waveform.badge.plus") { importSound() }
+                    .buttonStyle(.glass)
+                    .help("Turn a sound effect into an editable haptic pattern (⇧⌘I, or drop a sound file here)")
+                    .accessibilityIdentifier("composerImportSound")
                 Button("Copy as Code", systemImage: "chevron.left.forwardslash.chevron.right") { showCode = true }
                     .buttonStyle(.glass)
                     .accessibilityIdentifier("composerCopyCode")
@@ -90,6 +130,40 @@ struct ComposerView: View {
     }
 
     private var addMenu: some View {
+        HStack(spacing: LabSpacing.xs) {
+            selectionMenu
+            addEventMenu
+        }
+    }
+
+    private var selectionMenu: some View {
+        Menu {
+            Button("Select All") { model.selectAll() }.keyboardShortcut("a", modifiers: .command)
+            Button("Deselect All") { model.selection = nil }.keyboardShortcut("a", modifiers: [.command, .shift])
+            if !model.document.layers.isEmpty {
+                Menu("Select Layer") {
+                    ForEach(model.document.layers, id: \.self) { layer in Button(layer) { model.select(layer: layer) } }
+                }
+            }
+            Divider()
+            Button("Nudge Earlier") { model.nudge(by: -model.nudgeStep(fine: false), undoManager: undoManager) }
+                .keyboardShortcut("[", modifiers: .command)
+            Button("Nudge Later") { model.nudge(by: model.nudgeStep(fine: false), undoManager: undoManager) }
+                .keyboardShortcut("]", modifiers: .command)
+            Button("Align to Nearest Onset") { model.alignSelectionToOnsets(undoManager: undoManager) }
+                .keyboardShortcut("k", modifiers: .command)
+                .disabled(model.sourceOnsets.isEmpty)
+            Divider()
+            Button("Duplicate") { model.duplicateSelection(undoManager: undoManager) }.keyboardShortcut("d", modifiers: .command)
+            Button("Delete", role: .destructive) { model.deleteSelection(undoManager: undoManager) }
+        } label: {
+            Label(model.selectedIDs.count > 1 ? "\(model.selectedIDs.count) Selected" : "Selection", systemImage: "cursorarrow.rays")
+        }
+        .menuStyle(.button).buttonStyle(.glass).fixedSize()
+        .accessibilityIdentifier("composerSelection")
+    }
+
+    private var addEventMenu: some View {
         Menu {
             ForEach(ComposerTrack.Kind.allCases, id: \.self) { kind in
                 Button("\(kind.isActuator ? "Haptic effect" : kind == .triggers ? "Trigger effect" : "Colour key") on \(kind.title)") {
@@ -153,6 +227,11 @@ struct ComposerView: View {
                         Text("10 ms").tag(0.01); Text("50 ms").tag(0.05); Text("100 ms").tag(0.1); Text("250 ms").tag(0.25)
                     }
                     .labelsHidden().fixedSize().disabled(!model.snapping)
+                    if model.document.source != nil {
+                        Toggle("Onsets", isOn: $model.snapToOnsets).toggleStyle(.switch).controlSize(.small)
+                            .disabled(!model.snapping)
+                            .help("Snap to the source sound's onsets as well as the grid")
+                    }
                     Spacer(minLength: 0)
                 }
                 .buttonStyle(.glass)
@@ -192,6 +271,77 @@ struct ComposerView: View {
             }
             .font(.callout)
         }
+    }
+
+    // MARK: Sound and layers
+
+    private var soundDropHint: some View {
+        HStack(spacing: LabSpacing.xs) {
+            Image(systemName: "waveform.badge.plus").foregroundStyle(ComposerPalette.source)
+            Text("Drop a sound effect here to propose haptics from it and line them up with its waveform.")
+                .font(.callout).foregroundStyle(.secondary)
+            Spacer(minLength: LabSpacing.xs)
+            Button("Choose Sound…") { importSound() }.buttonStyle(.glass).controlSize(.small)
+        }
+        .padding(.horizontal, LabSpacing.s).padding(.vertical, LabSpacing.xs)
+        .background(RoundedRectangle(cornerRadius: 10).strokeBorder(.separator, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+    }
+
+    private var layerBar: some View {
+        HStack(spacing: LabSpacing.xs) {
+            Image(systemName: "square.3.layers.3d").foregroundStyle(.secondary).accessibilityHidden(true)
+            Text("Layers").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            ForEach(model.document.layers, id: \.self) { layer in
+                Button { model.select(layer: layer) } label: {
+                    HStack(spacing: LabSpacing.xxs) {
+                        Circle().fill(ComposerPalette.layerColor(layer)).frame(width: 8, height: 8)
+                        Text(layer).lineLimit(1)
+                    }
+                }
+                .buttonStyle(.plain).font(.caption)
+                .padding(.horizontal, LabSpacing.xs).padding(.vertical, 3)
+                .background(.quaternary, in: .capsule)
+                .help("Select every event of this layer; then drag or nudge it as one")
+            }
+            Spacer(minLength: LabSpacing.xs)
+            if model.selectedIDs.count > 1 {
+                Text("\(model.selectedIDs.count) events selected · ← → nudge, ⌥ for 1 ms").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func importSound() {
+        guard let url = SoundFiles.choose() else { return }
+        presentProposal(for: url)
+    }
+
+    private func presentProposal(for url: URL) {
+        let p = SoundProposalModel(url: url)
+        p.onFirstAnalysis = { [weak session = session] in session?.sounds?.play(.analysisComplete) }
+        proposal = p
+    }
+
+    private func handleDrop(_ urls: [URL]) -> Bool {
+        guard let url = urls.first else { return false }
+        if SoundFiles.isSound(url) { presentProposal(for: url); return true }
+        if url.pathExtension.lowercased() == HapticPattern.fileExtension {
+            run {
+                let p = try HapticPattern(contentsOf: url)
+                model.addLayer(p, name: p.name, at: model.snap(model.playhead), clipBase: url.deletingLastPathComponent(), undoManager: undoManager)
+            }
+            return true
+        }
+        return false
+    }
+
+    private func addPatternLayerFromFile() throws {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.tactilePattern]
+        panel.allowsMultipleSelection = false
+        panel.message = String(localized: "Choose a pattern to add at the playhead as a layer.")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let p = try HapticPattern(contentsOf: url)
+        model.addLayer(p, name: p.name, at: model.snap(model.playhead), clipBase: url.deletingLastPathComponent(), undoManager: undoManager)
     }
 
     // MARK: Actions

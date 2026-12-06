@@ -4,7 +4,7 @@
 // docs/Formats.md, "Pattern libraries".
 
 public import Foundation
-public import TactileCore
+import TactileCore
 
 /// The index of a content library (`index.json`, format `"tactile.library"`).
 public struct HapticLibraryIndex: Sendable, Hashable, Codable {

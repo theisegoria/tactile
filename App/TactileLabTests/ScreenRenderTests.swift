@@ -1,3 +1,4 @@
+import AVFAudio
 import AppKit
 import SwiftUI
 import Testing
@@ -51,6 +52,67 @@ struct ScreenRenderTests {
             try await render(GeneralSettings().frame(width: 480, height: 300), size: CGSize(width: 480, height: 300),
                              appearance: v.appearance, name: "settings-general-\(v.name)", titled: false)
         }
+    }
+
+    /// The Composer with a sound proposal on its source lane, and the Sound to
+    /// Haptics sheet, from a synthetic gunshot-like burst (no audio device).
+    @Test func renderAuthoring() async throws {
+        try FileManager.default.createDirectory(at: Self.outputDirectory, withIntermediateDirectories: true)
+        let rate = 48_000.0
+        var x = [Float](repeating: 0, count: Int(1.6 * rate))
+        var seed: UInt32 = 7
+        for (k, t0) in [0.15, 0.45, 0.75, 1.05].enumerated() {
+            for i in Int(t0 * rate)..<Int((t0 + 0.2) * rate) {
+                seed = seed &* 1_664_525 &+ 1_013_904_223
+                let t = Double(i) / rate - t0
+                let noise = Float(seed >> 8) / Float(1 << 24) * 2 - 1
+                x[i] += Float(exp(-t * 25)) * (0.6 * noise + 0.5 * Float(sin(2 * .pi * 70 * t))) * (k == 3 ? 1 : 0.8)
+            }
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Rifle burst.caf")
+        let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)!
+        do {
+            let file = try AVAudioFile(forWriting: url, settings: format.settings)
+            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(x.count))!
+            buffer.frameLength = AVAudioFrameCount(x.count)
+            for i in x.indices { buffer.floatChannelData![0][i] = x[i] }
+            try file.write(from: buffer)
+        }
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        let proposal = SoundProposalModel(url: url)
+        proposal.start()
+        for _ in 0..<300 where proposal.phase != .ready { try await Task.sleep(for: .milliseconds(10)) }
+        for v in Self.variants where v.name != "light-min" {
+            try await render(SoundToHapticsSheet(proposal: proposal, add: { _ in }).tint(LabPalette.accent).environment(\.locale, v.locale)
+                                .frame(width: 900, height: 700),
+                             size: CGSize(width: 900, height: 700), appearance: v.appearance, name: "sound-to-haptics-\(v.name)", titled: false)
+        }
+
+        let session = LabSession(simulated: true, scenario: "connected")
+        await session.start()
+        let analysis = try #require(proposal.analysis)
+        session.composer.newDocument(undoManager: nil)
+        session.composer.addProposal(try #require(proposal.pattern), sound: url, analysis: analysis, undoManager: nil)
+        let lib = session.library
+        if let shotgun = lib.entry("shotgun") {
+            session.composer.playhead = 1.4
+            session.composer.addLayer(try lib.pattern(shotgun), name: shotgun.title, at: 1.4, undoManager: nil)
+        }
+        session.tab = .composer
+        for v in Self.variants {
+            let view = LabRootView(session: session).tint(LabPalette.accent).environment(\.locale, v.locale)
+            try await render(view, size: v.size, appearance: v.appearance, name: "composer-authoring-\(v.name)")
+        }
+        session.library.selectedID = "rifle-burst"
+        session.tab = .library
+        for v in Self.variants {
+            let view = LabRootView(session: session).tint(LabPalette.accent).environment(\.locale, v.locale)
+            try await render(view, size: v.size, appearance: v.appearance, name: "library-rifle-\(v.name)")
+        }
+        session.library.selectedID = "weapon-triggers"
+        try await render(LabRootView(session: session).tint(LabPalette.accent), size: LabLayout.defaultWindow, appearance: .darkAqua, name: "library-triggers-dark")
+        await session.shutdown()
     }
 
     /// Lays `view` out in an offscreen window and writes its pixels.

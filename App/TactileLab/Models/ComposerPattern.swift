@@ -29,6 +29,8 @@ import Tactile
 extension ComposerDocument {
     static let repeatMarker = "#r"
     static let fadeMarker = "#fade"
+    /// Track id of the muted reference-sound track.
+    static let sourceTrackID = "source"
 
     /// The library pattern this document plays and saves.
     var pattern: HapticPattern {
@@ -40,7 +42,19 @@ extension ComposerDocument {
             }
             return HapticPatternTrack(id: track.kind.rawValue, name: track.kind.title, isMuted: track.muted, events: events)
         }
-        return HapticPattern(name: name, tracks: tracks)
+        guard let source else { return HapticPattern(name: name, tracks: tracks) }
+        let clip = HapticAudioClip(path: source.path, gain: 1, trimStart: 0, side: .both)
+        let sourceTrack = HapticPatternTrack(id: Self.sourceTrackID, name: "Source audio", isMuted: true,
+                                             events: [HapticPatternEvent(id: "source", time: max(0, source.offset), .audio(clip))])
+        return HapticPattern(name: name, tracks: tracks + [sourceTrack])
+    }
+
+    /// The game-ready file: every unmuted lane flattened into one pattern,
+    /// without the reference sound or muted lanes.
+    var combinedPattern: HapticPattern {
+        var p = pattern
+        p.tracks.removeAll { $0.isMuted || $0.id == Self.sourceTrackID }
+        return p
     }
 
     /// Events of a kind the library format cannot hold (kept from older app files); not saved.
@@ -175,12 +189,20 @@ extension ComposerDocument {
         }
         func index(_ kind: ComposerTrack.Kind) -> Int { tracks.firstIndex { $0.kind == kind }! }
 
+        // The reference sound: a muted `source` track holding one audio event.
+        if let track = pattern.tracks.first(where: { $0.id == Self.sourceTrackID && $0.isMuted }),
+           let event = track.events.first, case let .audio(clip) = event.action {
+            var path = clip.path
+            if !path.hasPrefix("/"), let clipBase { path = clipBase.appendingPathComponent(path).path }
+            source = SourceAudio(path: path, offset: event.time)
+        }
+        let content = pattern.tracks.filter { !($0.id == Self.sourceTrackID && $0.isMuted) }
         // Muting carries over for the four Composer lanes.
-        for track in pattern.tracks {
+        for track in content {
             if let kind = ComposerTrack.Kind(rawValue: track.id) { tracks[index(kind)].muted = track.isMuted }
             else if track.isMuted, !track.events.isEmpty { notes.append("Track \u{201C}\(track.name)\u{201D} was muted in the file and is unmuted here.") }
         }
-        let all = pattern.tracks.flatMap(\.events)
+        let all = content.flatMap(\.events)
         let end = max(pattern.duration, all.map(\.time).max() ?? 0)
 
         // Actuators: effects (regrouping repeats), audio clips, rumble.
