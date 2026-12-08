@@ -6,8 +6,11 @@ Before 1.0.0, minor versions may break the Swift API; the C ABI major
 
 ## [Unreleased]
 
-Targets 0.5.0 (`TactileVersion` is 0.5.0; 0.4.0 was never tagged, so its
-entries below ship in the same release, and the C ABI is 0.5). Nothing below has
+## [0.5.0] — 2026-12-08
+
+Tactile 0.5.0 and Tactile Lab 2.0.0 (Developer ID signed, not notarized; first launch: System Settings >
+Privacy & Security > Open Anyway). 0.4.0 was
+never tagged, so its entries below ship in this release, and the C ABI is 0.5. Nothing below has
 been checked on a controller yet: the feel of trigger presets, live pattern
 playback, profiles and system-audio haptics are UNVERIFIED on hardware; the
 tests are hardware-free.

@@ -3,13 +3,16 @@
 # that Xcode uploads for notarization with the Apple ID signed in to Xcode (Settings > Accounts), then
 # export the notarized, stapled app and package it as a DMG and a zip with SHA-256 sums in dist/TactileLab.
 # Signing is automatic for team Q73Q75XA2B; no certificate name or notary credentials appear here.
-#   scripts/release-lab.sh [--from-archive PATH]
+#   scripts/release-lab.sh [--signed-only] [--from-archive PATH]
+# --signed-only exports the Developer ID build locally without notarization (first launch: System Settings > Privacy & Security > Open Anyway).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TEAM=Q73Q75XA2B
 mkdir -p "$ROOT/build" "$ROOT/dist"
 WORK="$(mktemp -d "$ROOT/build/lab-release.XXXXXX")"
 ARCHIVE="$WORK/Tactile Lab.xcarchive"
+SIGNED_ONLY=0; [[ "${1:-}" == "--signed-only" ]] && { SIGNED_ONLY=1; shift; }
+DESTINATION_KIND=upload; [[ $SIGNED_ONLY == 1 ]] && DESTINATION_KIND=export
 echo "Release work and logs: $WORK"
 
 if [[ "${1:-}" == "--from-archive" ]]; then
@@ -26,7 +29,7 @@ cat > "$WORK/ExportOptions.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>method</key><string>developer-id</string>
-  <key>destination</key><string>upload</string>
+  <key>destination</key><string>$DESTINATION_KIND</string>
   <key>signingStyle</key><string>automatic</string>
   <key>teamID</key><string>$TEAM</string>
 </dict></plist>
@@ -34,8 +37,10 @@ PLIST
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$WORK/ExportOptions.plist" \
   -exportPath "$WORK/upload" -allowProvisioningUpdates > "$WORK/export-upload.log" 2>&1 \
   || { tail -60 "$WORK/export-upload.log"; exit 1; }
+if [[ $SIGNED_ONLY == 1 ]]; then
+APP="$WORK/upload/Tactile Lab.app"
+else
 echo "Uploaded for notarization; waiting for Apple."
-
 for attempt in $(seq 1 90); do
   if xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "$WORK/notarized" > "$WORK/export-notarized.log" 2>&1; then
     break
@@ -44,15 +49,20 @@ for attempt in $(seq 1 90); do
   sleep 30
 done
 APP="$WORK/notarized/Tactile Lab.app"
+fi
 
 codesign --verify --deep --strict --verbose=2 "$APP" 2> "$WORK/signature.txt"
 codesign -dv --verbose=4 "$APP" 2> "$WORK/signing-details.txt"
 codesign -d --entitlements :- "$APP" > "$WORK/entitlements.plist" 2>> "$WORK/signature.txt"
-xcrun stapler validate "$APP" > "$WORK/staple.txt" 2>&1
-spctl --assess --type execute --verbose=4 "$APP" > "$WORK/gatekeeper.txt" 2>&1
-python3 - "$APP" "$WORK" <<'PY'
+if [[ $SIGNED_ONLY == 1 ]]; then
+  echo "signed only: not notarized, not stapled" > "$WORK/staple.txt"; : > "$WORK/gatekeeper.txt"
+else
+  xcrun stapler validate "$APP" > "$WORK/staple.txt" 2>&1
+  spctl --assess --type execute --verbose=4 "$APP" > "$WORK/gatekeeper.txt" 2>&1
+fi
+python3 - "$APP" "$WORK" "$SIGNED_ONLY" <<'PY'
 import pathlib, plistlib, subprocess, sys
-app, work = map(pathlib.Path, sys.argv[1:])
+app, work = map(pathlib.Path, sys.argv[1:3]); signed_only = sys.argv[3] == '1'
 info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
 entitlements = plistlib.loads((work / 'entitlements.plist').read_bytes())
 details = (work / 'signing-details.txt').read_text()
@@ -61,11 +71,11 @@ assert info['LSMinimumSystemVersion'] == '27.0'
 assert entitlements.get('com.apple.security.device.audio-input') is True
 assert not entitlements.get('com.apple.security.get-task-allow', False)
 assert '(runtime)' in details and 'Authority=Developer ID Application:' in details
-assert 'Notarized Developer ID' in (work / 'gatekeeper.txt').read_text()
+assert signed_only or 'Notarized Developer ID' in (work / 'gatekeeper.txt').read_text()
 arches = subprocess.check_output(['lipo', '-archs', str(app / 'Contents/MacOS/Tactile Lab')], text=True).strip()
 assert arches == 'arm64', arches
 PY
-echo "Verified: Developer ID, hardened runtime, notarized and stapled, audio entitlement, arm64."
+echo "Verified: Developer ID, hardened runtime, audio entitlement, arm64$([[ $SIGNED_ONLY == 1 ]] && echo ", signed only (not notarized)" || echo ", notarized and stapled")."
 
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 NAME="Tactile-Lab-$VERSION-apple-silicon"
@@ -74,6 +84,7 @@ ditto -c -k --sequesterRsrc --keepParent "$APP" "$DOWNLOAD/$NAME.zip"
 ditto "$APP" "$WORK/dmg-root/Tactile Lab.app"
 ln -s /Applications "$WORK/dmg-root/Applications"
 cp "$ROOT/App/Installation.txt" "$WORK/dmg-root/Installation.txt"
+[[ $SIGNED_ONLY == 1 ]] && printf '\n%s\n' "This build is signed with a Developer ID but not notarized, so macOS blocks the first launch: open the app once, then choose System Settings > Privacy & Security > Open Anyway (one time only)." >> "$WORK/dmg-root/Installation.txt"
 cp "$ROOT/LICENSE" "$WORK/dmg-root/LICENSE.txt"; cp "$ROOT/NOTICE" "$WORK/dmg-root/NOTICE.txt"
 hdiutil create -volname 'Tactile Lab' -srcfolder "$WORK/dmg-root" -format UDZO -ov "$DOWNLOAD/$NAME.dmg" > "$WORK/dmg-create.txt"
 (cd "$DOWNLOAD" && shasum -a 256 "$NAME.zip" "$NAME.dmg" > SHA256SUMS.txt)
