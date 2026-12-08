@@ -111,7 +111,6 @@
 		15E9E1CF030BA6BC78234C53 /* ProfileEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditorSheet.swift; sourceTree = "<group>"; };
 		1D89212117A4B1A0559472A9 /* ScreenRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRenderTests.swift; sourceTree = "<group>"; };
 		21F77061A226B4766445BA11 /* ProfileStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStoreTests.swift; sourceTree = "<group>"; };
-		2F79EDD5BD677C75B1AFC3DC /* tactile2 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = tactile2; path = .; sourceTree = SOURCE_ROOT; };
 		33204A160FAEAE5EEB251769 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3760537C883827C3CF807E08 /* InputLabHealthReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabHealthReport.swift; sourceTree = "<group>"; };
 		3BA8CF5AD3BE583E87A5E7A7 /* AppSoundsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSoundsTests.swift; sourceTree = "<group>"; };
@@ -166,6 +165,7 @@
 		D579B3A6E69086CFFD7D7B44 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
 		D97BF6B1BCAB08D2FBD5016E /* TactileLabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TactileLabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E076393BB9A133CE23F81299 /* TriggerParameterEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerParameterEditor.swift; sourceTree = "<group>"; };
+		E1DE8A37C9A2DA44BA70A801 /* DualSense Adaptor */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "DualSense Adaptor"; path = .; sourceTree = SOURCE_ROOT; };
 		E2590748E86C9DA795EB077D /* LabSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabSession.swift; sourceTree = "<group>"; };
 		E2C5C8D856AB283CFEAC3855 /* AuthoringExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthoringExportTests.swift; sourceTree = "<group>"; };
 		E699339808F0D3DC98CC058D /* ComposerTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerTimeline.swift; sourceTree = "<group>"; };
@@ -392,7 +392,7 @@
 		D28A4E72E030F1D317FF3F9C /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				2F79EDD5BD677C75B1AFC3DC /* tactile2 */,
+				E1DE8A37C9A2DA44BA70A801 /* DualSense Adaptor */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -529,16 +529,16 @@
 				TargetAttributes = {
 					5D57B2394FF71E5992E29F2C = {
 						DevelopmentTeam = Q73Q75XA2B;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 						TestTargetID = 9DB97BAD2AEAF8A4042F87C1;
 					};
 					9DB97BAD2AEAF8A4042F87C1 = {
 						DevelopmentTeam = Q73Q75XA2B;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 					};
 					A24DFD6F2ECECE8D1B3F7462 = {
 						DevelopmentTeam = Q73Q75XA2B;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -773,7 +773,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q73Q75XA2B;
@@ -941,7 +941,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q73Q75XA2B;
@@ -1009,8 +1009,8 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q73Q75XA2B;
