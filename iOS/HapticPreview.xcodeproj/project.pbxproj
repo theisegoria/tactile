@@ -1,0 +1,656 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		022EF57DCF5AFCD5183231BF /* FirstRunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101084A97D07BC9B842E2A14 /* FirstRunView.swift */; };
+		04DDB028DEB0D3C0118B8802 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292E974FE0F9947B400BC732 /* AppModel.swift */; };
+		12DF2BDD1980DDCBE041B9B7 /* CompanionFormat in Frameworks */ = {isa = PBXBuildFile; productRef = 5DD8334F4E78FA42253AC62E /* CompanionFormat */; };
+		1E7360C86B258A32C18B530F /* ControllerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38237129BF07E4AFDF4E1331 /* ControllerView.swift */; };
+		1E95CCD8ACDC005FC1B54E3E /* Library in Resources */ = {isa = PBXBuildFile; fileRef = BA343E41129D4E9C76B2B2BA /* Library */; };
+		4A305A5F5FD0138B1C5BF3E0 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A32282D81EC4A310861E90 /* LibraryView.swift */; };
+		5FED33CFF92C60514F37CFE6 /* ClipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89540EFB9F893C1CE862B278 /* ClipView.swift */; };
+		7C034526C14875611F2F62BB /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E9486520699FE30C0B78F3 /* AppModelTests.swift */; };
+		9D92AC374BB759AF91A88FEB /* TriggerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D269325BA048D982D1417C0 /* TriggerView.swift */; };
+		B128D1B4B70B0BDBCE345A64 /* TactileHaptics in Frameworks */ = {isa = PBXBuildFile; productRef = 2ED385252C150B714BF2608E /* TactileHaptics */; };
+		B17C09EDD1B47916C580BE87 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA7B18EA313AA042AAA5DE /* CalibrationView.swift */; };
+		B63564E9FC214BE03DA326DD /* TactileCore in Frameworks */ = {isa = PBXBuildFile; productRef = 08852DD5489FE8488B037929 /* TactileCore */; };
+		BF9D1E4A931012E6DB092B04 /* HapticPreviewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E17B8B80E5053BA979F4EF /* HapticPreviewUITests.swift */; };
+		BFD8B85D5B73FD92F974984B /* HapticPreviewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3A96F8558A2B953CDB629C /* HapticPreviewApp.swift */; };
+		E4B8BF23F802970638EE9AC7 /* HapticPreviewKit in Frameworks */ = {isa = PBXBuildFile; productRef = 173A1AA75A608C91E9558905 /* HapticPreviewKit */; };
+		F0317381CF06B3FBCEA02EC9 /* replay.hapticreview in Resources */ = {isa = PBXBuildFile; fileRef = 35727128E8DDBB0548750DA1 /* replay.hapticreview */; };
+		F4256B0A2CB84E64C27DA39D /* MacsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74677BE10A187912BD41E0E2 /* MacsView.swift */; };
+		FBD3AAE63F3A38DA043A7338 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1965D1E7FD5DE98FBE89A773 /* MoreView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		78AACEFEAFCCF64DAD149206 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F39CFF3C55A34B957FF28903 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DDC54DD120AB2E47130ED57B;
+			remoteInfo = HapticPreview;
+		};
+		BB8DD639D6EE85721F297EF5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F39CFF3C55A34B957FF28903 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DDC54DD120AB2E47130ED57B;
+			remoteInfo = HapticPreview;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		07AA7B18EA313AA042AAA5DE /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
+		101084A97D07BC9B842E2A14 /* FirstRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstRunView.swift; sourceTree = "<group>"; };
+		1965D1E7FD5DE98FBE89A773 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		19A32282D81EC4A310861E90 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		1D269325BA048D982D1417C0 /* TriggerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerView.swift; sourceTree = "<group>"; };
+		292E974FE0F9947B400BC732 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2F3A96F8558A2B953CDB629C /* HapticPreviewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticPreviewApp.swift; sourceTree = "<group>"; };
+		35727128E8DDBB0548750DA1 /* replay.hapticreview */ = {isa = PBXFileReference; lastKnownFileType = folder; name = replay.hapticreview; path = Fixtures/replay.hapticreview; sourceTree = SOURCE_ROOT; };
+		38237129BF07E4AFDF4E1331 /* ControllerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerView.swift; sourceTree = "<group>"; };
+		58E17B8B80E5053BA979F4EF /* HapticPreviewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticPreviewUITests.swift; sourceTree = "<group>"; };
+		622360BF6C0980173B0A2778 /* HapticPreviewUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HapticPreviewUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		74677BE10A187912BD41E0E2 /* MacsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacsView.swift; sourceTree = "<group>"; };
+		89540EFB9F893C1CE862B278 /* ClipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipView.swift; sourceTree = "<group>"; };
+		8B44ADAF8D746CE9F97460F6 /* DualSense Adaptor */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "DualSense Adaptor"; path = ..; sourceTree = SOURCE_ROOT; };
+		BA343E41129D4E9C76B2B2BA /* Library */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Library; path = ../Samples/Library; sourceTree = SOURCE_ROOT; };
+		D6E6473EEAABE138184D2B43 /* HapticPreview.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HapticPreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7E9486520699FE30C0B78F3 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		F4507D0A9007A43C33C067A2 /* HapticPreviewTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HapticPreviewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C1FB22A11D9E83E30CFC0FAA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B63564E9FC214BE03DA326DD /* TactileCore in Frameworks */,
+				B128D1B4B70B0BDBCE345A64 /* TactileHaptics in Frameworks */,
+				12DF2BDD1980DDCBE041B9B7 /* CompanionFormat in Frameworks */,
+				E4B8BF23F802970638EE9AC7 /* HapticPreviewKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E4CADAE586C2D20B7B8A3AD = {
+			isa = PBXGroup;
+			children = (
+				67577A36C5AD488B8890D366 /* DualSense Adaptor */,
+				D54412AE28107A65DE1E9BE5 /* Fixtures */,
+				E6BB473E9653F9CFC4F65CC7 /* Packages */,
+				A5093462357016B0204C8C55 /* Sources */,
+				A29559CCCAFA0D2BD224A9CC /* Tests */,
+				0F308F70F8E6A01AFA407C0C /* UITests */,
+				ED1711D57B3FA3DDAB1801FD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0F308F70F8E6A01AFA407C0C /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				58E17B8B80E5053BA979F4EF /* HapticPreviewUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		67577A36C5AD488B8890D366 /* DualSense Adaptor */ = {
+			isa = PBXGroup;
+			children = (
+				93D4B98DA65E7622842032F6 /* Samples */,
+			);
+			name = "DualSense Adaptor";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		93D4B98DA65E7622842032F6 /* Samples */ = {
+			isa = PBXGroup;
+			children = (
+				BA343E41129D4E9C76B2B2BA /* Library */,
+			);
+			path = Samples;
+			sourceTree = "<group>";
+		};
+		A29559CCCAFA0D2BD224A9CC /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				E7E9486520699FE30C0B78F3 /* AppModelTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A5093462357016B0204C8C55 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				292E974FE0F9947B400BC732 /* AppModel.swift */,
+				2F3A96F8558A2B953CDB629C /* HapticPreviewApp.swift */,
+				A8BF892AF34F24880A0A1642 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A8BF892AF34F24880A0A1642 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				07AA7B18EA313AA042AAA5DE /* CalibrationView.swift */,
+				89540EFB9F893C1CE862B278 /* ClipView.swift */,
+				38237129BF07E4AFDF4E1331 /* ControllerView.swift */,
+				101084A97D07BC9B842E2A14 /* FirstRunView.swift */,
+				19A32282D81EC4A310861E90 /* LibraryView.swift */,
+				74677BE10A187912BD41E0E2 /* MacsView.swift */,
+				1965D1E7FD5DE98FBE89A773 /* MoreView.swift */,
+				1D269325BA048D982D1417C0 /* TriggerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D54412AE28107A65DE1E9BE5 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				35727128E8DDBB0548750DA1 /* replay.hapticreview */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		E6BB473E9653F9CFC4F65CC7 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8B44ADAF8D746CE9F97460F6 /* DualSense Adaptor */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		ED1711D57B3FA3DDAB1801FD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D6E6473EEAABE138184D2B43 /* HapticPreview.app */,
+				F4507D0A9007A43C33C067A2 /* HapticPreviewTests.xctest */,
+				622360BF6C0980173B0A2778 /* HapticPreviewUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E00EAB0D9182FD552F6CD68 /* HapticPreviewUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4BD98C853D1250A2001D1CAD /* Build configuration list for PBXNativeTarget "HapticPreviewUITests" */;
+			buildPhases = (
+				589B1A954857C4086ABE8414 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B8C7CCEACDCFDC6D23350F17 /* PBXTargetDependency */,
+			);
+			name = HapticPreviewUITests;
+			packageProductDependencies = (
+			);
+			productName = HapticPreviewUITests;
+			productReference = 622360BF6C0980173B0A2778 /* HapticPreviewUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		898B51BA518FFC5D1CCEC1F2 /* HapticPreviewTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 597A3B49484364D73B40A941 /* Build configuration list for PBXNativeTarget "HapticPreviewTests" */;
+			buildPhases = (
+				108449C33D6AF8A6CDA46789 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				787CE6743852609B93A94014 /* PBXTargetDependency */,
+			);
+			name = HapticPreviewTests;
+			packageProductDependencies = (
+			);
+			productName = HapticPreviewTests;
+			productReference = F4507D0A9007A43C33C067A2 /* HapticPreviewTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DDC54DD120AB2E47130ED57B /* HapticPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 65B4E1F37AC783F888DA56D8 /* Build configuration list for PBXNativeTarget "HapticPreview" */;
+			buildPhases = (
+				81E64EFECF8954CCF68BD288 /* Sources */,
+				ACA92212EA21F20A54F5AF80 /* Resources */,
+				C1FB22A11D9E83E30CFC0FAA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HapticPreview;
+			packageProductDependencies = (
+				08852DD5489FE8488B037929 /* TactileCore */,
+				2ED385252C150B714BF2608E /* TactileHaptics */,
+				5DD8334F4E78FA42253AC62E /* CompanionFormat */,
+				173A1AA75A608C91E9558905 /* HapticPreviewKit */,
+			);
+			productName = HapticPreview;
+			productReference = D6E6473EEAABE138184D2B43 /* HapticPreview.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F39CFF3C55A34B957FF28903 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0E00EAB0D9182FD552F6CD68 = {
+						DevelopmentTeam = "";
+						TestTargetID = DDC54DD120AB2E47130ED57B;
+					};
+					898B51BA518FFC5D1CCEC1F2 = {
+						DevelopmentTeam = "";
+					};
+					DDC54DD120AB2E47130ED57B = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 603829BA75DC151FFF251DA2 /* Build configuration list for PBXProject "HapticPreview" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0E4CADAE586C2D20B7B8A3AD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F74BE1BF83A71E37F81002EF /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DDC54DD120AB2E47130ED57B /* HapticPreview */,
+				898B51BA518FFC5D1CCEC1F2 /* HapticPreviewTests */,
+				0E00EAB0D9182FD552F6CD68 /* HapticPreviewUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ACA92212EA21F20A54F5AF80 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E95CCD8ACDC005FC1B54E3E /* Library in Resources */,
+				F0317381CF06B3FBCEA02EC9 /* replay.hapticreview in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		108449C33D6AF8A6CDA46789 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C034526C14875611F2F62BB /* AppModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		589B1A954857C4086ABE8414 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF9D1E4A931012E6DB092B04 /* HapticPreviewUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81E64EFECF8954CCF68BD288 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04DDB028DEB0D3C0118B8802 /* AppModel.swift in Sources */,
+				B17C09EDD1B47916C580BE87 /* CalibrationView.swift in Sources */,
+				5FED33CFF92C60514F37CFE6 /* ClipView.swift in Sources */,
+				1E7360C86B258A32C18B530F /* ControllerView.swift in Sources */,
+				022EF57DCF5AFCD5183231BF /* FirstRunView.swift in Sources */,
+				BFD8B85D5B73FD92F974984B /* HapticPreviewApp.swift in Sources */,
+				4A305A5F5FD0138B1C5BF3E0 /* LibraryView.swift in Sources */,
+				F4256B0A2CB84E64C27DA39D /* MacsView.swift in Sources */,
+				FBD3AAE63F3A38DA043A7338 /* MoreView.swift in Sources */,
+				9D92AC374BB759AF91A88FEB /* TriggerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		787CE6743852609B93A94014 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DDC54DD120AB2E47130ED57B /* HapticPreview */;
+			targetProxy = 78AACEFEAFCCF64DAD149206 /* PBXContainerItemProxy */;
+		};
+		B8C7CCEACDCFDC6D23350F17 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DDC54DD120AB2E47130ED57B /* HapticPreview */;
+			targetProxy = BB8DD639D6EE85721F297EF5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0C80341000589890831BB155 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Haptic Preview.app/Haptic Preview";
+			};
+			name = Debug;
+		};
+		4217B5303E73F098A0699A56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Haptic Preview.app/Haptic Preview";
+			};
+			name = Release;
+		};
+		46F19FD6C3B42FCF793244C8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5D92B09791556534C182F907 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview;
+				PRODUCT_MODULE_NAME = HapticPreview;
+				PRODUCT_NAME = "Haptic Preview";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		67771E3C5F4CE4FDE377775D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HapticPreview;
+			};
+			name = Release;
+		};
+		82BD28D027D42E076342DBB1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A89DE40E729DD9C5573B75E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HapticPreview;
+			};
+			name = Debug;
+		};
+		FD83B6334D4C09659D0A8C9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tactile.preview;
+				PRODUCT_MODULE_NAME = HapticPreview;
+				PRODUCT_NAME = "Haptic Preview";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4BD98C853D1250A2001D1CAD /* Build configuration list for PBXNativeTarget "HapticPreviewUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A89DE40E729DD9C5573B75E5 /* Debug */,
+				67771E3C5F4CE4FDE377775D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		597A3B49484364D73B40A941 /* Build configuration list for PBXNativeTarget "HapticPreviewTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C80341000589890831BB155 /* Debug */,
+				4217B5303E73F098A0699A56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		603829BA75DC151FFF251DA2 /* Build configuration list for PBXProject "HapticPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82BD28D027D42E076342DBB1 /* Debug */,
+				46F19FD6C3B42FCF793244C8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		65B4E1F37AC783F888DA56D8 /* Build configuration list for PBXNativeTarget "HapticPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D92B09791556534C182F907 /* Debug */,
+				FD83B6334D4C09659D0A8C9E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F74BE1BF83A71E37F81002EF /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		08852DD5489FE8488B037929 /* TactileCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TactileCore;
+		};
+		173A1AA75A608C91E9558905 /* HapticPreviewKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HapticPreviewKit;
+		};
+		2ED385252C150B714BF2608E /* TactileHaptics */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TactileHaptics;
+		};
+		5DD8334F4E78FA42253AC62E /* CompanionFormat */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CompanionFormat;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F39CFF3C55A34B957FF28903 /* Project object */;
+}

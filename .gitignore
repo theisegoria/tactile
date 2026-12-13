@@ -8,6 +8,8 @@ DerivedData/
 /build
 /dist
 captures/*.bin
+# Companion app captures are personal data and never committed.
+captures/
 
 # Binding build products
 bindings/unreal/TactileUE/Source/ThirdParty/CTactile/include/tactile.h

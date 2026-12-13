@@ -1,0 +1,129 @@
+name: HapticPreview
+options:
+  developmentLanguage: en
+  bundleIdPrefix: dev.tactile
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: '27.0'
+packages:
+  # TactileCore, TactileHaptics, CompanionFormat and HapticPreviewKit (Package.swift at the repository root).
+  Tactile:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: '27.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    # The owner signs for his own device. No team is committed.
+    DEVELOPMENT_TEAM: ''
+    CODE_SIGNING_ALLOWED: NO
+targets:
+  HapticPreview:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      # Tactile's authored library, copied as the bundle's Library/ folder.
+      - path: ../Samples/Library
+        type: folder
+        buildPhase: resources
+      # The replay fixture (docs/FIXTURES.md): a recorded trigger sweep for the simulator and UI tests.
+      - path: Fixtures/replay.hapticreview
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: Tactile
+        product: TactileCore
+      - package: Tactile
+        product: TactileHaptics
+      - package: Tactile
+        product: CompanionFormat
+      - package: Tactile
+        product: HapticPreviewKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tactile.preview
+        PRODUCT_NAME: Haptic Preview
+        PRODUCT_MODULE_NAME: HapticPreview
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_EMIT_LOC_STRINGS: YES
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Haptic Preview
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Exported answers and review bundles can be reached from the Files app.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Tactile pattern
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.tactile.pattern]
+          - CFBundleTypeName: Tactile trigger effects
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.tactile.trigger]
+          - CFBundleTypeName: Actuator drive
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [dev.tactile.drive-s8]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.tactile.pattern
+            UTTypeDescription: Tactile pattern
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [tactilepattern]
+          - UTTypeIdentifier: com.tactile.trigger
+            UTTypeDescription: Tactile trigger effects
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [tactiletrigger]
+          - UTTypeIdentifier: dev.tactile.drive-s8
+            UTTypeDescription: Actuator drive (signed 8-bit, 3 kHz stereo)
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [s8]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: io.github.theisegoria.hapticreview
+            UTTypeDescription: Haptic review
+            UTTypeConformsTo: [com.apple.package, public.composite-content]
+            UTTypeTagSpecification:
+              public.filename-extension: [hapticreview]
+    scheme:
+      testTargets:
+        - HapticPreviewTests
+        - HapticPreviewUITests
+  HapticPreviewTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: HapticPreview
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tactile.preview.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Haptic Preview.app/Haptic Preview
+        BUNDLE_LOADER: $(TEST_HOST)
+  HapticPreviewUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: HapticPreview
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tactile.preview.uitests
+        GENERATE_INFOPLIST_FILE: YES

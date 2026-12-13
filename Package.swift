@@ -8,13 +8,18 @@ let strict: [SwiftSetting] = [
 
 let package = Package(
     name: "Tactile",
-    platforms: [.macOS(.v15)],
+    // iOS: only TactileCore, TactileHaptics, CompanionFormat and HapticPreviewKit are built for the
+    // iPhone app in iOS/; every other target is macOS-only.
+    platforms: [.macOS(.v15), .iOS("27.0")],
     products: [
         .library(name: "TactileCore", targets: ["TactileCore"]),
         .library(name: "TactileTransport", targets: ["TactileTransport"]),
         .library(name: "TactileHaptics", targets: ["TactileHaptics"]),
         .library(name: "TactileBridge", targets: ["TactileBridge"]),
         .library(name: "Tactile", targets: ["Tactile"]),
+        // Haptic Preview (iPhone): capture bundle types and the playback, trigger and calibration logic.
+        .library(name: "CompanionFormat", targets: ["CompanionFormat"]),
+        .library(name: "HapticPreviewKit", targets: ["HapticPreviewKit"]),
         // System audio → haptics via ScreenCaptureKit (needs Screen Recording permission).
         .library(name: "TactileSystemAudio", targets: ["TactileSystemAudio"]),
         // EXPERIMENTAL (gate 6): speaker / mic audio research.
@@ -57,6 +62,15 @@ let package = Package(
             swiftSettings: strict,
             linkerSettings: [.linkedFramework("GameController")]
         ),
+        // Capture bundle manifest, validator and the files Haptic Preview writes. Foundation and CryptoKit only.
+        .target(name: "CompanionFormat", swiftSettings: strict),
+        // Haptic Preview's logic: clip loading, Core Haptics plans, trigger mapping, calibration host.
+        .target(
+            name: "HapticPreviewKit",
+            dependencies: ["TactileCore", "TactileHaptics", "CompanionFormat"],
+            swiftSettings: strict,
+            linkerSettings: [.linkedFramework("GameController"), .linkedFramework("CoreHaptics")]
+        ),
         // High-level facade: one Controller object tying transport, haptics and bridge together.
         .target(
             name: "Tactile",
@@ -78,6 +92,8 @@ let package = Package(
         .testTarget(name: "TactileAudioTests", dependencies: ["TactileAudio", "TactileCore"], swiftSettings: strict),
         .testTarget(name: "TactileSystemAudioTests", dependencies: ["TactileSystemAudio", "TactileHaptics"], swiftSettings: strict),
         .testTarget(name: "TactileHapticsTests", dependencies: ["TactileHaptics", "TactileCore"], swiftSettings: strict),
+        .testTarget(name: "CompanionFormatTests", dependencies: ["CompanionFormat"], swiftSettings: strict),
+        .testTarget(name: "HapticPreviewKitTests", dependencies: ["HapticPreviewKit", "CompanionFormat", "TactileHaptics", "TactileCore"], swiftSettings: strict),
     ],
     swiftLanguageModes: [.v6]
 )
