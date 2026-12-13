@@ -17,8 +17,8 @@ standard input; Tactile talks to the controller's HID protocol directly for the 
 *Tactile Lab, the companion macOS app (`App/`), shown in its simulation mode: no
 controller was connected for these captures.*
 
-> Status: 0.5.0 in preparation (0.3.0 is the last release candidate; 0.4.0 was never
-> tagged and ships with 0.5). All software
+> Status: 0.5.0 was released on 8 December 2026, Developer ID signed and not notarized
+> (0.4.0 was never tagged and ships with 0.5). All software
 > gates (0–4) are built and unit-tested, but
 > **nothing has been verified on a controller yet** — see `docs/receipts/` and the
 > status column in `PROTOCOL.md`.
