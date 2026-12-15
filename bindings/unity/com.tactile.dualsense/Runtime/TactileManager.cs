@@ -152,6 +152,24 @@ namespace Tactile
             TactileException.Check(r);
             return outE;
         }
+        public static (TriggerEffect effect, TriggerSide? side) FromDocument(string json, string id = null) =>
+            ResolveDocument(json, id, false);
+        public static (TriggerEffect effect, TriggerSide? side) FromDocumentFile(string path, string id = null) =>
+            ResolveDocument(path, id, true);
+        static (TriggerEffect, TriggerSide?) ResolveDocument(string source, string id, bool file)
+        {
+            var abi = Native.tactile_abi_version();
+            if ((abi >> 16) != Native.AbiMajor || (abi & 0xffff) < Native.AbiMinorDocuments)
+                throw new TactileException((int)Result.Version);
+            if (string.IsNullOrEmpty(id)) id = null;
+            var effect = new TriggerEffect { bytes = new byte[11] };
+            int side;
+            TactileException.Check(file
+                ? Native.tactile_trigger_from_document_file(source, id, ref effect, out side)
+                : Native.tactile_trigger_from_document(source, UIntPtr.Zero, id, ref effect, out side));
+            return (effect, side < 0 ? (TriggerSide?)null : (TriggerSide)side);
+        }
+
         /// <summary>A named preset (ABI 0.4).</summary>
         public static TriggerEffect Preset(TriggerPreset preset) => Build(e => (Native.tactile_trigger_from_preset((int)preset, ref e), e));
         public static TriggerEffect Off() { var e = new TriggerEffect { bytes = new byte[11] }; Native.tactile_trigger_off(ref e); return e; }

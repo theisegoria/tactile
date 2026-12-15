@@ -127,6 +127,12 @@ public:
     /** A named preset (ABI 0.4). */
     UFUNCTION(BlueprintPure, Category = "Tactile|Triggers") static FTactileTriggerEffect TriggerPreset(ETactileTriggerPreset Preset);
 
+    /** ABI 0.5. Empty Id selects the first effect. Returns a tactile_result. Side is -1 if unspecified. */
+    UFUNCTION(BlueprintCallable, Category = "Tactile|Triggers")
+    static int32 TriggerFromDocument(const FString& Json, const FString& Id, FTactileTriggerEffect& Effect, int32& Side);
+    UFUNCTION(BlueprintCallable, Category = "Tactile|Triggers")
+    static int32 TriggerFromDocumentFile(const FString& Path, const FString& Id, FTactileTriggerEffect& Effect, int32& Side);
+
     // ---- Haptic patterns and profiles (ABI 0.4) ----
     /** Plays a .tactilepattern on the active controller (non-blocking). Relative paths
      *  resolve against the project's Content directory. Loaded patterns are cached by path. */

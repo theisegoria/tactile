@@ -6,6 +6,10 @@ Before 1.0.0, minor versions may break the Swift API; the C ABI major
 
 ## [Unreleased]
 
+- Unity, Godot and Unreal can now resolve trigger documents by ID or use the
+  first entry. The shared native adapter passes hardware-free tests with ABI
+  0.5 and a 0.4 compatibility fixture. Engine builds remain unverified.
+
 ## [0.5.0] — 2026-12-08
 
 Tactile 0.5.0 and Tactile Lab 2.0.0 (Developer ID signed, not notarized; first launch: System Settings >

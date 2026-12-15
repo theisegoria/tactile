@@ -3,6 +3,7 @@
 
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/variant/color.hpp>
+#include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/string.hpp>
@@ -76,6 +77,10 @@ public:
     static PackedByteArray trigger_machine(int64_t start, int64_t end, int64_t a, int64_t b, int64_t freq, int64_t period);
     // ABI 0.4: named preset (TRIGGER_PRESET_*).
     static PackedByteArray trigger_preset(int64_t preset);
+
+    // ABI 0.5. Returns code, side (-1 when unspecified), and effect bytes.
+    static Dictionary trigger_from_document(const String &json, const String &id);
+    static Dictionary trigger_from_document_file(const String &path, const String &id);
 
     // Haptic patterns and profiles (ABI 0.4). Paths may be res:// or user://.
     // The last loaded pattern is kept (reloaded when the path changes).

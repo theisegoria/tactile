@@ -148,6 +148,14 @@ namespace Tactile
         [DllImport(Lib)] public static extern int tactile_haptics_play(IntPtr controller, int effect, float intensity, int side);
         [DllImport(Lib)] public static extern int tactile_haptics_write_pcm(IntPtr controller, float[] interleaved, int frames, int channels, double sampleRate);
 
+        public const int AbiMinorDocuments = 5;
+        [DllImport(Lib)] public static extern int tactile_trigger_from_document(
+            [MarshalAs(UnmanagedType.LPUTF8Str)] string json, UIntPtr length,
+            [MarshalAs(UnmanagedType.LPUTF8Str)] string id, ref TriggerEffect effect, out int side);
+        [DllImport(Lib)] public static extern int tactile_trigger_from_document_file(
+            [MarshalAs(UnmanagedType.LPUTF8Str)] string path,
+            [MarshalAs(UnmanagedType.LPUTF8Str)] string id, ref TriggerEffect effect, out int side);
+
         // ABI 0.4: trigger presets, haptic patterns, profiles.
         public const int AbiMinorPatterns = 4;
         [DllImport(Lib)] public static extern int tactile_trigger_from_preset(int preset, ref TriggerEffect e);

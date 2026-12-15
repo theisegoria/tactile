@@ -3,6 +3,7 @@
 
 THIRD_PARTY_INCLUDES_START
 #include "tactile.h"
+#include "tactile_documents.hpp"
 THIRD_PARTY_INCLUDES_END
 
 DEFINE_LOG_CATEGORY_STATIC(LogTactile, Log, All);
@@ -160,6 +161,23 @@ FTactileTriggerEffect UTactileSubsystem::TriggerSlopeFeedback(int32 SP, int32 EP
 FTactileTriggerEffect UTactileSubsystem::TriggerBow(int32 A, int32 B, int32 S, int32 N) { tactile_trigger_effect E{}; return ToEffect(tactile_trigger_bow(A, B, S, N, &E), E); }
 FTactileTriggerEffect UTactileSubsystem::TriggerGalloping(int32 A, int32 B, int32 F1, int32 F2, int32 F) { tactile_trigger_effect E{}; return ToEffect(tactile_trigger_galloping(A, B, F1, F2, F, &E), E); }
 FTactileTriggerEffect UTactileSubsystem::TriggerMachine(int32 A, int32 B, int32 X, int32 Y, int32 F, int32 P) { tactile_trigger_effect E{}; return ToEffect(tactile_trigger_machine(A, B, X, Y, F, P, &E), E); }
+int32 UTactileSubsystem::TriggerFromDocument(const FString& Json, const FString& Id, FTactileTriggerEffect& Effect, int32& Side)
+{
+    const auto Result = tactile_documents::resolve(TCHAR_TO_UTF8(*Json), TCHAR_TO_UTF8(*Id), false);
+    Effect = ToEffect(Result.code, Result.effect);
+    Side = Result.side;
+    return Result.code;
+}
+
+int32 UTactileSubsystem::TriggerFromDocumentFile(const FString& Path, const FString& Id, FTactileTriggerEffect& Effect, int32& Side)
+{
+    const FString Full = FPaths::IsRelative(Path) ? FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir(), Path) : Path;
+    const auto Result = tactile_documents::resolve(TCHAR_TO_UTF8(*Full), TCHAR_TO_UTF8(*Id), true);
+    Effect = ToEffect(Result.code, Result.effect);
+    Side = Result.side;
+    return Result.code;
+}
+
 FTactileTriggerEffect UTactileSubsystem::TriggerPreset(ETactileTriggerPreset Preset) { tactile_trigger_effect E{}; return ToEffect(tactile_trigger_from_preset(static_cast<int32>(Preset), &E), E); }
 
 tactile_pattern* UTactileSubsystem::LoadPattern(const FString& Path)

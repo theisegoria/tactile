@@ -13,5 +13,7 @@ a weapon effect on R2, left stick → lightbar.
 
 All four cover C ABI 0.4 (trigger presets, `.tactilepattern` playback and
 `.tactileprofile` application); each README maps the new C functions to its API.
-C ABI 0.5 (trigger documents, `.tactiletrigger`) is wrapped in Python only so far;
-the other READMEs say how to call it directly.
+All four also support C ABI 0.5 trigger documents from JSON or a file.
+The C++ bridge used by Godot and Unreal is checked against ABI 0.5 and a
+0.4 fixture without document symbols by `scripts/check-c-abi.sh`. These tests
+do not build the engine projects.

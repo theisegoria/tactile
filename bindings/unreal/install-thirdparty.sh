@@ -23,7 +23,7 @@ done
 swift build -c release --product CTactile >/dev/null
 
 mkdir -p "$DEST/include" "$DEST/lib/Mac"
-cp Sources/CTactileHeaders/include/tactile.h "$DEST/include/"
+cp Sources/CTactileHeaders/include/tactile.h bindings/common/tactile_documents.hpp "$DEST/include/"
 lipo -create "${LIBS[@]}" -output "$DEST/lib/Mac/libCTactile.dylib"
 install_name_tool -id @rpath/libCTactile.dylib "$DEST/lib/Mac/libCTactile.dylib"
 codesign --force --sign "${SIGN_IDENTITY:--}" "$DEST/lib/Mac/libCTactile.dylib" >/dev/null 2>&1 || true

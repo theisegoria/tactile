@@ -12,7 +12,7 @@ if "arch" not in ARGUMENTS:
 
 env = SConscript("godot-cpp/SConstruct")
 root = Dir("#../..").abspath
-env.Append(CPPPATH=["src", os.path.join(root, "Sources/CTactileHeaders/include")])
+env.Append(CPPPATH=["src", os.path.join(root, "bindings/common"), os.path.join(root, "Sources/CTactileHeaders/include")])
 bin_dir = os.environ.get("TACTILE_BIN", os.path.join(root, ".build/out/Products/Release"))
 env.Append(LIBPATH=[bin_dir], LIBS=["CTactile"], LINKFLAGS=["-Wl,-rpath,@loader_path"])
 sources = Glob("src/*.cpp")

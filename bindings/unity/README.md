@@ -23,8 +23,10 @@ import the Demo sample.
 
 ## C ABI 0.5
 
-`tactile_trigger_from_document` and `tactile_trigger_from_document_file` (trigger
-documents, `.tactiletrigger`; see `docs/Formats.md`) have no wrapper here yet: call
-them through the C header, or resolve the effect's 11 bytes at build time.
+Use `Triggers.FromDocument(json, id)` or `Triggers.FromDocumentFile(path, id)`.
+Both return the effect and its nullable side. A failed lookup raises
+`TactileException`, including `Result.Version` with an older library.
+An empty ID selects the first entry. Resolve effects at load time. With ABI 0.4,
+document lookups return a version error and earlier functionality stays available.
 
 Not compiled, like the rest of this package; none of it has run on a controller.

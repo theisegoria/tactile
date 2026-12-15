@@ -19,6 +19,15 @@ clang -std=c11 "${FLAGS[@]}" Tests/CABI/header_check.c -L "$BIN" -lCTactile -Wl,
 clang++ -std=c++17 "${FLAGS[@]}" -x c++ Tests/CABI/header_check.c -L "$BIN" -lCTactile -Wl,-rpath,"$BIN" -o "$OUT/check_cpp"
 "$OUT/check_c"
 "$OUT/check_cpp"
+clang++ -std=c++17 "${FLAGS[@]}" -Ibindings/common Tests/CABI/engine_documents.cpp \
+  -L "$BIN" -lCTactile -Wl,-rpath,"$BIN" -o "$OUT/documents"
+"$OUT/documents" "$OUT/fixture.tactiletrigger"
+clang++ -std=c++17 "${FLAGS[@]}" -Ibindings/common -DTACTILE_LEGACY_FIXTURE \
+  Tests/CABI/engine_documents.cpp -L "$BIN" -lCTactile -Wl,-rpath,"$OUT" -o "$OUT/legacy"
+# Link against the current ABI, then load an older dylib without either document symbol.
+echo 'unsigned tactile_abi_version(void) { return 4; }' | clang -x c -dynamiclib \
+  -install_name @rpath/libCTactile.dylib -o "$OUT/libCTactile.dylib" -
+"$OUT/legacy"
 # Every declared function must be exported by the dylib.
 # nm runs once and is matched from memory: piping it into `grep -q` would let
 # grep exit early, nm die of SIGPIPE and pipefail report a false "missing".

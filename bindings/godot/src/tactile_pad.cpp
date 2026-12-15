@@ -1,4 +1,5 @@
 #include "tactile_pad.h"
+#include "tactile_documents.hpp"
 
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
@@ -15,6 +16,14 @@ PackedByteArray to_bytes(int32_t result, const tactile_trigger_effect &e) {
     if (result != TACTILE_OK) return out;
     out.resize(11);
     std::memcpy(out.ptrw(), e.bytes, 11);
+    return out;
+}
+Dictionary resolve_document(const String &source, const String &id, bool file) {
+    const auto result = tactile_documents::resolve(source.utf8().get_data(), id.utf8().get_data(), file);
+    Dictionary out;
+    out["code"] = result.code;
+    out["side"] = result.side;
+    out["effect"] = to_bytes(result.code, result.effect);
     return out;
 }
 float axis(uint8_t v) { return (static_cast<int>(v) - 128) / 127.5f; }
@@ -244,6 +253,13 @@ PackedByteArray TactilePad::trigger_galloping(int64_t a, int64_t b, int64_t f1, 
 PackedByteArray TactilePad::trigger_machine(int64_t a, int64_t b, int64_t x, int64_t y, int64_t f, int64_t p) { tactile_trigger_effect e{}; return to_bytes(tactile_trigger_machine((int32_t)a, (int32_t)b, (int32_t)x, (int32_t)y, (int32_t)f, (int32_t)p, &e), e); }
 PackedByteArray TactilePad::trigger_preset(int64_t preset) { tactile_trigger_effect e{}; return to_bytes(tactile_trigger_from_preset((int32_t)preset, &e), e); }
 
+Dictionary TactilePad::trigger_from_document(const String &json, const String &id) {
+    return resolve_document(json, id, false);
+}
+Dictionary TactilePad::trigger_from_document_file(const String &path, const String &id) {
+    return resolve_document(ProjectSettings::get_singleton()->globalize_path(path), id, true);
+}
+
 int64_t TactilePad::play_pattern_file(const String &path) {
     if (!pad) return TACTILE_ERR_NOT_CONNECTED;
     if (!pattern || path != pattern_path) {
@@ -310,6 +326,8 @@ void TactilePad::_bind_methods() {
     ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_bow", "start", "end", "strength", "snap_force"), &TactilePad::trigger_bow);
     ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_galloping", "start", "end", "first_foot", "second_foot", "frequency"), &TactilePad::trigger_galloping);
     ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_machine", "start", "end", "amplitude_a", "amplitude_b", "frequency", "period"), &TactilePad::trigger_machine);
+    ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_from_document", "json", "id"), &TactilePad::trigger_from_document);
+    ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_from_document_file", "path", "id"), &TactilePad::trigger_from_document_file);
     ClassDB::bind_static_method("TactilePad", D_METHOD("trigger_preset", "preset"), &TactilePad::trigger_preset);
     ClassDB::bind_method(D_METHOD("play_pattern_file", "path"), &TactilePad::play_pattern_file);
     ClassDB::bind_method(D_METHOD("stop_pattern"), &TactilePad::stop_pattern);
