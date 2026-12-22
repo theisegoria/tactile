@@ -1,0 +1,29 @@
+{
+  "script": "scripts/interface_sounds.py",
+  "folders": {
+    "App/TactileLab/Resources/Sounds": ["controllerConnected", "controllerDisconnected", "patternSaved", "exportComplete", "profileApplied", "error", "analysisComplete"]},
+  "cues": {
+    "controllerConnected": {"about": "Two damped clicks rising, then a latch closing", "frames": 30240, "level": -20.2, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 420, "gain": 0.8},
+      {"voice": "strike", "on": "rubber", "hz": 630, "at": 0.11},
+      {"voice": "strike", "on": "wood", "hz": 840, "at": 0.118, "gain": 0.35, "ring": 1.6}]},
+    "controllerDisconnected": {"about": "A latch letting go: two damped clicks falling", "frames": 17280, "level": -18.5, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 600, "gain": 0.9},
+      {"voice": "strike", "on": "rubber", "hz": 400, "at": 0.1, "ring": 1.3}]},
+    "patternSaved": {"about": "One damped button click", "frames": 15360, "level": -23.5, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 560, "ring": 1.2}]},
+    "exportComplete": {"about": "A trigger snap, then a low soft thump", "frames": 27840, "level": -20.0, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 900, "gain": 0.7},
+      {"voice": "strike", "on": "felt", "hz": 196, "at": 0.075, "ring": 1.4}]},
+    "profileApplied": {"about": "A switch toggled, with a short muted thump", "frames": 14400, "level": -22.2, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 700, "gain": 0.8},
+      {"voice": "strike", "on": "felt", "hz": 247, "at": 0.03, "gain": 0.7}]},
+    "error": {"about": "Two dull clicks, the second lower", "frames": 37999, "level": -17.2, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 400, "gain": 0.9, "ring": 1.6},
+      {"voice": "strike", "on": "rubber", "hz": 290, "at": 0.19, "ring": 2.0}]},
+    "analysisComplete": {"about": "Three damped taps rising to a short soft ping", "frames": 40086, "level": -19.0, "voices": [
+      {"voice": "strike", "on": "rubber", "hz": 440, "gain": 0.7},
+      {"voice": "strike", "on": "rubber", "hz": 554, "at": 0.1, "gain": 0.8},
+      {"voice": "strike", "on": "rubber", "hz": 659, "at": 0.2, "gain": 0.9},
+      {"voice": "strike", "on": "marimba", "hz": 1319, "at": 0.204, "gain": 0.5, "ring": 1.8}]}}
+}

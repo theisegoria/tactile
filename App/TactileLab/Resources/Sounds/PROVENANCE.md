@@ -1,18 +1,21 @@
 # Interface sounds: provenance
 
-Generated on 1 December 2026 by the repository owner with ElevenLabs text-to-sound (`eleven_text_to_sound_v3`,
-prompt influence 0.5, three takes per cue), picked by objective checks rather than listening, and cooked to
-48 kHz mono 16-bit CAF with a true peak at or below -3 dBTP. Distributed under the repository's licence
-(Apache-2.0). The generator's licence terms were not independently verified.
+Every cue is made by `scripts/interface_sounds.py` from arithmetic only: decaying sine waves and filtered noise.
+No recording, sample library or machine learning model is involved. The script, its table and these sounds are
+dedicated to the public domain under CC0-1.0.
 
-| Cue | Length (s) | Body RMS (dBFS) | True peak (dBTP) | Prompt | SHA-256 |
-|---|---|---|---|---|---|
-| `controllerConnected` | 0.630 | -25.7 | -3.1 | Starts instantly: two rubber-damped button clicks rising in pitch, a soft plastic latch engaging, rising and positive, then silence. | `a21daee2edf293908d28c69fd36ab7376190a8becacd0319e078448299ce7f64` |
-| `controllerDisconnected` | 0.360 | -22.5 | -3.1 | A rubber-damped latch releasing, two soft clicks falling in pitch, descending and gentle. | `bcd5c0a0c1e3f43f8f0f45308359d44a382825581615c238662d4905a3311ac6` |
-| `patternSaved` | 0.320 | -22.0 | -3.6 | A single soft rubber-damped button click, short and precise. | `c5713d9374acf0507f807783b34d342ba27c94c357e96b06c5fa358c81afde24` |
-| `exportComplete` | 0.580 | -20.0 | -5.3 | A soft trigger snap followed by a gentle low haptic thump, settling and resolved. | `8ebed1b0abee43f7e6a8102dad3f7dbdd128c7e640a7ebda2732f5f4642b9992` |
-| `profileApplied` | 0.300 | -20.0 | -11.4 | Starts instantly: a rubber-damped switch toggled with a soft click and a short muted thump, confirming, then silence. | `44508d88f8deaa1abdeb91ff648f059c673eb17683c843c4a9d90bcf5c6780e1` |
-| `error` | 0.792 | -21.6 | -3.1 | Two soft dull rubber-damped plastic button clicks, the second lower in pitch, muted, short, no bass thump, not alarming. | `78700e2946aad9f9a4acc34ede938ea887dc849c66d539e4a7004eca95dd8ae1` |
-| `analysisComplete` | 0.835 | -23.3 | -3.2 | Starts instantly: three soft rubber-damped plastic taps rising quickly in pitch, ending on one short soft resonant plastic ping, positive and complete, then silence. | `08050ea16bbab839743becfb75e6e31f56d245d660012a34f6accaebcf3da99f` |
+Each file is 48 kHz, mono, 16-bit CAF. To check that the files match the script, run
 
-`analysisComplete` was added on 7 December 2026 the same way (three takes; picked as the only take whose onsets rise in spectral centroid, about 1.0, 1.1 and 1.3 kHz; trimmed to its first tap).
+```sh
+python3 scripts/interface_sounds.py --check
+```
+
+| Cue | Length (s) | What it is | SHA-256 |
+|---|---|---|---|
+| `controllerConnected` | 0.630 | Two damped clicks rising, then a latch closing | `df449a0752d0bde5b9a04cfce805a8032a1a7e641d6e9c93781d585ff795dba5` |
+| `controllerDisconnected` | 0.360 | A latch letting go: two damped clicks falling | `e6ed40c9c5b1516d8d41392443134640e698d171afebd7176a3ead9d974d735e` |
+| `patternSaved` | 0.320 | One damped button click | `f4b49bc4da75952dccb8b0b108d1726defc51bf51ea3585c9b764c34ea319a27` |
+| `exportComplete` | 0.580 | A trigger snap, then a low soft thump | `1f75f2fc37ab0388a32443ea37fc2743a0bdd9bcb11811a3cd929510ca8b175d` |
+| `profileApplied` | 0.300 | A switch toggled, with a short muted thump | `36917a38368f2efbc575d11b6abc808d6ad7b83ca5d0bfc92e852afc59f514d9` |
+| `error` | 0.792 | Two dull clicks, the second lower | `fc72bb29bb1aff6572bf867b0c98b7275875d382ec86862dc6bc18ddb95e825f` |
+| `analysisComplete` | 0.835 | Three damped taps rising to a short soft ping | `14dc6807b61a3afe4f6acfa6d6c1a0e44ac7fe40e14e0d7e8816a488a2e28982` |

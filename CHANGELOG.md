@@ -6,6 +6,9 @@ Before 1.0.0, minor versions may break the Swift API; the C ABI major
 
 ## [Unreleased]
 
+- Tactile Lab's interface sounds are now synthesized by
+  `scripts/interface_sounds.py` and released under CC0-1.0. Cue names and
+  lengths are unchanged.
 - Unity, Godot and Unreal can now resolve trigger documents by ID or use the
   first entry. The shared native adapter passes hardware-free tests with ABI
   0.5 and a 0.4 compatibility fixture. Engine builds remain unverified.
