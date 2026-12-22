@@ -6,6 +6,9 @@ Before 1.0.0, minor versions may break the Swift API; the C ABI major
 
 ## [Unreleased]
 
+- The app, disk image, zip and `CTactile.xcframework` now carry LICENSE, NOTICE
+  and the third-party notices, and both release scripts fail without them. The
+  notices give the trigger effect generator's exact copyright line and licence.
 - Tactile Lab's interface sounds are now synthesized by
   `scripts/interface_sounds.py` and released under CC0-1.0. Cue names and
   lengths are unchanged.

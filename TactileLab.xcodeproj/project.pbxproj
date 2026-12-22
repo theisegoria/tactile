@@ -50,6 +50,7 @@
 		76712FCA297ECEA2A12650AE /* InputLabPollingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C982DF31DD23CC0B6153247 /* InputLabPollingCard.swift */; };
 		76B0A8C05BB3109253D9FBE1 /* ComposerPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3C6A3AF753A7CF45079AB4 /* ComposerPattern.swift */; };
 		77B2041F1FE3AE3893BBD053 /* ControllerDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E7949EC60661AB9B4F557A /* ControllerDiagram.swift */; };
+		78CA375819E00E71D3D66AA1 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 6B19FF57772D26E70EE52400 /* LICENSE */; };
 		792092A37685DDC86EC83BB8 /* SpeakerPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB80DDC56529BCA95FBAB10A /* SpeakerPanels.swift */; };
 		841E41EBFDBCC810EDA5C10E /* ControllerOperations+Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1818899A5646A6DB3CCABC /* ControllerOperations+Speaker.swift */; };
 		87F3CF5183C6779E9E72BE71 /* LabEmptyStates.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC733FB33BA5840466775FA6 /* LabEmptyStates.swift */; };
@@ -60,7 +61,9 @@
 		A4219B5915B280F8029D4D89 /* InputLabStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FA932B713E46D3E75B27AF /* InputLabStore.swift */; };
 		A43377246A66646A4C4A7937 /* DiagnosticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCEBBDF7DC59926F804ABAA6 /* DiagnosticsService.swift */; };
 		AC460B34F074D5D281B93C62 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33204A160FAEAE5EEB251769 /* Assets.xcassets */; };
+		B0750D26BCF97D444C13DE92 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A520CE4A860E6555516628A4 /* THIRD_PARTY_NOTICES.md */; };
 		B807B8A9C979EFCFD55BB1AA /* AuthoringExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C5C8D856AB283CFEAC3855 /* AuthoringExportTests.swift */; };
+		B92861BAB57A1F658E2178DB /* NOTICE in Resources */ = {isa = PBXBuildFile; fileRef = A6DBFA4A3745E0DD5C0A70F6 /* NOTICE */; };
 		BCA2C914A2B6A3463B3381A4 /* ScreenRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D89212117A4B1A0559472A9 /* ScreenRenderTests.swift */; };
 		BD389F604DF0754A798A5980 /* GuidedCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F9153FF686BB225228C7B5 /* GuidedCheck.swift */; };
 		BDFDF30BED5461E8A939FDBD /* ControllerOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A63F1CD36ADAB2C1A32E87 /* ControllerOperations.swift */; };
@@ -129,6 +132,7 @@
 		69D9259E306C4360EE0F4857 /* LabModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabModels.swift; sourceTree = "<group>"; };
 		69F5AFE36FB2B17D83DB4E1F /* ProfileLabStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileLabStore.swift; sourceTree = "<group>"; };
 		6B0CF687EC934AB2592DA794 /* LiveMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMonitor.swift; sourceTree = "<group>"; };
+		6B19FF57772D26E70EE52400 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		72BF65371EB0F0CEF80F633E /* InputLabAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLabAnalysis.swift; sourceTree = "<group>"; };
 		734D353E135979D5BCC0D1D2 /* ComposerPatternTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerPatternTests.swift; sourceTree = "<group>"; };
 		77F9153FF686BB225228C7B5 /* GuidedCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedCheck.swift; sourceTree = "<group>"; };
@@ -144,7 +148,9 @@
 		9A625665CB92DFD2ED26F036 /* LabRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabRootView.swift; sourceTree = "<group>"; };
 		9D1818899A5646A6DB3CCABC /* ControllerOperations+Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ControllerOperations+Speaker.swift"; sourceTree = "<group>"; };
 		A2046C472620EF963F29AE2C /* TestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestsView.swift; sourceTree = "<group>"; };
+		A520CE4A860E6555516628A4 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
 		A6B23A50BB5BF8D9DE576C8F /* SessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
+		A6DBFA4A3745E0DD5C0A70F6 /* NOTICE */ = {isa = PBXFileReference; path = NOTICE; sourceTree = "<group>"; };
 		A70A462511787F664A784E8C /* OnboardingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSheet.swift; sourceTree = "<group>"; };
 		A842F2F853A3AC58911566CE /* SoundToHapticsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundToHapticsSheet.swift; sourceTree = "<group>"; };
 		AA434DF091A0F6714F59B730 /* SystemAudioHapticsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAudioHapticsCard.swift; sourceTree = "<group>"; };
@@ -289,6 +295,9 @@
 		894256ACDA0EDC293CF438FF = {
 			isa = PBXGroup;
 			children = (
+				6B19FF57772D26E70EE52400 /* LICENSE */,
+				A6DBFA4A3745E0DD5C0A70F6 /* NOTICE */,
+				A520CE4A860E6555516628A4 /* THIRD_PARTY_NOTICES.md */,
 				C460EB4EC323E257E0B02F7D /* App */,
 				D28A4E72E030F1D317FF3F9C /* Packages */,
 				C3F8E21325A088CDD6A90380 /* Samples */,
@@ -573,9 +582,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC460B34F074D5D281B93C62 /* Assets.xcassets in Resources */,
+				78CA375819E00E71D3D66AA1 /* LICENSE in Resources */,
 				1E6AEF8D034BAD2D8B20164B /* Library in Resources */,
 				DD99383BCF8DAC7B73D06520 /* Localizable.xcstrings in Resources */,
+				B92861BAB57A1F658E2178DB /* NOTICE in Resources */,
 				A41B81094848EBFF279DCCC6 /* Sounds in Resources */,
+				B0750D26BCF97D444C13DE92 /* THIRD_PARTY_NOTICES.md in Resources */,
 				1866FF130EF6314874191DD7 /* TactileLab.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

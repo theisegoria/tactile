@@ -53,6 +53,14 @@ targets:
       - path: Samples/Library
         type: folder
         buildPhase: resources
+      # Licence and notices, copied into the bundle's Resources before signing.
+      # scripts/release-lab.sh fails if one is missing.
+      - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
     dependencies:
       - package: Tactile
         product: Tactile

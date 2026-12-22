@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Builds dist/CTactile.xcframework (universal arm64 + x86_64 macOS framework
 # wrapping libCTactile.dylib and tactile.h), a zip, and its SwiftPM checksum.
+# LICENSE, NOTICE and THIRD_PARTY_NOTICES.md go in the framework's Resources, so
+# its signature covers them and they stay with it when an app embeds it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ARCHS=(${ARCHS:-arm64 x86_64})
 DIST=dist
+NOTICES=(LICENSE NOTICE THIRD_PARTY_NOTICES.md)
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 rm -rf "$DIST/CTactile.xcframework" "$DIST/CTactile.xcframework.zip"
@@ -44,6 +47,7 @@ cat > "$FW/Versions/A/Resources/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>15.0</string>
 </dict></plist>
 PLIST
+cp "${NOTICES[@]}" "$FW/Versions/A/Resources/"
 (cd "$FW/Versions" && ln -s A Current)
 (cd "$FW" && ln -s Versions/Current/CTactile CTactile && ln -s Versions/Current/Headers Headers \
   && ln -s Versions/Current/Modules Modules && ln -s Versions/Current/Resources Resources)
@@ -51,5 +55,15 @@ codesign --force --sign "${SIGN_IDENTITY:--}" "$FW" >/dev/null 2>&1
 
 xcodebuild -create-xcframework -framework "$FW" -output "$DIST/CTactile.xcframework" >/dev/null
 (cd "$DIST" && ditto -c -k --sequesterRsrc --keepParent CTactile.xcframework CTactile.xcframework.zip)
+
+# Check the finished zip as a consumer would unpack it.
+ditto -x -k "$DIST/CTactile.xcframework.zip" "$WORK/zip-check"
+for framework in "$WORK/zip-check/CTactile.xcframework"/*/CTactile.framework; do
+  for file in "${NOTICES[@]}"; do
+    cmp "$file" "$framework/Versions/A/Resources/$file" \
+      || { echo "CTactile.xcframework.zip: $file is missing or out of date." >&2; exit 1; }
+  done
+  codesign --verify --strict "$framework"
+done
 echo "built $DIST/CTactile.xcframework ($(lipo -archs "$FW/Versions/A/CTactile"))"
 echo "checksum: $(swift package compute-checksum "$DIST/CTactile.xcframework.zip")"

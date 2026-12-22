@@ -15,6 +15,18 @@ SIGNED_ONLY=0; [[ "${1:-}" == "--signed-only" ]] && { SIGNED_ONLY=1; shift; }
 DESTINATION_KIND=upload; [[ $SIGNED_ONLY == 1 ]] && DESTINATION_KIND=export
 echo "Release work and logs: $WORK"
 
+# LICENSE, NOTICE and THIRD_PARTY_NOTICES.md go in the app's Resources (project.yml copies them in before
+# signing) and at the top level of the zip and disk image. The adapted MIT code requires its notice in every copy.
+NOTICES=(LICENSE NOTICE THIRD_PARTY_NOTICES.md)
+# require_notices DIR WHAT: stop unless DIR holds a current copy of each file.
+require_notices() {
+  local file
+  for file in "${NOTICES[@]}"; do
+    [[ -f "$1/$file" ]] || { echo "$2: $file is missing." >&2; exit 1; }
+    cmp -s "$ROOT/$file" "$1/$file" || { echo "$2: $file differs from the repository's copy." >&2; exit 1; }
+  done
+}
+
 if [[ "${1:-}" == "--from-archive" ]]; then
   ARCHIVE="${2:?archive path}"
 else
@@ -23,6 +35,7 @@ else
     -archivePath "$ARCHIVE" -allowProvisioningUpdates archive > "$WORK/archive.log" 2>&1 \
     || { tail -60 "$WORK/archive.log"; exit 1; }
 fi
+require_notices "$ARCHIVE/Products/Applications/Tactile Lab.app/Contents/Resources" "Archived app"
 
 cat > "$WORK/ExportOptions.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -80,18 +93,34 @@ echo "Verified: Developer ID, hardened runtime, audio entitlement, arm64$([[ $SI
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 NAME="Tactile-Lab-$VERSION-apple-silicon"
 DOWNLOAD="$WORK/download"; mkdir -p "$DOWNLOAD" "$WORK/dmg-root"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$DOWNLOAD/$NAME.zip"
 ditto "$APP" "$WORK/dmg-root/Tactile Lab.app"
+for file in "${NOTICES[@]}"; do cp "$ROOT/$file" "$WORK/dmg-root/$file"; done
+# The zip holds the app and the notices; the disk image adds the Applications link and the instructions.
+ditto -c -k --sequesterRsrc "$WORK/dmg-root" "$DOWNLOAD/$NAME.zip"
 ln -s /Applications "$WORK/dmg-root/Applications"
 cp "$ROOT/App/Installation.txt" "$WORK/dmg-root/Installation.txt"
 [[ $SIGNED_ONLY == 1 ]] && printf '\n%s\n' "This build is signed with a Developer ID but not notarized, so macOS blocks the first launch: open the app once, then choose System Settings > Privacy & Security > Open Anyway (one time only)." >> "$WORK/dmg-root/Installation.txt"
-cp "$ROOT/LICENSE" "$WORK/dmg-root/LICENSE.txt"; cp "$ROOT/NOTICE" "$WORK/dmg-root/NOTICE.txt"
 hdiutil create -volname 'Tactile Lab' -srcfolder "$WORK/dmg-root" -format UDZO -ov "$DOWNLOAD/$NAME.dmg" > "$WORK/dmg-create.txt"
+
+# Check the finished downloads as a user would unpack them.
+ditto -x -k "$DOWNLOAD/$NAME.zip" "$WORK/zip-check"
+require_notices "$WORK/zip-check" "$NAME.zip"
+require_notices "$WORK/zip-check/Tactile Lab.app/Contents/Resources" "App in $NAME.zip"
+codesign --verify --deep --strict "$WORK/zip-check/Tactile Lab.app"
+mkdir "$WORK/dmg-check"
+diskutil image attach --readOnly --nobrowse --mountPoint "$WORK/dmg-check" "$DOWNLOAD/$NAME.dmg" > "$WORK/dmg-attach.txt"
+trap 'diskutil eject force "$WORK/dmg-check" > /dev/null' EXIT
+require_notices "$WORK/dmg-check" "$NAME.dmg"
+require_notices "$WORK/dmg-check/Tactile Lab.app/Contents/Resources" "App in $NAME.dmg"
+codesign --verify --deep --strict "$WORK/dmg-check/Tactile Lab.app"
+diskutil eject force "$WORK/dmg-check" > /dev/null
+trap - EXIT
+echo "Verified: licence and notices in the app, zip and disk image."
 (cd "$DOWNLOAD" && shasum -a 256 "$NAME.zip" "$NAME.dmg" > SHA256SUMS.txt)
 
 DESTINATION="$ROOT/dist/TactileLab"
 rm -rf "$DESTINATION"; mkdir -p "$DESTINATION/verification"
 cp "$DOWNLOAD"/* "$DESTINATION/"
 cp "$WORK"/{signing-details.txt,entitlements.plist,staple.txt,gatekeeper.txt} "$DESTINATION/verification/"
-rm -rf "$WORK/dmg-root"
+rm -rf "$WORK/dmg-root" "$WORK/zip-check"
 echo "Release: $DESTINATION ($NAME)"
